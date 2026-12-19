@@ -64,6 +64,59 @@
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
+  // Decorative motion follows the system setting and can be turned off here too.
+  const motionButton = $("#motion-toggle");
+  const motionMedia = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  const heroArt = $(".studio-art");
+  let motionEnabled = readJson("se-decorative-motion", true) !== false;
+  let lessonEntrance = null;
+  let artFrame = null;
+  function resetHeroArt() {
+    if (artFrame !== null) cancelAnimationFrame(artFrame);
+    artFrame = null;
+    if (heroArt) {
+      heroArt.style.removeProperty("--art-x");
+      heroArt.style.removeProperty("--art-y");
+    }
+  }
+  function syncMotion() {
+    const enabled = motionEnabled && !prefersReducedMotion();
+    document.body.dataset.motion = enabled ? "on" : "off";
+    if (motionButton) {
+      motionButton.textContent = enabled ? "Motion on" : "Motion off";
+      motionButton.setAttribute("aria-pressed", String(enabled));
+      motionButton.disabled = !!prefersReducedMotion();
+      motionButton.title = prefersReducedMotion() ? "Motion is reduced by your system setting" : "Toggle decorative animations";
+    }
+    if (!enabled) {
+      resetHeroArt();
+      if (lessonEntrance) lessonEntrance.cancel();
+    }
+  }
+  if (motionButton) motionButton.addEventListener("click", () => {
+    motionEnabled = !motionEnabled;
+    writeJson("se-decorative-motion", motionEnabled);
+    syncMotion();
+  });
+  if (motionMedia && motionMedia.addEventListener) motionMedia.addEventListener("change", syncMotion);
+  const hero = $(".studio-hero");
+  if (hero && heroArt) {
+    hero.addEventListener("pointermove", (event) => {
+      if (document.body.dataset.motion !== "on" || event.pointerType !== "mouse") return;
+      const rect = hero.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width - .5) * 10;
+      const y = ((event.clientY - rect.top) / rect.height - .5) * 8;
+      if (artFrame !== null) cancelAnimationFrame(artFrame);
+      artFrame = requestAnimationFrame(() => {
+        heroArt.style.setProperty("--art-x", `${x}px`);
+        heroArt.style.setProperty("--art-y", `${y}px`);
+        artFrame = null;
+      });
+    });
+    hero.addEventListener("pointerleave", resetHeroArt);
+  }
+  syncMotion();
+
   const iso = new window.IsoEngine($("#iso-stage"));
 
   // Toast helper
@@ -427,6 +480,14 @@
     $("#breadcrumb").textContent = `${meta.moduleNum}. ${meta.moduleTitle}  /  Lesson ${meta.lessonNum} of ${meta.lessonTotal}`;
     $("#lesson-title").textContent = meta.title;
     $("#lesson-hook").textContent = meta.hook;
+    if (lessonEntrance) lessonEntrance.cancel();
+    const title = $("#lesson-title");
+    if (document.body.dataset.motion === "on" && !state.readingMode && title.animate) {
+      lessonEntrance = title.animate(
+        [{ opacity: .45, transform: "translateY(5px)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" }
+      );
+    }
     $("#reading-title").textContent = meta.title;
     $("#reading-hook").textContent = meta.hook;
     const lessonIndex = DATA.lessons.findIndex((l) => l.id === meta.id);

@@ -125,6 +125,7 @@
             <span class="studio-divider" aria-hidden="true"></span>
             <span><b id="studio-lessons">—</b> lessons</span>
             <button id="studio-path" type="button">Study path <span aria-hidden="true">↗</span></button>
+            <button id="motion-toggle" type="button" aria-pressed="true" aria-label="Decorative motion">Motion on</button>
           </div>
         </div>
         <svg class="studio-art" viewBox="0 0 210 180" aria-hidden="true" focusable="false">
@@ -133,6 +134,14 @@
             <linearGradient id="studio-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38a8e3"/><stop offset="1" stop-color="#09669c"/></linearGradient>
           </defs>
           <ellipse class="studio-orbit" cx="107" cy="95" rx="94" ry="49" transform="rotate(-17 107 95)" fill="none" stroke="#5ab9ea" stroke-opacity=".48" stroke-dasharray="4 7"/>
+          <g class="studio-circuits" fill="none" stroke="#248ec5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path class="studio-trace" d="M12 65 H25 L40 50 H57"/>
+            <path class="studio-trace second" d="M153 137 H176 L191 122 H204"/>
+            <path class="studio-trace third" d="M83 22 H100 L111 11 H132"/>
+            <circle cx="12" cy="65" r="3" fill="#b5e8ff"/>
+            <circle cx="204" cy="122" r="3" fill="#b5e8ff"/>
+            <circle cx="132" cy="11" r="3" fill="#b5e8ff"/>
+          </g>
           <g class="studio-stack" stroke-linejoin="round">
             <path d="M40 117 104 86 172 117 107 151Z" fill="#2588bc" stroke="#5ab9ea"/>
             <path d="M40 117 107 151 172 117 172 127 107 161 40 127Z" fill="url(#studio-side)" stroke="#5ab9ea"/>
