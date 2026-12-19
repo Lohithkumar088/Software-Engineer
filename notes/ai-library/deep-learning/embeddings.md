@@ -6,6 +6,14 @@
 
 Use learned vectors to compare similar items.
 
+## Real-life analogy
+
+A series of filters extracts increasingly complex patterns from an image.
+
+## Why it exists
+
+An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
+
 ## How it works
 
 ### 1. Encode
@@ -24,29 +32,25 @@ Measure similarity using a metric appropriate to the embedding model.
 
 Check nearest neighbors against labeled examples.
 
-## Worked scenario
+## Small example
+
+Trace Encode → Train → Compare → Evaluate using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
 
-For this lesson, trace the scenario through Encode → Train → Compare → Evaluate. Identify the input and output of each stage.
-
-## Watch out
-
-Embedding similarity is not factual equivalence.
-
-## Try it
+### Try it
 
 Use the Representation learning workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Embedding similarity is not factual equivalence.
 
-## Quick revision
+## Common mistakes
 
-- **Encode:** Map text or items into a shared vector space.
-- **Train:** Optimize an objective that brings related pairs closer.
-- **Compare:** Measure similarity using a metric appropriate to the embedding model.
-- **Evaluate:** Check nearest neighbors against labeled examples.
-- **Pitfall:** Embedding similarity is not factual equivalence.
+- Embedding similarity is not factual equivalence.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Train stage in Representation learning?</summary>
 
@@ -65,3 +69,11 @@ Measure similarity using a metric appropriate to the embedding model.
 Check nearest neighbors against labeled examples.
 
 </details>
+
+## Quick revision
+
+- **Encode:** Map text or items into a shared vector space.
+- **Train:** Optimize an objective that brings related pairs closer.
+- **Compare:** Measure similarity using a metric appropriate to the embedding model.
+- **Evaluate:** Check nearest neighbors against labeled examples.
+- **Pitfall:** Embedding similarity is not factual equivalence.

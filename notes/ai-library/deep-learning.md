@@ -6,6 +6,14 @@
 
 Trace neural networks, training and modern architectures.
 
+## Real-life analogy
+
+A series of filters extracts increasingly complex patterns from an image.
+
+## Why it exists
+
+An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
+
 ## How it works
 
 ### 1. Neural networks
@@ -24,11 +32,13 @@ Compare learning rates, batches and optimizers.
 
 See how filters detect spatial patterns in images.
 
-## Worked scenario
+## Small example
+
+Trace Neural networks → Backpropagation → Training and optimization → Convolutional networks using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
-
-For this lesson, trace the scenario through Neural networks → Backpropagation → Training and optimization → Convolutional networks. Identify the input and output of each stage.
 
 ## Hands on lab: One gradient step
 
@@ -36,23 +46,17 @@ Use a scalar model y = w*x with x=2, target=5 and w=1. Compute squared error and
 
 **Check your result:** The new weight is 1.6 and the new prediction is 3.2. Check that the loss decreases.
 
-## Watch out
-
-Work through the foundations before attempting the advanced lessons.
-
-## Try it
+### Try it
 
 Use the Deep Learning workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Work through the foundations before attempting the advanced lessons.
 
-## Quick revision
+## Common mistakes
 
-- **Neural networks:** Follow a forward pass through a small network.
-- **Backpropagation:** Understand how gradients update network weights.
-- **Training and optimization:** Compare learning rates, batches and optimizers.
-- **Convolutional networks:** See how filters detect spatial patterns in images.
-- **Pitfall:** Work through the foundations before attempting the advanced lessons.
+- Work through the foundations before attempting the advanced lessons.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Backpropagation stage in Deep Learning?</summary>
 
@@ -71,3 +75,11 @@ Compare learning rates, batches and optimizers.
 See how filters detect spatial patterns in images.
 
 </details>
+
+## Quick revision
+
+- **Neural networks:** Follow a forward pass through a small network.
+- **Backpropagation:** Understand how gradients update network weights.
+- **Training and optimization:** Compare learning rates, batches and optimizers.
+- **Convolutional networks:** See how filters detect spatial patterns in images.
+- **Pitfall:** Work through the foundations before attempting the advanced lessons.

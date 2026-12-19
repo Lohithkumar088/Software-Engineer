@@ -6,6 +6,14 @@
 
 Understand generation and how it differs from prediction.
 
+## Real-life analogy
+
+A draft assistant proposes text that an editor checks before publication.
+
+## Why it exists
+
+A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
+
 ## How it works
 
 ### 1. Input
@@ -24,29 +32,25 @@ Select output tokens or other generated elements iteratively.
 
 Validate the result for accuracy and fitness for use.
 
-## Worked scenario
+## Small example
+
+Trace Input → Model → Sample → Review using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
 
-For this lesson, trace the scenario through Input → Model → Sample → Review. Identify the input and output of each stage.
-
-## Watch out
-
-Fluent output can still contain invented facts.
-
-## Try it
+### Try it
 
 Use the Generative AI fundamentals workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Fluent output can still contain invented facts.
 
-## Quick revision
+## Common mistakes
 
-- **Input:** Provide a prompt or other conditioning input.
-- **Model:** The model estimates a distribution over possible outputs.
-- **Sample:** Select output tokens or other generated elements iteratively.
-- **Review:** Validate the result for accuracy and fitness for use.
-- **Pitfall:** Fluent output can still contain invented facts.
+- Fluent output can still contain invented facts.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Model stage in Generative AI fundamentals?</summary>
 
@@ -65,3 +69,11 @@ Select output tokens or other generated elements iteratively.
 Validate the result for accuracy and fitness for use.
 
 </details>
+
+## Quick revision
+
+- **Input:** Provide a prompt or other conditioning input.
+- **Model:** The model estimates a distribution over possible outputs.
+- **Sample:** Select output tokens or other generated elements iteratively.
+- **Review:** Validate the result for accuracy and fitness for use.
+- **Pitfall:** Fluent output can still contain invented facts.

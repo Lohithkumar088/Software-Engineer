@@ -6,6 +6,14 @@
 
 Understand shapes and vectorized numerical operations.
 
+## Real-life analogy
+
+A ledger is useful only when its rows and totals can be checked against the receipts.
+
+## Why it exists
+
+An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.
+
 ## How it works
 
 ### 1. Create
@@ -24,12 +32,6 @@ Use broadcasting and vectorized operations for elementwise work.
 
 Aggregate along a chosen axis and inspect the result.
 
-## Worked scenario
-
-An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.
-
-For this lesson, trace the scenario through Create → Shape → Compute → Reduce. Identify the input and output of each stage.
-
 ## Small example
 
 Requires NumPy. Inspect shapes before broadcasting.
@@ -42,23 +44,21 @@ print(X.shape, mean.shape)
 print(X - mean)
 ```
 
-## Watch out
+## Real project use
 
-Broadcasting can silently produce an unintended shape.
+An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.
 
-## Try it
+### Try it
 
 Use the NumPy and arrays workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Broadcasting can silently produce an unintended shape.
 
-## Quick revision
+## Common mistakes
 
-- **Create:** Create arrays with explicit dimensions and numeric types.
-- **Shape:** Inspect shape and align axes before combining arrays.
-- **Compute:** Use broadcasting and vectorized operations for elementwise work.
-- **Reduce:** Aggregate along a chosen axis and inspect the result.
-- **Pitfall:** Broadcasting can silently produce an unintended shape.
+- Broadcasting can silently produce an unintended shape.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Shape stage in NumPy and arrays?</summary>
 
@@ -77,3 +77,11 @@ Use broadcasting and vectorized operations for elementwise work.
 Aggregate along a chosen axis and inspect the result.
 
 </details>
+
+## Quick revision
+
+- **Create:** Create arrays with explicit dimensions and numeric types.
+- **Shape:** Inspect shape and align axes before combining arrays.
+- **Compute:** Use broadcasting and vectorized operations for elementwise work.
+- **Reduce:** Aggregate along a chosen axis and inspect the result.
+- **Pitfall:** Broadcasting can silently produce an unintended shape.

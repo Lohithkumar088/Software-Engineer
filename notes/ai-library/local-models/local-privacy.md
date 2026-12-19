@@ -6,6 +6,14 @@
 
 Protect local model services and their data.
 
+## Real-life analogy
+
+Packing a suitcase requires room for both the contents and the container.
+
+## Why it exists
+
+A laptop needs a local code assistant. Compare two compatible model artifacts on the same prompts while recording memory use and latency.
+
 ## How it works
 
 ### 1. Bind
@@ -24,29 +32,25 @@ Avoid storing sensitive prompts and restrict log access.
 
 Update runtimes and model artifacts through a controlled process.
 
-## Worked scenario
+## Small example
+
+Trace Bind → Restrict → Minimize → Review using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A laptop needs a local code assistant. Compare two compatible model artifacts on the same prompts while recording memory use and latency.
 
-For this lesson, trace the scenario through Bind → Restrict → Minimize → Review. Identify the input and output of each stage.
-
-## Watch out
-
-A local model can still leak data through logs or exposed endpoints.
-
-## Try it
+### Try it
 
 Use the Private local deployment workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A local model can still leak data through logs or exposed endpoints.
 
-## Quick revision
+## Common mistakes
 
-- **Bind:** Bind the service to a trusted interface where possible.
-- **Restrict:** Use authentication and network controls for remote access.
-- **Minimize:** Avoid storing sensitive prompts and restrict log access.
-- **Review:** Update runtimes and model artifacts through a controlled process.
-- **Pitfall:** A local model can still leak data through logs or exposed endpoints.
+- A local model can still leak data through logs or exposed endpoints.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Restrict stage in Private local deployment?</summary>
 
@@ -65,3 +69,11 @@ Avoid storing sensitive prompts and restrict log access.
 Update runtimes and model artifacts through a controlled process.
 
 </details>
+
+## Quick revision
+
+- **Bind:** Bind the service to a trusted interface where possible.
+- **Restrict:** Use authentication and network controls for remote access.
+- **Minimize:** Avoid storing sensitive prompts and restrict log access.
+- **Review:** Update runtimes and model artifacts through a controlled process.
+- **Pitfall:** A local model can still leak data through logs or exposed endpoints.

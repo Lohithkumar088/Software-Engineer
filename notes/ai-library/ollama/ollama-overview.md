@@ -6,6 +6,14 @@
 
 Understand the local runtime and its model library.
 
+## Real-life analogy
+
+A local media player loads an installed file using a runtime on the same computer.
+
+## Why it exists
+
+Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
+
 ## How it works
 
 ### 1. Install
@@ -24,29 +32,25 @@ Pull the model and start an interactive session locally.
 
 List installed models and remove unused artifacts when needed.
 
-## Worked scenario
+## Small example
+
+Trace Install → Select → Run → Inspect using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
 
-For this lesson, trace the scenario through Install → Select → Run → Inspect. Identify the input and output of each stage.
-
-## Watch out
-
-Downloading model weights can require substantial disk space.
-
-## Try it
+### Try it
 
 Use the Ollama fundamentals workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Downloading model weights can require substantial disk space.
 
-## Quick revision
+## Common mistakes
 
-- **Install:** Install Ollama for your operating system from its official distribution.
-- **Select:** Choose a compatible model based on memory and task needs.
-- **Run:** Pull the model and start an interactive session locally.
-- **Inspect:** List installed models and remove unused artifacts when needed.
-- **Pitfall:** Downloading model weights can require substantial disk space.
+- Downloading model weights can require substantial disk space.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Select stage in Ollama fundamentals?</summary>
 
@@ -65,6 +69,14 @@ Pull the model and start an interactive session locally.
 List installed models and remove unused artifacts when needed.
 
 </details>
+
+## Quick revision
+
+- **Install:** Install Ollama for your operating system from its official distribution.
+- **Select:** Choose a compatible model based on memory and task needs.
+- **Run:** Pull the model and start an interactive session locally.
+- **Inspect:** List installed models and remove unused artifacts when needed.
+- **Pitfall:** Downloading model weights can require substantial disk space.
 
 ## Further reading
 

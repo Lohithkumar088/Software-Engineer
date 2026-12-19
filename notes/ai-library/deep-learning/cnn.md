@@ -6,6 +6,14 @@
 
 See how filters detect spatial patterns in images.
 
+## Real-life analogy
+
+A series of filters extracts increasingly complex patterns from an image.
+
+## Why it exists
+
+An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
+
 ## How it works
 
 ### 1. Image
@@ -24,29 +32,25 @@ Downsample or use strided convolutions to reduce spatial size.
 
 Aggregate features and produce class scores.
 
-## Worked scenario
+## Small example
+
+Trace Image → Filter → Pool → Predict using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
 
-For this lesson, trace the scenario through Image → Filter → Pool → Predict. Identify the input and output of each stage.
-
-## Watch out
-
-Padding and stride change output dimensions.
-
-## Try it
+### Try it
 
 Use the Convolutional networks workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Padding and stride change output dimensions.
 
-## Quick revision
+## Common mistakes
 
-- **Image:** Represent an image as a height by width by channel tensor.
-- **Filter:** Slide learned kernels over local regions to form feature maps.
-- **Pool:** Downsample or use strided convolutions to reduce spatial size.
-- **Predict:** Aggregate features and produce class scores.
-- **Pitfall:** Padding and stride change output dimensions.
+- Padding and stride change output dimensions.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Filter stage in Convolutional networks?</summary>
 
@@ -65,3 +69,11 @@ Downsample or use strided convolutions to reduce spatial size.
 Aggregate features and produce class scores.
 
 </details>
+
+## Quick revision
+
+- **Image:** Represent an image as a height by width by channel tensor.
+- **Filter:** Slide learned kernels over local regions to form feature maps.
+- **Pool:** Downsample or use strided convolutions to reduce spatial size.
+- **Predict:** Aggregate features and produce class scores.
+- **Pitfall:** Padding and stride change output dimensions.

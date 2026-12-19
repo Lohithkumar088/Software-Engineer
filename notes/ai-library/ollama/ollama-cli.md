@@ -6,6 +6,14 @@
 
 Use the command line to manage local models.
 
+## Real-life analogy
+
+A local media player loads an installed file using a runtime on the same computer.
+
+## Why it exists
+
+Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
+
 ## How it works
 
 ### 1. List
@@ -24,12 +32,6 @@ Use ollama run with that tag to start a conversation.
 
 Use ollama show for details and ollama rm to remove a model.
 
-## Worked scenario
-
-Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
-
-For this lesson, trace the scenario through List → Pull → Run → Manage. Identify the input and output of each stage.
-
 ## Small example
 
 Install Ollama first. This example downloads a local model; check available disk space.
@@ -40,23 +42,21 @@ ollama list
 ollama run llama3.2
 ```
 
-## Watch out
+## Real project use
 
-Check the model name and tag before removing it.
+Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
 
-## Try it
+### Try it
 
 Use the Ollama CLI workflow workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Check the model name and tag before removing it.
 
-## Quick revision
+## Common mistakes
 
-- **List:** Use ollama list to inspect installed models.
-- **Pull:** Use ollama pull with a chosen model tag to download it.
-- **Run:** Use ollama run with that tag to start a conversation.
-- **Manage:** Use ollama show for details and ollama rm to remove a model.
-- **Pitfall:** Check the model name and tag before removing it.
+- Check the model name and tag before removing it.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Pull stage in Ollama CLI workflow?</summary>
 
@@ -75,6 +75,14 @@ Use ollama run with that tag to start a conversation.
 Use ollama show for details and ollama rm to remove a model.
 
 </details>
+
+## Quick revision
+
+- **List:** Use ollama list to inspect installed models.
+- **Pull:** Use ollama pull with a chosen model tag to download it.
+- **Run:** Use ollama run with that tag to start a conversation.
+- **Manage:** Use ollama show for details and ollama rm to remove a model.
+- **Pitfall:** Check the model name and tag before removing it.
 
 ## Further reading
 

@@ -6,6 +6,14 @@
 
 Limit repeated calls to an unhealthy dependency.
 
+## Real-life analogy
+
+A coordinator assigns tasks to specialists and checks their results.
+
+## Why it exists
+
+A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
+
 ## How it works
 
 ### 1. Observe
@@ -24,29 +32,25 @@ After a cooldown allow a limited recovery probe.
 
 Close the circuit after recovery or reopen on failure.
 
-## Worked scenario
+## Small example
+
+Trace Observe → Open → Probe → Recover using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
 
-For this lesson, trace the scenario through Observe → Open → Probe → Recover. Identify the input and output of each stage.
-
-## Watch out
-
-A circuit breaker does not replace timeouts and bounded retries.
-
-## Try it
+### Try it
 
 Use the Circuit breakers for AI tools workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A circuit breaker does not replace timeouts and bounded retries.
 
-## Quick revision
+## Common mistakes
 
-- **Observe:** Count recent failures and timeouts for the dependency.
-- **Open:** Temporarily reject calls after a configured failure threshold.
-- **Probe:** After a cooldown allow a limited recovery probe.
-- **Recover:** Close the circuit after recovery or reopen on failure.
-- **Pitfall:** A circuit breaker does not replace timeouts and bounded retries.
+- A circuit breaker does not replace timeouts and bounded retries.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Open stage in Circuit breakers for AI tools?</summary>
 
@@ -65,3 +69,11 @@ After a cooldown allow a limited recovery probe.
 Close the circuit after recovery or reopen on failure.
 
 </details>
+
+## Quick revision
+
+- **Observe:** Count recent failures and timeouts for the dependency.
+- **Open:** Temporarily reject calls after a configured failure threshold.
+- **Probe:** After a cooldown allow a limited recovery probe.
+- **Recover:** Close the circuit after recovery or reopen on failure.
+- **Pitfall:** A circuit breaker does not replace timeouts and bounded retries.

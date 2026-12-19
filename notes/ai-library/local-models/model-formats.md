@@ -6,6 +6,14 @@
 
 Understand model artifacts and runtime compatibility.
 
+## Real-life analogy
+
+Packing a suitcase requires room for both the contents and the container.
+
+## Why it exists
+
+A laptop needs a local code assistant. Compare two compatible model artifacts on the same prompts while recording memory use and latency.
+
 ## How it works
 
 ### 1. Inspect
@@ -24,29 +32,25 @@ Load the model and confirm its tokenizer and prompt template.
 
 Run a known prompt and inspect output and resource use.
 
-## Worked scenario
+## Small example
+
+Trace Inspect → Match → Load → Verify using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A laptop needs a local code assistant. Compare two compatible model artifacts on the same prompts while recording memory use and latency.
 
-For this lesson, trace the scenario through Inspect → Match → Load → Verify. Identify the input and output of each stage.
-
-## Watch out
-
-A file extension alone does not guarantee runtime compatibility.
-
-## Try it
+### Try it
 
 Use the Model formats and runtimes workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A file extension alone does not guarantee runtime compatibility.
 
-## Quick revision
+## Common mistakes
 
-- **Inspect:** Identify the architecture, tokenizer and artifact format.
-- **Match:** Choose a runtime that supports the architecture and format.
-- **Load:** Load the model and confirm its tokenizer and prompt template.
-- **Verify:** Run a known prompt and inspect output and resource use.
-- **Pitfall:** A file extension alone does not guarantee runtime compatibility.
+- A file extension alone does not guarantee runtime compatibility.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Match stage in Model formats and runtimes?</summary>
 
@@ -65,3 +69,11 @@ Load the model and confirm its tokenizer and prompt template.
 Run a known prompt and inspect output and resource use.
 
 </details>
+
+## Quick revision
+
+- **Inspect:** Identify the architecture, tokenizer and artifact format.
+- **Match:** Choose a runtime that supports the architecture and format.
+- **Load:** Load the model and confirm its tokenizer and prompt template.
+- **Verify:** Run a known prompt and inspect output and resource use.
+- **Pitfall:** A file extension alone does not guarantee runtime compatibility.

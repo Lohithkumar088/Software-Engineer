@@ -6,6 +6,14 @@
 
 Follow next token generation and the KV cache.
 
+## Real-life analogy
+
+A text writer repeatedly chooses the next piece of text using the context so far.
+
+## Why it exists
+
+A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
+
 ## How it works
 
 ### 1. Prefill
@@ -24,29 +32,25 @@ Reuse stored keys and values as each new token is generated.
 
 End on a stop token or the generation limit.
 
-## Worked scenario
+## Small example
+
+Trace Prefill → Predict → Cache → Stop using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
 
-For this lesson, trace the scenario through Prefill → Predict → Cache → Stop. Identify the input and output of each stage.
-
-## Watch out
-
-Long contexts increase cache memory and prefill cost.
-
-## Try it
+### Try it
 
 Use the Autoregressive inference workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Long contexts increase cache memory and prefill cost.
 
-## Quick revision
+## Common mistakes
 
-- **Prefill:** Process prompt tokens and compute attention keys and values.
-- **Predict:** Read logits for the next token.
-- **Cache:** Reuse stored keys and values as each new token is generated.
-- **Stop:** End on a stop token or the generation limit.
-- **Pitfall:** Long contexts increase cache memory and prefill cost.
+- Long contexts increase cache memory and prefill cost.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Predict stage in Autoregressive inference?</summary>
 
@@ -65,3 +69,11 @@ Reuse stored keys and values as each new token is generated.
 End on a stop token or the generation limit.
 
 </details>
+
+## Quick revision
+
+- **Prefill:** Process prompt tokens and compute attention keys and values.
+- **Predict:** Read logits for the next token.
+- **Cache:** Reuse stored keys and values as each new token is generated.
+- **Stop:** End on a stop token or the generation limit.
+- **Pitfall:** Long contexts increase cache memory and prefill cost.

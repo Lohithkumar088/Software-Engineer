@@ -6,6 +6,14 @@
 
 Classify text using conditional probabilities.
 
+## Real-life analogy
+
+A student practices on exercises and takes an exam on unseen questions.
+
+## Why it exists
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
 ## How it works
 
 ### 1. Count
@@ -24,29 +32,25 @@ Combine log likelihoods with the class prior.
 
 Choose the class with the highest posterior score.
 
-## Worked scenario
+## Small example
+
+Trace Count → Smooth → Score → Predict using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
 
-For this lesson, trace the scenario through Count → Smooth → Score → Predict. Identify the input and output of each stage.
-
-## Watch out
-
-The conditional independence assumption is often imperfect.
-
-## Try it
+### Try it
 
 Use the Naive Bayes workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: The conditional independence assumption is often imperfect.
 
-## Quick revision
+## Common mistakes
 
-- **Count:** Estimate class priors and feature likelihoods from training data.
-- **Smooth:** Apply smoothing so unseen features do not force zero probability.
-- **Score:** Combine log likelihoods with the class prior.
-- **Predict:** Choose the class with the highest posterior score.
-- **Pitfall:** The conditional independence assumption is often imperfect.
+- The conditional independence assumption is often imperfect.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Smooth stage in Naive Bayes?</summary>
 
@@ -65,3 +69,11 @@ Combine log likelihoods with the class prior.
 Choose the class with the highest posterior score.
 
 </details>
+
+## Quick revision
+
+- **Count:** Estimate class priors and feature likelihoods from training data.
+- **Smooth:** Apply smoothing so unseen features do not force zero probability.
+- **Score:** Combine log likelihoods with the class prior.
+- **Predict:** Choose the class with the highest posterior score.
+- **Pitfall:** The conditional independence assumption is often imperfect.

@@ -6,6 +6,14 @@
 
 Turn model responses into validated application data.
 
+## Real-life analogy
+
+A draft assistant proposes text that an editor checks before publication.
+
+## Why it exists
+
+A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
+
 ## How it works
 
 ### 1. Schema
@@ -24,12 +32,6 @@ Parse and validate the result in application code.
 
 Retry within limits or return a clear failure.
 
-## Worked scenario
-
-A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
-
-For this lesson, trace the scenario through Schema → Request → Validate → Handle. Identify the input and output of each stage.
-
 ## Small example
 
 Parse a small JSON response and validate a field before using it.
@@ -43,23 +45,21 @@ if obj.get('priority') not in {'low', 'medium', 'high'}:
 print(obj['priority'])
 ```
 
-## Watch out
+## Real project use
 
-Valid JSON can still contain incorrect field values.
+A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
 
-## Try it
+### Try it
 
 Use the Structured outputs workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Valid JSON can still contain incorrect field values.
 
-## Quick revision
+## Common mistakes
 
-- **Schema:** Define required fields and acceptable values.
-- **Request:** Ask the model for output matching the schema using supported features.
-- **Validate:** Parse and validate the result in application code.
-- **Handle:** Retry within limits or return a clear failure.
-- **Pitfall:** Valid JSON can still contain incorrect field values.
+- Valid JSON can still contain incorrect field values.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Request stage in Structured outputs?</summary>
 
@@ -78,3 +78,11 @@ Parse and validate the result in application code.
 Retry within limits or return a clear failure.
 
 </details>
+
+## Quick revision
+
+- **Schema:** Define required fields and acceptable values.
+- **Request:** Ask the model for output matching the schema using supported features.
+- **Validate:** Parse and validate the result in application code.
+- **Handle:** Retry within limits or return a clear failure.
+- **Pitfall:** Valid JSON can still contain incorrect field values.

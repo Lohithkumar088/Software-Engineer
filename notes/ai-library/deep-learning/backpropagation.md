@@ -6,6 +6,14 @@
 
 Understand how gradients update network weights.
 
+## Real-life analogy
+
+A series of filters extracts increasingly complex patterns from an image.
+
+## Why it exists
+
+An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
+
 ## How it works
 
 ### 1. Forward
@@ -24,19 +32,11 @@ Accumulate derivatives for each trainable parameter.
 
 Use an optimizer to take a step and repeat.
 
-## Deeper explanation
+### Deeper explanation
 
 For a scalar prediction w*x and loss (w*x-y)², the derivative with respect to w is 2*(w*x-y)*x. The optimizer subtracts learning rate times this derivative.
 
-## Practice check
-
-With w=1, x=2, y=5 and learning rate 0.05, the gradient is -12 and the next weight is 1.6.
-
-## Worked scenario
-
-An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
-
-For this lesson, trace the scenario through Forward → Chain → Gradient → Update. Identify the input and output of each stage.
+**Practice check:** With w=1, x=2, y=5 and learning rate 0.05, the gradient is -12 and the next weight is 1.6.
 
 ## Small example
 
@@ -51,23 +51,21 @@ w -= lr * grad
 print(loss, w)
 ```
 
-## Watch out
+## Real project use
 
-Exploding gradients can make updates unstable.
+An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
 
-## Try it
+### Try it
 
 Use the Backpropagation workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Exploding gradients can make updates unstable.
 
-## Quick revision
+## Common mistakes
 
-- **Forward:** Compute predictions and a scalar training loss.
-- **Chain:** Apply the chain rule backward through the computation graph.
-- **Gradient:** Accumulate derivatives for each trainable parameter.
-- **Update:** Use an optimizer to take a step and repeat.
-- **Pitfall:** Exploding gradients can make updates unstable.
+- Exploding gradients can make updates unstable.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Chain stage in Backpropagation?</summary>
 
@@ -86,3 +84,11 @@ Accumulate derivatives for each trainable parameter.
 Use an optimizer to take a step and repeat.
 
 </details>
+
+## Quick revision
+
+- **Forward:** Compute predictions and a scalar training loss.
+- **Chain:** Apply the chain rule backward through the computation graph.
+- **Gradient:** Accumulate derivatives for each trainable parameter.
+- **Update:** Use an optimizer to take a step and repeat.
+- **Pitfall:** Exploding gradients can make updates unstable.

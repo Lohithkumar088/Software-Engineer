@@ -6,6 +6,14 @@
 
 Build a model for a rare event while controlling false alerts.
 
+## Real-life analogy
+
+A pilot project checks a small measurable outcome before a larger rollout.
+
+## Why it exists
+
+Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
+
 ## How it works
 
 ### 1. Prepare
@@ -24,12 +32,6 @@ Choose a threshold on validation data using review capacity.
 
 Report precision, recall and cost on the held out period.
 
-## Worked scenario
-
-Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
-
-For this lesson, trace the scenario through Prepare → Train → Tune → Evaluate. Identify the input and output of each stage.
-
 ## Small example
 
 Requires scikit-learn. This toy example illustrates metric selection, not a production fraud model.
@@ -42,23 +44,21 @@ print('precision', precision_score(actual, alerts))
 print('recall', recall_score(actual, alerts))
 ```
 
-## Watch out
+## Real project use
 
-Random splits can leak future transaction patterns.
+Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
 
-## Try it
+### Try it
 
 Use the Credit card fraud detection workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Random splits can leak future transaction patterns.
 
-## Quick revision
+## Common mistakes
 
-- **Prepare:** Split transactions chronologically and inspect class imbalance.
-- **Train:** Fit a simple classifier using only available transaction features.
-- **Tune:** Choose a threshold on validation data using review capacity.
-- **Evaluate:** Report precision, recall and cost on the held out period.
-- **Pitfall:** Random splits can leak future transaction patterns.
+- Random splits can leak future transaction patterns.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Train stage in Credit card fraud detection?</summary>
 
@@ -77,3 +77,11 @@ Choose a threshold on validation data using review capacity.
 Report precision, recall and cost on the held out period.
 
 </details>
+
+## Quick revision
+
+- **Prepare:** Split transactions chronologically and inspect class imbalance.
+- **Train:** Fit a simple classifier using only available transaction features.
+- **Tune:** Choose a threshold on validation data using review capacity.
+- **Evaluate:** Report precision, recall and cost on the held out period.
+- **Pitfall:** Random splits can leak future transaction patterns.

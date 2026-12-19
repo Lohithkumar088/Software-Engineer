@@ -6,6 +6,14 @@
 
 Understand sparse routing in an expert model.
 
+## Real-life analogy
+
+A text writer repeatedly chooses the next piece of text using the context so far.
+
+## Why it exists
+
+A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
+
 ## How it works
 
 ### 1. Route
@@ -24,29 +32,25 @@ Combine the selected expert outputs using routing weights.
 
 Monitor routing and use load balancing during training.
 
-## Worked scenario
+## Small example
+
+Trace Route → Select → Combine → Balance using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
 
-For this lesson, trace the scenario through Route → Select → Combine → Balance. Identify the input and output of each stage.
-
-## Watch out
-
-Total model size can be much larger than active parameters per token.
-
-## Try it
+### Try it
 
 Use the Mixture of experts workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Total model size can be much larger than active parameters per token.
 
-## Quick revision
+## Common mistakes
 
-- **Route:** A learned router scores experts for each token.
-- **Select:** Choose a small subset of experts for computation.
-- **Combine:** Combine the selected expert outputs using routing weights.
-- **Balance:** Monitor routing and use load balancing during training.
-- **Pitfall:** Total model size can be much larger than active parameters per token.
+- Total model size can be much larger than active parameters per token.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Select stage in Mixture of experts?</summary>
 
@@ -65,3 +69,11 @@ Combine the selected expert outputs using routing weights.
 Monitor routing and use load balancing during training.
 
 </details>
+
+## Quick revision
+
+- **Route:** A learned router scores experts for each token.
+- **Select:** Choose a small subset of experts for computation.
+- **Combine:** Combine the selected expert outputs using routing weights.
+- **Balance:** Monitor routing and use load balancing during training.
+- **Pitfall:** Total model size can be much larger than active parameters per token.

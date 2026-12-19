@@ -6,6 +6,14 @@
 
 Explore temperature and sampling controls.
 
+## Real-life analogy
+
+A draft assistant proposes text that an editor checks before publication.
+
+## Why it exists
+
+A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
+
 ## How it works
 
 ### 1. Logits
@@ -24,12 +32,6 @@ Top p limits sampling to a set of likely tokens.
 
 Run repeated examples and assess diversity and correctness.
 
-## Worked scenario
-
-A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
-
-For this lesson, trace the scenario through Logits → Adjust → Sample → Compare. Identify the input and output of each stage.
-
 ## Small example
 
 Requires NumPy. Compare distributions for different temperatures.
@@ -42,23 +44,21 @@ for temperature in [0.5, 1.0, 2.0]:
     print(temperature, p / p.sum())
 ```
 
-## Watch out
+## Real project use
 
-Lower temperature does not guarantee identical or correct output.
+A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
 
-## Try it
+### Try it
 
 Use the Generation settings workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Lower temperature does not guarantee identical or correct output.
 
-## Quick revision
+## Common mistakes
 
-- **Logits:** Read the model scores for possible next tokens.
-- **Adjust:** Temperature changes the sharpness of the distribution.
-- **Sample:** Top p limits sampling to a set of likely tokens.
-- **Compare:** Run repeated examples and assess diversity and correctness.
-- **Pitfall:** Lower temperature does not guarantee identical or correct output.
+- Lower temperature does not guarantee identical or correct output.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Adjust stage in Generation settings?</summary>
 
@@ -77,3 +77,11 @@ Top p limits sampling to a set of likely tokens.
 Run repeated examples and assess diversity and correctness.
 
 </details>
+
+## Quick revision
+
+- **Logits:** Read the model scores for possible next tokens.
+- **Adjust:** Temperature changes the sharpness of the distribution.
+- **Sample:** Top p limits sampling to a set of likely tokens.
+- **Compare:** Run repeated examples and assess diversity and correctness.
+- **Pitfall:** Lower temperature does not guarantee identical or correct output.

@@ -6,6 +6,14 @@
 
 Build a searchable vector index with metadata.
 
+## Real-life analogy
+
+A librarian finds relevant pages before a researcher writes a sourced answer.
+
+## Why it exists
+
+A policy assistant answers questions from employee handbooks. Keep document IDs and permissions with each passage and check whether cited passages support the answer.
+
 ## How it works
 
 ### 1. Encode
@@ -24,29 +32,25 @@ Embed the question using the same model and search by similarity.
 
 Enforce user access constraints before returning candidates.
 
-## Worked scenario
+## Small example
+
+Trace Encode → Store → Query → Filter using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A policy assistant answers questions from employee handbooks. Keep document IDs and permissions with each passage and check whether cited passages support the answer.
 
-For this lesson, trace the scenario through Encode → Store → Query → Filter. Identify the input and output of each stage.
-
-## Watch out
-
-Changing embedding models generally requires reindexing.
-
-## Try it
+### Try it
 
 Use the Embedding indexes workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Changing embedding models generally requires reindexing.
 
-## Quick revision
+## Common mistakes
 
-- **Encode:** Embed each passage using the chosen embedding model.
-- **Store:** Save vectors with text IDs and access metadata.
-- **Query:** Embed the question using the same model and search by similarity.
-- **Filter:** Enforce user access constraints before returning candidates.
-- **Pitfall:** Changing embedding models generally requires reindexing.
+- Changing embedding models generally requires reindexing.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Store stage in Embedding indexes?</summary>
 
@@ -65,3 +69,11 @@ Embed the question using the same model and search by similarity.
 Enforce user access constraints before returning candidates.
 
 </details>
+
+## Quick revision
+
+- **Encode:** Embed each passage using the chosen embedding model.
+- **Store:** Save vectors with text IDs and access metadata.
+- **Query:** Embed the question using the same model and search by similarity.
+- **Filter:** Enforce user access constraints before returning candidates.
+- **Pitfall:** Changing embedding models generally requires reindexing.

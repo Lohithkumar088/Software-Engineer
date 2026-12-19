@@ -6,6 +6,14 @@
 
 Understand margins and kernel methods.
 
+## Real-life analogy
+
+A student practices on exercises and takes an exam on unseen questions.
+
+## Why it exists
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
 ## How it works
 
 ### 1. Map
@@ -24,29 +32,25 @@ Use a kernel when a nonlinear boundary is appropriate.
 
 Validate regularization and kernel settings.
 
-## Worked scenario
+## Small example
+
+Trace Map → Margin → Kernel → Tune using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
 
-For this lesson, trace the scenario through Map → Margin → Kernel → Tune. Identify the input and output of each stage.
-
-## Watch out
-
-Feature scaling and hyperparameters strongly affect results.
-
-## Try it
+### Try it
 
 Use the Support vector machines workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Feature scaling and hyperparameters strongly affect results.
 
-## Quick revision
+## Common mistakes
 
-- **Map:** Represent examples as feature vectors.
-- **Margin:** Find a boundary with a wide margin and penalize violations.
-- **Kernel:** Use a kernel when a nonlinear boundary is appropriate.
-- **Tune:** Validate regularization and kernel settings.
-- **Pitfall:** Feature scaling and hyperparameters strongly affect results.
+- Feature scaling and hyperparameters strongly affect results.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Margin stage in Support vector machines?</summary>
 
@@ -65,3 +69,11 @@ Use a kernel when a nonlinear boundary is appropriate.
 Validate regularization and kernel settings.
 
 </details>
+
+## Quick revision
+
+- **Map:** Represent examples as feature vectors.
+- **Margin:** Find a boundary with a wide margin and penalize violations.
+- **Kernel:** Use a kernel when a nonlinear boundary is appropriate.
+- **Tune:** Validate regularization and kernel settings.
+- **Pitfall:** Feature scaling and hyperparameters strongly affect results.

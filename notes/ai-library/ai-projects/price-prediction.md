@@ -6,6 +6,14 @@
 
 Build a reproducible regression baseline.
 
+## Real-life analogy
+
+A pilot project checks a small measurable outcome before a larger rollout.
+
+## Why it exists
+
+Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
+
 ## How it works
 
 ### 1. Prepare
@@ -24,29 +32,25 @@ Measure MAE on validation data and inspect residuals.
 
 Evaluate on held out examples and document limitations.
 
-## Worked scenario
+## Small example
+
+Trace Prepare → Fit → Compare → Report using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
 
-For this lesson, trace the scenario through Prepare → Fit → Compare → Report. Identify the input and output of each stage.
-
-## Watch out
-
-Listing price may differ from the final sale price.
-
-## Try it
+### Try it
 
 Use the Price prediction workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Listing price may differ from the final sale price.
 
-## Quick revision
+## Common mistakes
 
-- **Prepare:** Define the target and remove fields unavailable at prediction time.
-- **Fit:** Train a median baseline and a regression pipeline.
-- **Compare:** Measure MAE on validation data and inspect residuals.
-- **Report:** Evaluate on held out examples and document limitations.
-- **Pitfall:** Listing price may differ from the final sale price.
+- Listing price may differ from the final sale price.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Fit stage in Price prediction?</summary>
 
@@ -65,3 +69,11 @@ Measure MAE on validation data and inspect residuals.
 Evaluate on held out examples and document limitations.
 
 </details>
+
+## Quick revision
+
+- **Prepare:** Define the target and remove fields unavailable at prediction time.
+- **Fit:** Train a median baseline and a regression pipeline.
+- **Compare:** Measure MAE on validation data and inspect residuals.
+- **Report:** Evaluate on held out examples and document limitations.
+- **Pitfall:** Listing price may differ from the final sale price.

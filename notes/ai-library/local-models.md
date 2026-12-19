@@ -6,6 +6,14 @@
 
 Choose, run and evaluate open weight models on your own hardware.
 
+## Real-life analogy
+
+Packing a suitcase requires room for both the contents and the container.
+
+## Why it exists
+
+A laptop needs a local code assistant. Compare two compatible model artifacts on the same prompts while recording memory use and latency.
+
 ## How it works
 
 ### 1. Choosing a local model
@@ -24,11 +32,13 @@ Understand model artifacts and runtime compatibility.
 
 Compare precision options on a constrained device.
 
-## Worked scenario
+## Small example
+
+Trace Choosing a local model → Memory and hardware planning → Model formats and runtimes → Quantization on local devices using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A laptop needs a local code assistant. Compare two compatible model artifacts on the same prompts while recording memory use and latency.
-
-For this lesson, trace the scenario through Choosing a local model → Memory and hardware planning → Model formats and runtimes → Quantization on local devices. Identify the input and output of each stage.
 
 ## Hands on lab: Compare two models
 
@@ -36,23 +46,17 @@ Choose two models that fit your hardware. Use the same ten prompts, generation l
 
 **Check your result:** Compare task quality alongside speed and memory, and record model and runtime versions.
 
-## Watch out
-
-Work through the foundations before attempting the advanced lessons.
-
-## Try it
+### Try it
 
 Use the Local Models workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Work through the foundations before attempting the advanced lessons.
 
-## Quick revision
+## Common mistakes
 
-- **Choosing a local model:** Select a model using task quality, license and hardware constraints.
-- **Memory and hardware planning:** Estimate whether weights and context fit in available memory.
-- **Model formats and runtimes:** Understand model artifacts and runtime compatibility.
-- **Quantization on local devices:** Compare precision options on a constrained device.
-- **Pitfall:** Work through the foundations before attempting the advanced lessons.
+- Work through the foundations before attempting the advanced lessons.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Memory and hardware planning stage in Local Models?</summary>
 
@@ -71,3 +75,11 @@ Understand model artifacts and runtime compatibility.
 Compare precision options on a constrained device.
 
 </details>
+
+## Quick revision
+
+- **Choosing a local model:** Select a model using task quality, license and hardware constraints.
+- **Memory and hardware planning:** Estimate whether weights and context fit in available memory.
+- **Model formats and runtimes:** Understand model artifacts and runtime compatibility.
+- **Quantization on local devices:** Compare precision options on a constrained device.
+- **Pitfall:** Work through the foundations before attempting the advanced lessons.

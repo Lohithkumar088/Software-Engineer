@@ -6,6 +6,14 @@
 
 Choose metrics and validation splits for the actual task.
 
+## Real-life analogy
+
+A student practices on exercises and takes an exam on unseen questions.
+
+## Why it exists
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
 ## How it works
 
 ### 1. Split
@@ -24,37 +32,31 @@ Use precision and recall for classification or MAE for regression.
 
 Inspect error slices and tune on validation data before final testing.
 
-## Deeper explanation
+### Deeper explanation
 
 MAE averages absolute errors in the target's units. RMSE takes the square root of mean squared error and penalizes large misses more strongly. R² compares squared error with predicting the mean, and can be negative on held out data.
 
-## Practice check
+**Practice check:** For errors of 1 and 3, MAE is 2 and RMSE is the square root of 5.
 
-For errors of 1 and 3, MAE is 2 and RMSE is the square root of 5.
+## Small example
 
-## Worked scenario
+Trace Split → Predict → Measure → Decide using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
 
-For this lesson, trace the scenario through Split → Predict → Measure → Decide. Identify the input and output of each stage.
-
-## Watch out
-
-Accuracy can be misleading on imbalanced data.
-
-## Try it
+### Try it
 
 Use the Model evaluation workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Accuracy can be misleading on imbalanced data.
 
-## Quick revision
+## Common mistakes
 
-- **Split:** Choose random, grouped or time ordered splits to match deployment.
-- **Predict:** Generate predictions on data not used to fit the model.
-- **Measure:** Use precision and recall for classification or MAE for regression.
-- **Decide:** Inspect error slices and tune on validation data before final testing.
-- **Pitfall:** Accuracy can be misleading on imbalanced data.
+- Accuracy can be misleading on imbalanced data.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Predict stage in Model evaluation?</summary>
 
@@ -73,3 +75,11 @@ Use precision and recall for classification or MAE for regression.
 Inspect error slices and tune on validation data before final testing.
 
 </details>
+
+## Quick revision
+
+- **Split:** Choose random, grouped or time ordered splits to match deployment.
+- **Predict:** Generate predictions on data not used to fit the model.
+- **Measure:** Use precision and recall for classification or MAE for regression.
+- **Decide:** Inspect error slices and tune on validation data before final testing.
+- **Pitfall:** Accuracy can be misleading on imbalanced data.

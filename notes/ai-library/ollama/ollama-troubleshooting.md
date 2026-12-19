@@ -6,6 +6,14 @@
 
 Diagnose common model loading and connectivity problems.
 
+## Real-life analogy
+
+A local media player loads an installed file using a runtime on the same computer.
+
+## Why it exists
+
+Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
+
 ## How it works
 
 ### 1. Service
@@ -24,29 +32,25 @@ Inspect memory availability and reduce model size or context when necessary.
 
 Compare prompt speed and output after each change.
 
-## Worked scenario
+## Small example
+
+Trace Service → Model → Resources → Measure using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
 
-For this lesson, trace the scenario through Service → Model → Resources → Measure. Identify the input and output of each stage.
-
-## Watch out
-
-A slow response can come from memory pressure rather than network latency.
-
-## Try it
+### Try it
 
 Use the Local runtime troubleshooting workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A slow response can come from memory pressure rather than network latency.
 
-## Quick revision
+## Common mistakes
 
-- **Service:** Check that the Ollama service is running and reachable.
-- **Model:** Confirm the exact model tag is installed.
-- **Resources:** Inspect memory availability and reduce model size or context when necessary.
-- **Measure:** Compare prompt speed and output after each change.
-- **Pitfall:** A slow response can come from memory pressure rather than network latency.
+- A slow response can come from memory pressure rather than network latency.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Model stage in Local runtime troubleshooting?</summary>
 
@@ -65,6 +69,14 @@ Inspect memory availability and reduce model size or context when necessary.
 Compare prompt speed and output after each change.
 
 </details>
+
+## Quick revision
+
+- **Service:** Check that the Ollama service is running and reachable.
+- **Model:** Confirm the exact model tag is installed.
+- **Resources:** Inspect memory availability and reduce model size or context when necessary.
+- **Measure:** Compare prompt speed and output after each change.
+- **Pitfall:** A slow response can come from memory pressure rather than network latency.
 
 ## Further reading
 

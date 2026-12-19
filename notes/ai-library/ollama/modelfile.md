@@ -6,6 +6,14 @@
 
 Customize a local model configuration reproducibly.
 
+## Real-life analogy
+
+A local media player loads an installed file using a runtime on the same computer.
+
+## Why it exists
+
+Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
+
 ## How it works
 
 ### 1. Base
@@ -24,12 +32,6 @@ Create a named model with ollama create using the Modelfile.
 
 Evaluate responses against the base model on the same prompts.
 
-## Worked scenario
-
-Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
-
-For this lesson, trace the scenario through Base → Configure → Build → Compare. Identify the input and output of each stage.
-
 ## Small example
 
 Save as Modelfile, pull the base model, then run: ollama create study-helper -f Modelfile
@@ -40,23 +42,21 @@ PARAMETER temperature 0.3
 SYSTEM You explain engineering concepts with short examples.
 ```
 
-## Watch out
+## Real project use
 
-A system message changes behavior but does not retrain weights.
+Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
 
-## Try it
+### Try it
 
 Use the Modelfiles and settings workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A system message changes behavior but does not retrain weights.
 
-## Quick revision
+## Common mistakes
 
-- **Base:** Choose an installed base model in a Modelfile with FROM.
-- **Configure:** Set supported parameters and a system message for the task.
-- **Build:** Create a named model with ollama create using the Modelfile.
-- **Compare:** Evaluate responses against the base model on the same prompts.
-- **Pitfall:** A system message changes behavior but does not retrain weights.
+- A system message changes behavior but does not retrain weights.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Configure stage in Modelfiles and settings?</summary>
 
@@ -75,6 +75,14 @@ Create a named model with ollama create using the Modelfile.
 Evaluate responses against the base model on the same prompts.
 
 </details>
+
+## Quick revision
+
+- **Base:** Choose an installed base model in a Modelfile with FROM.
+- **Configure:** Set supported parameters and a system message for the task.
+- **Build:** Create a named model with ollama create using the Modelfile.
+- **Compare:** Evaluate responses against the base model on the same prompts.
+- **Pitfall:** A system message changes behavior but does not retrain weights.
 
 ## Further reading
 

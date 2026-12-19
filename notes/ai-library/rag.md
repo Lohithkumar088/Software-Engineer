@@ -6,6 +6,14 @@
 
 Ground answers in retrieved documents and evaluate the complete pipeline.
 
+## Real-life analogy
+
+A librarian finds relevant pages before a researcher writes a sourced answer.
+
+## Why it exists
+
+A policy assistant answers questions from employee handbooks. Keep document IDs and permissions with each passage and check whether cited passages support the answer.
+
 ## How it works
 
 ### 1. RAG fundamentals
@@ -24,11 +32,13 @@ Build a searchable vector index with metadata.
 
 Combine keyword matching with semantic retrieval.
 
-## Worked scenario
+## Small example
+
+Trace RAG fundamentals → Document parsing and chunking → Embedding indexes → Hybrid search using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A policy assistant answers questions from employee handbooks. Keep document IDs and permissions with each passage and check whether cited passages support the answer.
-
-For this lesson, trace the scenario through RAG fundamentals → Document parsing and chunking → Embedding indexes → Hybrid search. Identify the input and output of each stage.
 
 ## Hands on lab: Policy assistant
 
@@ -36,23 +46,17 @@ Write three short fictional policy documents with IDs. Split them into passages,
 
 **Check your result:** Include an unanswerable question. Check retrieval recall on labeled passages and whether answers cite supporting text.
 
-## Watch out
-
-Work through the foundations before attempting the advanced lessons.
-
-## Try it
+### Try it
 
 Use the Retrieval Augmented Generation workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Work through the foundations before attempting the advanced lessons.
 
-## Quick revision
+## Common mistakes
 
-- **RAG fundamentals:** Trace a question through retrieval and answer generation.
-- **Document parsing and chunking:** Choose passage boundaries that preserve context.
-- **Embedding indexes:** Build a searchable vector index with metadata.
-- **Hybrid search:** Combine keyword matching with semantic retrieval.
-- **Pitfall:** Work through the foundations before attempting the advanced lessons.
+- Work through the foundations before attempting the advanced lessons.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Document parsing and chunking stage in Retrieval Augmented Generation?</summary>
 
@@ -71,3 +75,11 @@ Build a searchable vector index with metadata.
 Combine keyword matching with semantic retrieval.
 
 </details>
+
+## Quick revision
+
+- **RAG fundamentals:** Trace a question through retrieval and answer generation.
+- **Document parsing and chunking:** Choose passage boundaries that preserve context.
+- **Embedding indexes:** Build a searchable vector index with metadata.
+- **Hybrid search:** Combine keyword matching with semantic retrieval.
+- **Pitfall:** Work through the foundations before attempting the advanced lessons.

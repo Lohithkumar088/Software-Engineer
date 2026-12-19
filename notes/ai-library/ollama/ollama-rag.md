@@ -6,6 +6,14 @@
 
 Connect local generation to a document index.
 
+## Real-life analogy
+
+A local media player loads an installed file using a runtime on the same computer.
+
+## Why it exists
+
+Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
+
 ## How it works
 
 ### 1. Prepare
@@ -24,29 +32,25 @@ Send selected passages and the question to a local chat model.
 
 Verify citations and handle questions without evidence.
 
-## Worked scenario
+## Small example
+
+Trace Prepare → Retrieve → Generate → Check using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 Run a study assistant on a local machine. Confirm the model is installed, send a chat request and inspect the response before building a larger app.
 
-For this lesson, trace the scenario through Prepare → Retrieve → Generate → Check. Identify the input and output of each stage.
-
-## Watch out
-
-Local inference does not remove the need for access control.
-
-## Try it
+### Try it
 
 Use the Local RAG with Ollama workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Local inference does not remove the need for access control.
 
-## Quick revision
+## Common mistakes
 
-- **Prepare:** Chunk documents and generate local embeddings.
-- **Retrieve:** Search the index for passages relevant to the question.
-- **Generate:** Send selected passages and the question to a local chat model.
-- **Check:** Verify citations and handle questions without evidence.
-- **Pitfall:** Local inference does not remove the need for access control.
+- Local inference does not remove the need for access control.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Retrieve stage in Local RAG with Ollama?</summary>
 
@@ -65,6 +69,14 @@ Send selected passages and the question to a local chat model.
 Verify citations and handle questions without evidence.
 
 </details>
+
+## Quick revision
+
+- **Prepare:** Chunk documents and generate local embeddings.
+- **Retrieve:** Search the index for passages relevant to the question.
+- **Generate:** Send selected passages and the question to a local chat model.
+- **Check:** Verify citations and handle questions without evidence.
+- **Pitfall:** Local inference does not remove the need for access control.
 
 ## Further reading
 

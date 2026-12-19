@@ -6,6 +6,14 @@
 
 Trace text into token IDs and understand context limits.
 
+## Real-life analogy
+
+A text writer repeatedly chooses the next piece of text using the context so far.
+
+## Why it exists
+
+A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
+
 ## How it works
 
 ### 1. Text
@@ -24,12 +32,6 @@ Count input and generated tokens against the context window.
 
 Convert generated token IDs back into text.
 
-## Worked scenario
-
-A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
-
-For this lesson, trace the scenario through Text → Tokenize → Budget → Decode. Identify the input and output of each stage.
-
 ## Small example
 
 This character counter is only a toy budget illustration, not a model tokenizer.
@@ -41,23 +43,21 @@ print('Words:', len(text.split()))
 # Use the selected model's tokenizer for real token counts.
 ```
 
-## Watch out
+## Real project use
 
-A token is not always a word and tokenizers differ by model.
+A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
 
-## Try it
+### Try it
 
 Use the Tokenization and context workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A token is not always a word and tokenizers differ by model.
 
-## Quick revision
+## Common mistakes
 
-- **Text:** Start with a prompt containing ordinary and unusual words.
-- **Tokenize:** The tokenizer splits text into vocabulary units and maps them to IDs.
-- **Budget:** Count input and generated tokens against the context window.
-- **Decode:** Convert generated token IDs back into text.
-- **Pitfall:** A token is not always a word and tokenizers differ by model.
+- A token is not always a word and tokenizers differ by model.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Tokenize stage in Tokenization and context?</summary>
 
@@ -76,3 +76,11 @@ Count input and generated tokens against the context window.
 Convert generated token IDs back into text.
 
 </details>
+
+## Quick revision
+
+- **Text:** Start with a prompt containing ordinary and unusual words.
+- **Tokenize:** The tokenizer splits text into vocabulary units and maps them to IDs.
+- **Budget:** Count input and generated tokens against the context window.
+- **Decode:** Convert generated token IDs back into text.
+- **Pitfall:** A token is not always a word and tokenizers differ by model.

@@ -20,6 +20,19 @@ const cases = {
   "data-foundations": "An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.",
   "ai-projects": "Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve."
 };
+const analogies = {
+  "ai-foundations": "A navigation app represents roads and compares possible routes to a destination.",
+  "data-foundations": "A ledger is useful only when its rows and totals can be checked against the receipts.",
+  "machine-learning": "A student practices on exercises and takes an exam on unseen questions.",
+  "deep-learning": "A series of filters extracts increasingly complex patterns from an image.",
+  "generative-ai": "A draft assistant proposes text that an editor checks before publication.",
+  "llms": "A text writer repeatedly chooses the next piece of text using the context so far.",
+  "rag": "A librarian finds relevant pages before a researcher writes a sourced answer.",
+  "agentic-ai": "A coordinator assigns tasks to specialists and checks their results.",
+  "ollama": "A local media player loads an installed file using a runtime on the same computer.",
+  "local-models": "Packing a suitcase requires room for both the contents and the container.",
+  "ai-projects": "A pilot project checks a small measurable outcome before a larger rollout."
+};
 const source = fs.readFileSync(path.join(__dirname, "ai-library-curriculum.txt"), "utf8");
 const groups = [];
 let group;
@@ -74,21 +87,27 @@ function materialize() {
       const md = [
         "# " + l.title, "", "> " + l.hook, "",
         "## In one line", "", l.hook, "",
+        "## Real-life analogy", "", analogies[g.id], "",
+        "## Why it exists", "", cases[g.id], "",
         "## How it works", "",
         ...l.steps.flatMap((s, i) => ["### " + (i + 1) + ". " + s.label, "", s.note, ""]),
-        ...(deepDive ? ["## Deeper explanation", "", deepDive[0], "", "## Practice check", "", deepDive[1], ""] : []),
-        "## Worked scenario", "", cases[g.id], "",
-        "For this lesson, trace the scenario through " + l.steps.map(s => s.label).join(" → ") + ". Identify the input and output of each stage.", "",
+        ...(deepDive ? ["### Deeper explanation", "", deepDive[0], "", "**Practice check:** " + deepDive[1], ""] : []),
+        "## Small example", "",
+        ...(example ? [example[1], "", "```" + example[0], example[2], "```", ""] :
+          ["Trace " + l.steps.map(s => s.label).join(" → ") + " using the scenario below. Identify the input and output of each stage.", ""]),
+        "## Real project use", "", cases[g.id], "",
         ...(l.id === "overview" && labs[g.id] ? ["## Hands on lab: " + labs[g.id][0], "", labs[g.id][1], "", "**Check your result:** " + labs[g.id][2], ""] : []),
-        ...(example ? ["## Small example", "", example[1], "", "```" + example[0], example[2], "```", ""] : []),
-        "## Watch out", "", l.pitfall, "",
-        "## Try it", "",
+        "### Try it", "",
         "Use the " + l.title + " workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: " + l.pitfall, "",
+        "## Common mistakes", "",
+        "- " + l.pitfall,
+        "- Skipping the input assumptions makes the result hard to interpret.",
+        "- Checking only a successful example can hide failure cases.", "",
+        "## Interview corner", "",
+        ...l.steps.slice(1).flatMap(s => ["<details><summary>What happens at the " + s.label + " stage in " + l.title + "?</summary>", "", s.note, "", "</details>", ""]),
         "## Quick revision", "",
         ...l.steps.map(s => "- **" + s.label + ":** " + s.note),
         "- **Pitfall:** " + l.pitfall, "",
-        "## Interview questions", "",
-        ...l.steps.slice(1).flatMap(s => ["<details><summary>What happens at the " + s.label + " stage in " + l.title + "?</summary>", "", s.note, "", "</details>", ""]),
         ...(g.id === "ollama" ? ["## Further reading", "", "[Ollama CLI](https://docs.ollama.com/cli) · [Chat API](https://docs.ollama.com/api/chat) · [Embeddings API](https://docs.ollama.com/api/embed) · [Modelfile reference](https://docs.ollama.com/modelfile)", ""] : [])
       ].join("\n");
       write(notePath, md);

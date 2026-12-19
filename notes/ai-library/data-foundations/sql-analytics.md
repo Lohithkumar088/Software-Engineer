@@ -6,6 +6,14 @@
 
 Aggregate and join tables for a modeling dataset.
 
+## Real-life analogy
+
+A ledger is useful only when its rows and totals can be checked against the receipts.
+
+## Why it exists
+
+An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.
+
 ## How it works
 
 ### 1. Filter
@@ -24,12 +32,6 @@ Group records by entity to calculate features.
 
 Check duplicates and compare totals against the source.
 
-## Worked scenario
-
-An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.
-
-For this lesson, trace the scenario through Filter → Join → Aggregate → Validate. Identify the input and output of each stage.
-
 ## Small example
 
 For an orders table, aggregate within each customer.
@@ -41,23 +43,21 @@ WHERE order_date >= '2026-01-01'
 GROUP BY customer_id;
 ```
 
-## Watch out
+## Real project use
 
-A many to many join can multiply rows.
+An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.
 
-## Try it
+### Try it
 
 Use the SQL for analytics workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A many to many join can multiply rows.
 
-## Quick revision
+## Common mistakes
 
-- **Filter:** Select rows within the intended time window.
-- **Join:** Join tables on stable keys and check row counts.
-- **Aggregate:** Group records by entity to calculate features.
-- **Validate:** Check duplicates and compare totals against the source.
-- **Pitfall:** A many to many join can multiply rows.
+- A many to many join can multiply rows.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Join stage in SQL for analytics?</summary>
 
@@ -76,3 +76,11 @@ Group records by entity to calculate features.
 Check duplicates and compare totals against the source.
 
 </details>
+
+## Quick revision
+
+- **Filter:** Select rows within the intended time window.
+- **Join:** Join tables on stable keys and check row counts.
+- **Aggregate:** Group records by entity to calculate features.
+- **Validate:** Check duplicates and compare totals against the source.
+- **Pitfall:** A many to many join can multiply rows.

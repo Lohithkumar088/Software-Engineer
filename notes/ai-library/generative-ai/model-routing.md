@@ -6,6 +6,14 @@
 
 Route tasks by capability, cost and data policy.
 
+## Real-life analogy
+
+A draft assistant proposes text that an editor checks before publication.
+
+## Why it exists
+
+A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
+
 ## How it works
 
 ### 1. Inspect
@@ -24,29 +32,25 @@ Measure quality and cost for each route on representative cases.
 
 Use a permitted fallback or return a clear failure.
 
-## Worked scenario
+## Small example
+
+Trace Inspect → Route → Evaluate → Fallback using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
 
-For this lesson, trace the scenario through Inspect → Route → Evaluate → Fallback. Identify the input and output of each stage.
-
-## Watch out
-
-A cheaper route may fail on difficult examples.
-
-## Try it
+### Try it
 
 Use the Model routing workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A cheaper route may fail on difficult examples.
 
-## Quick revision
+## Common mistakes
 
-- **Inspect:** Classify a request by task, sensitivity and complexity.
-- **Route:** Choose an eligible model using explicit routing rules.
-- **Evaluate:** Measure quality and cost for each route on representative cases.
-- **Fallback:** Use a permitted fallback or return a clear failure.
-- **Pitfall:** A cheaper route may fail on difficult examples.
+- A cheaper route may fail on difficult examples.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Route stage in Model routing?</summary>
 
@@ -65,3 +69,11 @@ Measure quality and cost for each route on representative cases.
 Use a permitted fallback or return a clear failure.
 
 </details>
+
+## Quick revision
+
+- **Inspect:** Classify a request by task, sensitivity and complexity.
+- **Route:** Choose an eligible model using explicit routing rules.
+- **Evaluate:** Measure quality and cost for each route on representative cases.
+- **Fallback:** Use a permitted fallback or return a clear failure.
+- **Pitfall:** A cheaper route may fail on difficult examples.

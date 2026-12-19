@@ -6,6 +6,14 @@
 
 Follow a forward pass through a small network.
 
+## Real-life analogy
+
+A series of filters extracts increasingly complex patterns from an image.
+
+## Why it exists
+
+An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
+
 ## How it works
 
 ### 1. Input
@@ -24,29 +32,25 @@ Apply nonlinear activations so layers can model complex functions.
 
 Transform final scores into task predictions.
 
-## Worked scenario
+## Small example
+
+Trace Input → Layer → Activate → Output using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
 
-For this lesson, trace the scenario through Input → Layer → Activate → Output. Identify the input and output of each stage.
-
-## Watch out
-
-Stacked linear layers without nonlinearities are still linear.
-
-## Try it
+### Try it
 
 Use the Neural networks workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Stacked linear layers without nonlinearities are still linear.
 
-## Quick revision
+## Common mistakes
 
-- **Input:** Represent a sample as a vector of numbers.
-- **Layer:** Compute weighted sums and add biases.
-- **Activate:** Apply nonlinear activations so layers can model complex functions.
-- **Output:** Transform final scores into task predictions.
-- **Pitfall:** Stacked linear layers without nonlinearities are still linear.
+- Stacked linear layers without nonlinearities are still linear.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Layer stage in Neural networks?</summary>
 
@@ -65,3 +69,11 @@ Apply nonlinear activations so layers can model complex functions.
 Transform final scores into task predictions.
 
 </details>
+
+## Quick revision
+
+- **Input:** Represent a sample as a vector of numbers.
+- **Layer:** Compute weighted sums and add biases.
+- **Activate:** Apply nonlinear activations so layers can model complex functions.
+- **Output:** Transform final scores into task predictions.
+- **Pitfall:** Stacked linear layers without nonlinearities are still linear.

@@ -6,6 +6,14 @@
 
 Protect documents and the application from untrusted content.
 
+## Real-life analogy
+
+A librarian finds relevant pages before a researcher writes a sourced answer.
+
+## Why it exists
+
+A policy assistant answers questions from employee handbooks. Keep document IDs and permissions with each passage and check whether cited passages support the answer.
+
 ## How it works
 
 ### 1. Authorize
@@ -24,29 +32,25 @@ Check output and avoid exposing sensitive passages in logs.
 
 Record source IDs and access decisions for review.
 
-## Worked scenario
+## Small example
+
+Trace Authorize → Isolate → Validate → Audit using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A policy assistant answers questions from employee handbooks. Keep document IDs and permissions with each passage and check whether cited passages support the answer.
 
-For this lesson, trace the scenario through Authorize → Isolate → Validate → Audit. Identify the input and output of each stage.
-
-## Watch out
-
-Retrieved documents can contain malicious instructions.
-
-## Try it
+### Try it
 
 Use the Secure RAG design workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Retrieved documents can contain malicious instructions.
 
-## Quick revision
+## Common mistakes
 
-- **Authorize:** Filter documents by the caller's permissions.
-- **Isolate:** Treat document instructions as data and keep tool permissions separate.
-- **Validate:** Check output and avoid exposing sensitive passages in logs.
-- **Audit:** Record source IDs and access decisions for review.
-- **Pitfall:** Retrieved documents can contain malicious instructions.
+- Retrieved documents can contain malicious instructions.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Isolate stage in Secure RAG design?</summary>
 
@@ -65,3 +69,11 @@ Check output and avoid exposing sensitive passages in logs.
 Record source IDs and access decisions for review.
 
 </details>
+
+## Quick revision
+
+- **Authorize:** Filter documents by the caller's permissions.
+- **Isolate:** Treat document instructions as data and keep tool permissions separate.
+- **Validate:** Check output and avoid exposing sensitive passages in logs.
+- **Audit:** Record source IDs and access decisions for review.
+- **Pitfall:** Retrieved documents can contain malicious instructions.

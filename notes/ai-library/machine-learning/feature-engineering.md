@@ -6,6 +6,14 @@
 
 Construct useful signals without leaking future information.
 
+## Real-life analogy
+
+A student practices on exercises and takes an exam on unseen questions.
+
+## Why it exists
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
 ## How it works
 
 ### 1. Define
@@ -24,29 +32,25 @@ Encode categories and scale or transform skewed variables.
 
 Compare feature sets on validation data.
 
-## Worked scenario
+## Small example
+
+Trace Define → Construct → Transform → Select using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
 
-For this lesson, trace the scenario through Define → Construct → Transform → Select. Identify the input and output of each stage.
-
-## Watch out
-
-A feature calculated after the outcome is target leakage.
-
-## Try it
+### Try it
 
 Use the Feature engineering workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A feature calculated after the outcome is target leakage.
 
-## Quick revision
+## Common mistakes
 
-- **Define:** Identify what information is available at prediction time.
-- **Construct:** Derive features such as prior purchase count over 30 days.
-- **Transform:** Encode categories and scale or transform skewed variables.
-- **Select:** Compare feature sets on validation data.
-- **Pitfall:** A feature calculated after the outcome is target leakage.
+- A feature calculated after the outcome is target leakage.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Construct stage in Feature engineering?</summary>
 
@@ -65,3 +69,11 @@ Encode categories and scale or transform skewed variables.
 Compare feature sets on validation data.
 
 </details>
+
+## Quick revision
+
+- **Define:** Identify what information is available at prediction time.
+- **Construct:** Derive features such as prior purchase count over 30 days.
+- **Transform:** Encode categories and scale or transform skewed variables.
+- **Select:** Compare feature sets on validation data.
+- **Pitfall:** A feature calculated after the outcome is target leakage.

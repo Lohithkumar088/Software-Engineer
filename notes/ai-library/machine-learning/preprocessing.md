@@ -6,6 +6,14 @@
 
 Handle missing values, duplicates and categorical inputs.
 
+## Real-life analogy
+
+A student practices on exercises and takes an exam on unseen questions.
+
+## Why it exists
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
 ## How it works
 
 ### 1. Inspect
@@ -24,19 +32,11 @@ Encode categories and scale numeric features when needed.
 
 Apply the fitted transformations unchanged to validation data.
 
-## Deeper explanation
+### Deeper explanation
 
 Fit imputers, encoders and scalers only on training rows. A pipeline applies the fitted transformations to validation and production data, including a defined policy for unseen categories.
 
-## Practice check
-
-For training values [12, missing, 18], median imputation fills the missing value with 15. Apply 15 to a missing validation value too.
-
-## Worked scenario
-
-A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
-
-For this lesson, trace the scenario through Inspect → Clean → Encode → Validate. Identify the input and output of each stage.
+**Practice check:** For training values [12, missing, 18], median imputation fills the missing value with 15. Apply 15 to a missing validation value too.
 
 ## Small example
 
@@ -50,23 +50,21 @@ median = train.median()
 print(valid.fillna(median).tolist())
 ```
 
-## Watch out
+## Real project use
 
-Dropping all incomplete rows can bias the dataset.
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
 
-## Try it
+### Try it
 
 Use the Data preprocessing workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Dropping all incomplete rows can bias the dataset.
 
-## Quick revision
+## Common mistakes
 
-- **Inspect:** Check column types, missingness and duplicate records.
-- **Clean:** Choose an imputation strategy using training data only.
-- **Encode:** Encode categories and scale numeric features when needed.
-- **Validate:** Apply the fitted transformations unchanged to validation data.
-- **Pitfall:** Dropping all incomplete rows can bias the dataset.
+- Dropping all incomplete rows can bias the dataset.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Clean stage in Data preprocessing?</summary>
 
@@ -85,3 +83,11 @@ Encode categories and scale numeric features when needed.
 Apply the fitted transformations unchanged to validation data.
 
 </details>
+
+## Quick revision
+
+- **Inspect:** Check column types, missingness and duplicate records.
+- **Clean:** Choose an imputation strategy using training data only.
+- **Encode:** Encode categories and scale numeric features when needed.
+- **Validate:** Apply the fitted transformations unchanged to validation data.
+- **Pitfall:** Dropping all incomplete rows can bias the dataset.

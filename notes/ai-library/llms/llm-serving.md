@@ -6,6 +6,14 @@
 
 Balance latency and throughput for concurrent requests.
 
+## Real-life analogy
+
+A text writer repeatedly chooses the next piece of text using the context so far.
+
+## Why it exists
+
+A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
+
 ## How it works
 
 ### 1. Queue
@@ -24,29 +32,25 @@ Schedule decoding across active requests as slots become available.
 
 Track time to first token, output speed and tail latency.
 
-## Worked scenario
+## Small example
+
+Trace Queue → Prefill → Batch → Measure using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
 
-For this lesson, trace the scenario through Queue → Prefill → Batch → Measure. Identify the input and output of each stage.
-
-## Watch out
-
-Large batches can improve throughput while increasing latency.
-
-## Try it
+### Try it
 
 Use the LLM serving and batching workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Large batches can improve throughput while increasing latency.
 
-## Quick revision
+## Common mistakes
 
-- **Queue:** Accept requests with token and resource limits.
-- **Prefill:** Process prompts and allocate cache memory.
-- **Batch:** Schedule decoding across active requests as slots become available.
-- **Measure:** Track time to first token, output speed and tail latency.
-- **Pitfall:** Large batches can improve throughput while increasing latency.
+- Large batches can improve throughput while increasing latency.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Prefill stage in LLM serving and batching?</summary>
 
@@ -65,3 +69,11 @@ Schedule decoding across active requests as slots become available.
 Track time to first token, output speed and tail latency.
 
 </details>
+
+## Quick revision
+
+- **Queue:** Accept requests with token and resource limits.
+- **Prefill:** Process prompts and allocate cache memory.
+- **Batch:** Schedule decoding across active requests as slots become available.
+- **Measure:** Track time to first token, output speed and tail latency.
+- **Pitfall:** Large batches can improve throughput while increasing latency.

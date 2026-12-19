@@ -6,6 +6,14 @@
 
 Calculate how a token weights other tokens.
 
+## Real-life analogy
+
+A series of filters extracts increasingly complex patterns from an image.
+
+## Why it exists
+
+An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
+
 ## How it works
 
 ### 1. Project
@@ -24,19 +32,11 @@ Apply softmax over allowed key positions.
 
 Weight value vectors by attention scores to form the output.
 
-## Deeper explanation
+### Deeper explanation
 
 Scaled dot product attention computes softmax(QKᵀ / sqrt(d))V. A causal mask removes future positions before softmax. Each row of the resulting weights sums to one over allowed positions.
 
-## Practice check
-
-For two equal allowed scores, softmax assigns each weight 0.5. The output is the average of their value vectors.
-
-## Worked scenario
-
-An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
-
-For this lesson, trace the scenario through Project → Score → Normalize → Combine. Identify the input and output of each stage.
+**Practice check:** For two equal allowed scores, softmax assigns each weight 0.5. The output is the average of their value vectors.
 
 ## Small example
 
@@ -52,23 +52,21 @@ weights /= weights.sum(axis=-1, keepdims=True)
 print(weights @ V)
 ```
 
-## Watch out
+## Real project use
 
-Attention weights are not a reliable explanation of a model decision.
+An image classifier distinguishes bicycles from cars. Trace pixel tensors through learned filters and compare predictions with labels on unseen images.
 
-## Try it
+### Try it
 
 Use the Attention mechanism workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Attention weights are not a reliable explanation of a model decision.
 
-## Quick revision
+## Common mistakes
 
-- **Project:** Map token representations into queries, keys and values.
-- **Score:** Compute scaled query key dot products and apply a causal mask if needed.
-- **Normalize:** Apply softmax over allowed key positions.
-- **Combine:** Weight value vectors by attention scores to form the output.
-- **Pitfall:** Attention weights are not a reliable explanation of a model decision.
+- Attention weights are not a reliable explanation of a model decision.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Score stage in Attention mechanism?</summary>
 
@@ -87,3 +85,11 @@ Apply softmax over allowed key positions.
 Weight value vectors by attention scores to form the output.
 
 </details>
+
+## Quick revision
+
+- **Project:** Map token representations into queries, keys and values.
+- **Score:** Compute scaled query key dot products and apply a causal mask if needed.
+- **Normalize:** Apply softmax over allowed key positions.
+- **Combine:** Weight value vectors by attention scores to form the output.
+- **Pitfall:** Attention weights are not a reliable explanation of a model decision.

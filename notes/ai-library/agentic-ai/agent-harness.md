@@ -6,6 +6,14 @@
 
 Build a controlled execution loop around a model.
 
+## Real-life analogy
+
+A coordinator assigns tasks to specialists and checks their results.
+
+## Why it exists
+
+A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
+
 ## How it works
 
 ### 1. Configure
@@ -24,12 +32,6 @@ Record results and decide whether another step is needed.
 
 Stop on completion, failure or budget exhaustion.
 
-## Worked scenario
-
-A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
-
-For this lesson, trace the scenario through Configure → Act → Observe → Finish. Identify the input and output of each stage.
-
 ## Small example
 
 A bounded loop with a simple deterministic action as a stand in for a model.
@@ -44,23 +46,21 @@ else:
     print('Step budget reached')
 ```
 
-## Watch out
+## Real project use
 
-Repeated actions can create loops and unexpected costs.
+A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
 
-## Try it
+### Try it
 
 Use the Agent harnesses and loops workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Repeated actions can create loops and unexpected costs.
 
-## Quick revision
+## Common mistakes
 
-- **Configure:** Set instructions, tools, context and budgets in the harness.
-- **Act:** Ask the model for a next action and validate it.
-- **Observe:** Record results and decide whether another step is needed.
-- **Finish:** Stop on completion, failure or budget exhaustion.
-- **Pitfall:** Repeated actions can create loops and unexpected costs.
+- Repeated actions can create loops and unexpected costs.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Act stage in Agent harnesses and loops?</summary>
 
@@ -79,3 +79,11 @@ Record results and decide whether another step is needed.
 Stop on completion, failure or budget exhaustion.
 
 </details>
+
+## Quick revision
+
+- **Configure:** Set instructions, tools, context and budgets in the harness.
+- **Act:** Ask the model for a next action and validate it.
+- **Observe:** Record results and decide whether another step is needed.
+- **Finish:** Stop on completion, failure or budget exhaustion.
+- **Pitfall:** Repeated actions can create loops and unexpected costs.

@@ -6,6 +6,14 @@
 
 Estimate class probabilities and choose a decision threshold.
 
+## Real-life analogy
+
+A student practices on exercises and takes an exam on unseen questions.
+
+## Why it exists
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
 ## How it works
 
 ### 1. Score
@@ -24,19 +32,11 @@ Fit coefficients with a classification loss such as log loss.
 
 Choose a threshold using the cost of false positives and negatives.
 
-## Deeper explanation
+### Deeper explanation
 
 The sigmoid is 1 / (1 + exp(-z)). A score of zero maps to 0.5. Moving the threshold lower generally flags more cases, which can increase recall and false positives.
 
-## Practice check
-
-For 10 actual positives, a model flags 8 and catches 6. Precision is 6/8 and recall is 6/10.
-
-## Worked scenario
-
-A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
-
-For this lesson, trace the scenario through Score → Probability → Train → Decide. Identify the input and output of each stage.
+**Practice check:** For 10 actual positives, a model flags 8 and catches 6. Precision is 6/8 and recall is 6/10.
 
 ## Small example
 
@@ -49,23 +49,21 @@ p = model.predict_proba([[3]])[0, 1]
 print(p, int(p >= 0.4))
 ```
 
-## Watch out
+## Real project use
 
-A default threshold of 0.5 may be unsuitable for rare fraud.
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
 
-## Try it
+### Try it
 
 Use the Logistic regression workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A default threshold of 0.5 may be unsuitable for rare fraud.
 
-## Quick revision
+## Common mistakes
 
-- **Score:** Compute a weighted sum of input features.
-- **Probability:** Apply the sigmoid function to map the score to zero through one.
-- **Train:** Fit coefficients with a classification loss such as log loss.
-- **Decide:** Choose a threshold using the cost of false positives and negatives.
-- **Pitfall:** A default threshold of 0.5 may be unsuitable for rare fraud.
+- A default threshold of 0.5 may be unsuitable for rare fraud.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Probability stage in Logistic regression?</summary>
 
@@ -84,3 +82,11 @@ Fit coefficients with a classification loss such as log loss.
 Choose a threshold using the cost of false positives and negatives.
 
 </details>
+
+## Quick revision
+
+- **Score:** Compute a weighted sum of input features.
+- **Probability:** Apply the sigmoid function to map the score to zero through one.
+- **Train:** Fit coefficients with a classification loss such as log loss.
+- **Decide:** Choose a threshold using the cost of false positives and negatives.
+- **Pitfall:** A default threshold of 0.5 may be unsuitable for rare fraud.

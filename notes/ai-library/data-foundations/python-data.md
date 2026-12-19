@@ -6,6 +6,14 @@
 
 Load, inspect and transform a small table with pandas.
 
+## Real-life analogy
+
+A ledger is useful only when its rows and totals can be checked against the receipts.
+
+## Why it exists
+
+An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.
+
 ## How it works
 
 ### 1. Load
@@ -24,29 +32,25 @@ Filter rows and derive a new column using vectorized operations.
 
 Save a cleaned table without the accidental index column.
 
-## Worked scenario
+## Small example
+
+Trace Load → Inspect → Transform → Export using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.
 
-For this lesson, trace the scenario through Load → Inspect → Transform → Export. Identify the input and output of each stage.
-
-## Watch out
-
-Check types after parsing dates and numeric fields.
-
-## Try it
+### Try it
 
 Use the Python for data work workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Check types after parsing dates and numeric fields.
 
-## Quick revision
+## Common mistakes
 
-- **Load:** Read a CSV with explicit types where needed.
-- **Inspect:** Review columns, missing values and representative rows.
-- **Transform:** Filter rows and derive a new column using vectorized operations.
-- **Export:** Save a cleaned table without the accidental index column.
-- **Pitfall:** Check types after parsing dates and numeric fields.
+- Check types after parsing dates and numeric fields.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Inspect stage in Python for data work?</summary>
 
@@ -65,3 +69,11 @@ Filter rows and derive a new column using vectorized operations.
 Save a cleaned table without the accidental index column.
 
 </details>
+
+## Quick revision
+
+- **Load:** Read a CSV with explicit types where needed.
+- **Inspect:** Review columns, missing values and representative rows.
+- **Transform:** Filter rows and derive a new column using vectorized operations.
+- **Export:** Save a cleaned table without the accidental index column.
+- **Pitfall:** Check types after parsing dates and numeric fields.

@@ -6,6 +6,14 @@
 
 Explore customer groups using behavioral features.
 
+## Real-life analogy
+
+A pilot project checks a small measurable outcome before a larger rollout.
+
+## Why it exists
+
+Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
+
 ## How it works
 
 ### 1. Aggregate
@@ -24,29 +32,25 @@ Compare several K means settings and inspect cluster stability.
 
 Describe groups using original units and validate business usefulness.
 
-## Worked scenario
+## Small example
+
+Trace Aggregate → Scale → Cluster → Interpret using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
 
-For this lesson, trace the scenario through Aggregate → Scale → Cluster → Interpret. Identify the input and output of each stage.
-
-## Watch out
-
-Clusters are not automatically meaningful customer types.
-
-## Try it
+### Try it
 
 Use the Customer segmentation workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Clusters are not automatically meaningful customer types.
 
-## Quick revision
+## Common mistakes
 
-- **Aggregate:** Compute customer recency, frequency and spend over a fixed window.
-- **Scale:** Scale features and inspect outliers.
-- **Cluster:** Compare several K means settings and inspect cluster stability.
-- **Interpret:** Describe groups using original units and validate business usefulness.
-- **Pitfall:** Clusters are not automatically meaningful customer types.
+- Clusters are not automatically meaningful customer types.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Scale stage in Customer segmentation?</summary>
 
@@ -65,3 +69,11 @@ Compare several K means settings and inspect cluster stability.
 Describe groups using original units and validate business usefulness.
 
 </details>
+
+## Quick revision
+
+- **Aggregate:** Compute customer recency, frequency and spend over a fixed window.
+- **Scale:** Scale features and inspect outliers.
+- **Cluster:** Compare several K means settings and inspect cluster stability.
+- **Interpret:** Describe groups using original units and validate business usefulness.
+- **Pitfall:** Clusters are not automatically meaningful customer types.

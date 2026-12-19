@@ -6,6 +6,14 @@
 
 Separate data, model and application responsibilities.
 
+## Real-life analogy
+
+A navigation app represents roads and compares possible routes to a destination.
+
+## Why it exists
+
+A help desk routes tickets to a team. Compare a fixed keyword rule with a learned classifier and check mistakes before allowing automatic routing.
+
 ## How it works
 
 ### 1. Ingest
@@ -24,29 +32,25 @@ Expose predictions through a versioned interface.
 
 Monitor quality, latency and failure rates in production.
 
-## Worked scenario
+## Small example
+
+Trace Ingest → Train → Serve → Observe using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A help desk routes tickets to a team. Compare a fixed keyword rule with a learned classifier and check mistakes before allowing automatic routing.
 
-For this lesson, trace the scenario through Ingest → Train → Serve → Observe. Identify the input and output of each stage.
-
-## Watch out
-
-A good offline score does not guarantee production value.
-
-## Try it
+### Try it
 
 Use the AI system architecture workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A good offline score does not guarantee production value.
 
-## Quick revision
+## Common mistakes
 
-- **Ingest:** Collect and validate data with clear access rules.
-- **Train:** Build and evaluate a model against a baseline.
-- **Serve:** Expose predictions through a versioned interface.
-- **Observe:** Monitor quality, latency and failure rates in production.
-- **Pitfall:** A good offline score does not guarantee production value.
+- A good offline score does not guarantee production value.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Train stage in AI system architecture?</summary>
 
@@ -65,3 +69,11 @@ Expose predictions through a versioned interface.
 Monitor quality, latency and failure rates in production.
 
 </details>
+
+## Quick revision
+
+- **Ingest:** Collect and validate data with clear access rules.
+- **Train:** Build and evaluate a model against a baseline.
+- **Serve:** Expose predictions through a versioned interface.
+- **Observe:** Monitor quality, latency and failure rates in production.
+- **Pitfall:** A good offline score does not guarantee production value.

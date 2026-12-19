@@ -6,6 +6,14 @@
 
 Understand intelligent systems, reasoning and the limits of automation.
 
+## Real-life analogy
+
+A navigation app represents roads and compares possible routes to a destination.
+
+## Why it exists
+
+A help desk routes tickets to a team. Compare a fixed keyword rule with a learned classifier and check mistakes before allowing automatic routing.
+
 ## How it works
 
 ### 1. AI fundamentals
@@ -24,11 +32,13 @@ Represent facts and relationships to derive conclusions.
 
 Identify risks across data, model behavior and deployment.
 
-## Worked scenario
+## Small example
+
+Trace AI fundamentals → Search and planning → Knowledge and reasoning → Responsible AI using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A help desk routes tickets to a team. Compare a fixed keyword rule with a learned classifier and check mistakes before allowing automatic routing.
-
-For this lesson, trace the scenario through AI fundamentals → Search and planning → Knowledge and reasoning → Responsible AI. Identify the input and output of each stage.
 
 ## Hands on lab: Ticket routing
 
@@ -36,23 +46,17 @@ Write a rule that routes tickets containing 'invoice' to billing. Compare it wit
 
 **Check your result:** Count errors for each approach and explain which cases need human review.
 
-## Watch out
-
-Work through the foundations before attempting the advanced lessons.
-
-## Try it
+### Try it
 
 Use the Artificial Intelligence workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Work through the foundations before attempting the advanced lessons.
 
-## Quick revision
+## Common mistakes
 
-- **AI fundamentals:** Distinguish AI, machine learning and deep learning through a concrete decision.
-- **Search and planning:** Explore how an agent selects actions in a state space.
-- **Knowledge and reasoning:** Represent facts and relationships to derive conclusions.
-- **Responsible AI:** Identify risks across data, model behavior and deployment.
-- **Pitfall:** Work through the foundations before attempting the advanced lessons.
+- Work through the foundations before attempting the advanced lessons.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Search and planning stage in Artificial Intelligence?</summary>
 
@@ -71,3 +75,11 @@ Represent facts and relationships to derive conclusions.
 Identify risks across data, model behavior and deployment.
 
 </details>
+
+## Quick revision
+
+- **AI fundamentals:** Distinguish AI, machine learning and deep learning through a concrete decision.
+- **Search and planning:** Explore how an agent selects actions in a state space.
+- **Knowledge and reasoning:** Represent facts and relationships to derive conclusions.
+- **Responsible AI:** Identify risks across data, model behavior and deployment.
+- **Pitfall:** Work through the foundations before attempting the advanced lessons.

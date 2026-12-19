@@ -6,6 +6,14 @@
 
 Estimate variation across training splits.
 
+## Real-life analogy
+
+A student practices on exercises and takes an exam on unseen questions.
+
+## Why it exists
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
 ## How it works
 
 ### 1. Partition
@@ -24,12 +32,6 @@ Rotate the validation fold and aggregate scores.
 
 Choose settings before evaluating the final held out test set.
 
-## Worked scenario
-
-A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
-
-For this lesson, trace the scenario through Partition → Fit → Repeat → Select. Identify the input and output of each stage.
-
 ## Small example
 
 Requires scikit-learn. A pipeline fits scaling separately inside each fold.
@@ -44,23 +46,21 @@ X, y = load_iris(return_X_y=True)
 print(cross_val_score(make_pipeline(StandardScaler(), SVC()), X, y, cv=5))
 ```
 
-## Watch out
+## Real project use
 
-Random folds are unsuitable for many time series tasks.
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
 
-## Try it
+### Try it
 
 Use the Cross validation workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Random folds are unsuitable for many time series tasks.
 
-## Quick revision
+## Common mistakes
 
-- **Partition:** Divide training data into folds appropriate for the data structure.
-- **Fit:** Train on all but one fold and validate on the remaining fold.
-- **Repeat:** Rotate the validation fold and aggregate scores.
-- **Select:** Choose settings before evaluating the final held out test set.
-- **Pitfall:** Random folds are unsuitable for many time series tasks.
+- Random folds are unsuitable for many time series tasks.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Fit stage in Cross validation?</summary>
 
@@ -79,3 +79,11 @@ Rotate the validation fold and aggregate scores.
 Choose settings before evaluating the final held out test set.
 
 </details>
+
+## Quick revision
+
+- **Partition:** Divide training data into folds appropriate for the data structure.
+- **Fit:** Train on all but one fold and validate on the remaining fold.
+- **Repeat:** Rotate the validation fold and aggregate scores.
+- **Select:** Choose settings before evaluating the final held out test set.
+- **Pitfall:** Random folds are unsuitable for many time series tasks.

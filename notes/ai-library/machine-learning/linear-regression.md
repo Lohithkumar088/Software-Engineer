@@ -6,6 +6,14 @@
 
 Fit a numeric prediction using a weighted sum of features.
 
+## Real-life analogy
+
+A student practices on exercises and takes an exam on unseen questions.
+
+## Why it exists
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
 ## How it works
 
 ### 1. Predict
@@ -24,19 +32,11 @@ Choose coefficients that minimize squared residuals.
 
 Inspect residuals and report held out MAE or RMSE.
 
-## Deeper explanation
+### Deeper explanation
 
 For a single feature, prediction is b + w*x. With b=50 and w=2, an input of 80 predicts 210. A true value of 220 gives a residual of 10.
 
-## Practice check
-
-Calculate predictions for x=60 and x=90 with the same coefficients. They are 170 and 230.
-
-## Worked scenario
-
-A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
-
-For this lesson, trace the scenario through Predict → Measure → Fit → Review. Identify the input and output of each stage.
+**Practice check:** Calculate predictions for x=60 and x=90 with the same coefficients. They are 170 and 230.
 
 ## Small example
 
@@ -50,23 +50,21 @@ model = LinearRegression().fit(X, y)
 print(model.predict([[80]]))
 ```
 
-## Watch out
+## Real project use
 
-Outliers can dominate squared error.
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
 
-## Try it
+### Try it
 
 Use the Linear regression workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Outliers can dominate squared error.
 
-## Quick revision
+## Common mistakes
 
-- **Predict:** Combine feature values with coefficients and an intercept.
-- **Measure:** Compute residuals between predictions and observed prices.
-- **Fit:** Choose coefficients that minimize squared residuals.
-- **Review:** Inspect residuals and report held out MAE or RMSE.
-- **Pitfall:** Outliers can dominate squared error.
+- Outliers can dominate squared error.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Measure stage in Linear regression?</summary>
 
@@ -85,3 +83,11 @@ Choose coefficients that minimize squared residuals.
 Inspect residuals and report held out MAE or RMSE.
 
 </details>
+
+## Quick revision
+
+- **Predict:** Combine feature values with coefficients and an intercept.
+- **Measure:** Compute residuals between predictions and observed prices.
+- **Fit:** Choose coefficients that minimize squared residuals.
+- **Review:** Inspect residuals and report held out MAE or RMSE.
+- **Pitfall:** Outliers can dominate squared error.

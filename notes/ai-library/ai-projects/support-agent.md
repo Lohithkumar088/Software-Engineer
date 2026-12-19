@@ -6,6 +6,14 @@
 
 Design a bounded support assistant with human escalation.
 
+## Real-life analogy
+
+A pilot project checks a small measurable outcome before a larger rollout.
+
+## Why it exists
+
+Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
+
 ## How it works
 
 ### 1. Classify
@@ -24,29 +32,25 @@ Draft an answer or propose an authorized action.
 
 Send uncertain or sensitive cases to a human reviewer.
 
-## Worked scenario
+## Small example
+
+Trace Classify → Retrieve → Propose → Escalate using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
 
-For this lesson, trace the scenario through Classify → Retrieve → Propose → Escalate. Identify the input and output of each stage.
-
-## Watch out
-
-Do not let the model issue refunds without authorization.
-
-## Try it
+### Try it
 
 Use the Support agent prototype workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Do not let the model issue refunds without authorization.
 
-## Quick revision
+## Common mistakes
 
-- **Classify:** Identify the request type and required information.
-- **Retrieve:** Look up approved support articles.
-- **Propose:** Draft an answer or propose an authorized action.
-- **Escalate:** Send uncertain or sensitive cases to a human reviewer.
-- **Pitfall:** Do not let the model issue refunds without authorization.
+- Do not let the model issue refunds without authorization.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Retrieve stage in Support agent prototype?</summary>
 
@@ -65,3 +69,11 @@ Draft an answer or propose an authorized action.
 Send uncertain or sensitive cases to a human reviewer.
 
 </details>
+
+## Quick revision
+
+- **Classify:** Identify the request type and required information.
+- **Retrieve:** Look up approved support articles.
+- **Propose:** Draft an answer or propose an authorized action.
+- **Escalate:** Send uncertain or sensitive cases to a human reviewer.
+- **Pitfall:** Do not let the model issue refunds without authorization.

@@ -6,6 +6,14 @@
 
 Use plots to discover patterns and data quality issues.
 
+## Real-life analogy
+
+A ledger is useful only when its rows and totals can be checked against the receipts.
+
+## Why it exists
+
+An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.
+
 ## How it works
 
 ### 1. Profile
@@ -24,29 +32,25 @@ Plot relationships and examine groups separately.
 
 Record hypotheses and verify them on new data.
 
-## Worked scenario
+## Small example
+
+Trace Profile → Plot → Compare → Document using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 An orders table contains customer IDs, dates and totals. Inspect missing values, aggregate spend by customer and verify the totals against the input.
 
-For this lesson, trace the scenario through Profile → Plot → Compare → Document. Identify the input and output of each stage.
-
-## Watch out
-
-A visual association does not establish causation.
-
-## Try it
+### Try it
 
 Use the Exploratory data analysis workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A visual association does not establish causation.
 
-## Quick revision
+## Common mistakes
 
-- **Profile:** Inspect ranges, missingness and category counts.
-- **Plot:** Use histograms and box plots for numerical features.
-- **Compare:** Plot relationships and examine groups separately.
-- **Document:** Record hypotheses and verify them on new data.
-- **Pitfall:** A visual association does not establish causation.
+- A visual association does not establish causation.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Plot stage in Exploratory data analysis?</summary>
 
@@ -65,3 +69,11 @@ Plot relationships and examine groups separately.
 Record hypotheses and verify them on new data.
 
 </details>
+
+## Quick revision
+
+- **Profile:** Inspect ranges, missingness and category counts.
+- **Plot:** Use histograms and box plots for numerical features.
+- **Compare:** Plot relationships and examine groups separately.
+- **Document:** Record hypotheses and verify them on new data.
+- **Pitfall:** A visual association does not establish causation.

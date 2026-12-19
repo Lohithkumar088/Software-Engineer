@@ -12,7 +12,9 @@ const root = path.join(__dirname, "..");
 
 global.window = {};
 eval(fs.readFileSync(path.join(root, "assets/js/course-data.js"), "utf8"));
+eval(fs.readFileSync(path.join(root, "assets/js/topics.js"), "utf8"));
 eval(fs.readFileSync(path.join(root, "assets/js/subtopics.js"), "utf8"));
+require("./build-ai-library").register(window);
 
 const REQUIRED = [
   "## In one line",

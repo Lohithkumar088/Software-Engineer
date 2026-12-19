@@ -6,6 +6,14 @@
 
 Compare models using repeatable tasks and hardware settings.
 
+## Real-life analogy
+
+Packing a suitcase requires room for both the contents and the container.
+
+## Why it exists
+
+A laptop needs a local code assistant. Compare two compatible model artifacts on the same prompts while recording memory use and latency.
+
 ## How it works
 
 ### 1. Prepare
@@ -24,29 +32,25 @@ Record task quality, latency, throughput and peak memory.
 
 Compare results and note context size and runtime versions.
 
-## Worked scenario
+## Small example
+
+Trace Prepare → Run → Score → Report using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A laptop needs a local code assistant. Compare two compatible model artifacts on the same prompts while recording memory use and latency.
 
-For this lesson, trace the scenario through Prepare → Run → Score → Report. Identify the input and output of each stage.
-
-## Watch out
-
-A single short prompt is not a reliable benchmark.
-
-## Try it
+### Try it
 
 Use the Benchmarking local models workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A single short prompt is not a reliable benchmark.
 
-## Quick revision
+## Common mistakes
 
-- **Prepare:** Select representative prompts and record the hardware configuration.
-- **Run:** Warm up each model and repeat measurements with fixed settings.
-- **Score:** Record task quality, latency, throughput and peak memory.
-- **Report:** Compare results and note context size and runtime versions.
-- **Pitfall:** A single short prompt is not a reliable benchmark.
+- A single short prompt is not a reliable benchmark.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Run stage in Benchmarking local models?</summary>
 
@@ -65,3 +69,11 @@ Record task quality, latency, throughput and peak memory.
 Compare results and note context size and runtime versions.
 
 </details>
+
+## Quick revision
+
+- **Prepare:** Select representative prompts and record the hardware configuration.
+- **Run:** Warm up each model and repeat measurements with fixed settings.
+- **Score:** Record task quality, latency, throughput and peak memory.
+- **Report:** Compare results and note context size and runtime versions.
+- **Pitfall:** A single short prompt is not a reliable benchmark.

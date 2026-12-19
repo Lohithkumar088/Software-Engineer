@@ -6,6 +6,14 @@
 
 Understand tool use, planning, evaluation and controls for agents.
 
+## Real-life analogy
+
+A coordinator assigns tasks to specialists and checks their results.
+
+## Why it exists
+
+A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
+
 ## How it works
 
 ### 1. Agents and workflows
@@ -24,11 +32,13 @@ Separate conversation context from durable memory.
 
 Coordinate specialists with explicit responsibilities.
 
-## Worked scenario
+## Small example
+
+Trace Agents and workflows → Tool calling → Agent memory → Multi agent orchestration using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
-
-For this lesson, trace the scenario through Agents and workflows → Tool calling → Agent memory → Multi agent orchestration. Identify the input and output of each stage.
 
 ## Hands on lab: Bounded support agent
 
@@ -36,23 +46,17 @@ Sketch tools for reading an approved article and proposing a ticket update. Set 
 
 **Check your result:** Trace a successful request and a tool timeout. Confirm the timeout ends or retries within the budget.
 
-## Watch out
-
-Work through the foundations before attempting the advanced lessons.
-
-## Try it
+### Try it
 
 Use the Agentic AI workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Work through the foundations before attempting the advanced lessons.
 
-## Quick revision
+## Common mistakes
 
-- **Agents and workflows:** Distinguish a fixed workflow from a tool using agent.
-- **Tool calling:** Connect model requests to validated application actions.
-- **Agent memory:** Separate conversation context from durable memory.
-- **Multi agent orchestration:** Coordinate specialists with explicit responsibilities.
-- **Pitfall:** Work through the foundations before attempting the advanced lessons.
+- Work through the foundations before attempting the advanced lessons.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Tool calling stage in Agentic AI?</summary>
 
@@ -71,3 +75,11 @@ Separate conversation context from durable memory.
 Coordinate specialists with explicit responsibilities.
 
 </details>
+
+## Quick revision
+
+- **Agents and workflows:** Distinguish a fixed workflow from a tool using agent.
+- **Tool calling:** Connect model requests to validated application actions.
+- **Agent memory:** Separate conversation context from durable memory.
+- **Multi agent orchestration:** Coordinate specialists with explicit responsibilities.
+- **Pitfall:** Work through the foundations before attempting the advanced lessons.

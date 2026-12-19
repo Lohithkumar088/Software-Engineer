@@ -6,6 +6,14 @@
 
 Connect a local model to a small application.
 
+## Real-life analogy
+
+A pilot project checks a small measurable outcome before a larger rollout.
+
+## Why it exists
+
+Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
+
 ## How it works
 
 ### 1. Setup
@@ -24,29 +32,25 @@ Handle timeouts and check the response before displaying it.
 
 Compare latency and quality on a fixed prompt set.
 
-## Worked scenario
+## Small example
+
+Trace Setup → Call → Validate → Measure using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 Build a small prototype with a fixed evaluation set. Record the baseline, the candidate result and at least one failure case before deciding what to improve.
 
-For this lesson, trace the scenario through Setup → Call → Validate → Measure. Identify the input and output of each stage.
-
-## Watch out
-
-Keep the local service on a trusted network.
-
-## Try it
+### Try it
 
 Use the Local model assistant workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Keep the local service on a trusted network.
 
-## Quick revision
+## Common mistakes
 
-- **Setup:** Select a local model and confirm runtime resources.
-- **Call:** Send a bounded request to the local chat API.
-- **Validate:** Handle timeouts and check the response before displaying it.
-- **Measure:** Compare latency and quality on a fixed prompt set.
-- **Pitfall:** Keep the local service on a trusted network.
+- Keep the local service on a trusted network.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Call stage in Local model assistant?</summary>
 
@@ -65,3 +69,11 @@ Handle timeouts and check the response before displaying it.
 Compare latency and quality on a fixed prompt set.
 
 </details>
+
+## Quick revision
+
+- **Setup:** Select a local model and confirm runtime resources.
+- **Call:** Send a bounded request to the local chat API.
+- **Validate:** Handle timeouts and check the response before displaying it.
+- **Measure:** Compare latency and quality on a fixed prompt set.
+- **Pitfall:** Keep the local service on a trusted network.

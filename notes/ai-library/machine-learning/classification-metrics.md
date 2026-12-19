@@ -6,6 +6,14 @@
 
 Read a confusion matrix and select a decision metric.
 
+## Real-life analogy
+
+A student practices on exercises and takes an exam on unseen questions.
+
+## Why it exists
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
 ## How it works
 
 ### 1. Count
@@ -24,19 +32,11 @@ Divide true positives by all actual positives.
 
 Use precision, recall and threshold curves to reflect error costs.
 
-## Deeper explanation
+### Deeper explanation
 
 Precision is TP/(TP+FP), recall is TP/(TP+FN), and F1 is their harmonic mean. Define how zero denominators are handled and inspect the confusion matrix alongside the summary.
 
-## Practice check
-
-With TP=6, FP=2 and FN=4, precision is 0.75, recall is 0.60 and F1 is about 0.67.
-
-## Worked scenario
-
-A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
-
-For this lesson, trace the scenario through Count → Precision → Recall → Compare. Identify the input and output of each stage.
+**Practice check:** With TP=6, FP=2 and FN=4, precision is 0.75, recall is 0.60 and F1 is about 0.67.
 
 ## Small example
 
@@ -50,23 +50,21 @@ print(confusion_matrix(y, pred))
 print(precision_score(y, pred), recall_score(y, pred))
 ```
 
-## Watch out
+## Real project use
 
-ROC AUC can obscure practical precision on rare events.
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
 
-## Try it
+### Try it
 
 Use the Classification metrics workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: ROC AUC can obscure practical precision on rare events.
 
-## Quick revision
+## Common mistakes
 
-- **Count:** Count true positives, false positives, true negatives and false negatives.
-- **Precision:** Divide true positives by all predicted positives.
-- **Recall:** Divide true positives by all actual positives.
-- **Compare:** Use precision, recall and threshold curves to reflect error costs.
-- **Pitfall:** ROC AUC can obscure practical precision on rare events.
+- ROC AUC can obscure practical precision on rare events.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Precision stage in Classification metrics?</summary>
 
@@ -85,3 +83,11 @@ Divide true positives by all actual positives.
 Use precision, recall and threshold curves to reflect error costs.
 
 </details>
+
+## Quick revision
+
+- **Count:** Count true positives, false positives, true negatives and false negatives.
+- **Precision:** Divide true positives by all predicted positives.
+- **Recall:** Divide true positives by all actual positives.
+- **Compare:** Use precision, recall and threshold curves to reflect error costs.
+- **Pitfall:** ROC AUC can obscure practical precision on rare events.

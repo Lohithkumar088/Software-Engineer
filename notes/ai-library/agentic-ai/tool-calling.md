@@ -6,6 +6,14 @@
 
 Connect model requests to validated application actions.
 
+## Real-life analogy
+
+A coordinator assigns tasks to specialists and checks their results.
+
+## Why it exists
+
+A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
+
 ## How it works
 
 ### 1. Describe
@@ -24,29 +32,25 @@ Check arguments and authorization before execution.
 
 Send the tool result back for the next model step.
 
-## Worked scenario
+## Small example
+
+Trace Describe → Request → Validate → Return using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
 
-For this lesson, trace the scenario through Describe → Request → Validate → Return. Identify the input and output of each stage.
-
-## Watch out
-
-Never execute arbitrary model generated commands without review.
-
-## Try it
+### Try it
 
 Use the Tool calling workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Never execute arbitrary model generated commands without review.
 
-## Quick revision
+## Common mistakes
 
-- **Describe:** Provide a typed schema for each available tool.
-- **Request:** The model proposes a tool and arguments.
-- **Validate:** Check arguments and authorization before execution.
-- **Return:** Send the tool result back for the next model step.
-- **Pitfall:** Never execute arbitrary model generated commands without review.
+- Never execute arbitrary model generated commands without review.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Request stage in Tool calling?</summary>
 
@@ -65,3 +69,11 @@ Check arguments and authorization before execution.
 Send the tool result back for the next model step.
 
 </details>
+
+## Quick revision
+
+- **Describe:** Provide a typed schema for each available tool.
+- **Request:** The model proposes a tool and arguments.
+- **Validate:** Check arguments and authorization before execution.
+- **Return:** Send the tool result back for the next model step.
+- **Pitfall:** Never execute arbitrary model generated commands without review.

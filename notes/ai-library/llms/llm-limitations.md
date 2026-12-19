@@ -6,6 +6,14 @@
 
 Identify hallucinations, context limits and verification needs.
 
+## Real-life analogy
+
+A text writer repeatedly chooses the next piece of text using the context so far.
+
+## Why it exists
+
+A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
+
 ## How it works
 
 ### 1. Ask
@@ -24,29 +32,25 @@ Check claims against trusted sources or executable checks.
 
 Add retrieval, constraints or human review where needed.
 
-## Worked scenario
+## Small example
+
+Trace Ask → Generate → Verify → Improve using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A model answers a question about a short passage. Track prompt tokens, generated tokens, cache use and the effect of a longer context.
 
-For this lesson, trace the scenario through Ask → Generate → Verify → Improve. Identify the input and output of each stage.
-
-## Watch out
-
-A confident answer is not evidence that a claim is true.
-
-## Try it
+### Try it
 
 Use the LLM limitations workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A confident answer is not evidence that a claim is true.
 
-## Quick revision
+## Common mistakes
 
-- **Ask:** Define a question with an independently verifiable answer.
-- **Generate:** Observe a response generated from model context.
-- **Verify:** Check claims against trusted sources or executable checks.
-- **Improve:** Add retrieval, constraints or human review where needed.
-- **Pitfall:** A confident answer is not evidence that a claim is true.
+- A confident answer is not evidence that a claim is true.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Generate stage in LLM limitations?</summary>
 
@@ -65,3 +69,11 @@ Check claims against trusted sources or executable checks.
 Add retrieval, constraints or human review where needed.
 
 </details>
+
+## Quick revision
+
+- **Ask:** Define a question with an independently verifiable answer.
+- **Generate:** Observe a response generated from model context.
+- **Verify:** Check claims against trusted sources or executable checks.
+- **Improve:** Add retrieval, constraints or human review where needed.
+- **Pitfall:** A confident answer is not evidence that a claim is true.

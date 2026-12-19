@@ -6,6 +6,14 @@
 
 Visualize local relationships in high dimensional data.
 
+## Real-life analogy
+
+A student practices on exercises and takes an exam on unseen questions.
+
+## Why it exists
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
 ## How it works
 
 ### 1. Prepare
@@ -24,29 +32,25 @@ Vary neighborhood settings and random seeds.
 
 Inspect local patterns alongside original features.
 
-## Worked scenario
+## Small example
+
+Trace Prepare → Embed → Compare → Interpret using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
 
-For this lesson, trace the scenario through Prepare → Embed → Compare → Interpret. Identify the input and output of each stage.
-
-## Watch out
-
-Distances between distant clusters may not be meaningful.
-
-## Try it
+### Try it
 
 Use the t-SNE and UMAP workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: Distances between distant clusters may not be meaningful.
 
-## Quick revision
+## Common mistakes
 
-- **Prepare:** Scale features and select a representative sample.
-- **Embed:** Use t-SNE or UMAP to map neighbors into a lower dimensional space.
-- **Compare:** Vary neighborhood settings and random seeds.
-- **Interpret:** Inspect local patterns alongside original features.
-- **Pitfall:** Distances between distant clusters may not be meaningful.
+- Distances between distant clusters may not be meaningful.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Embed stage in t-SNE and UMAP?</summary>
 
@@ -65,3 +69,11 @@ Vary neighborhood settings and random seeds.
 Inspect local patterns alongside original features.
 
 </details>
+
+## Quick revision
+
+- **Prepare:** Scale features and select a representative sample.
+- **Embed:** Use t-SNE or UMAP to map neighbors into a lower dimensional space.
+- **Compare:** Vary neighborhood settings and random seeds.
+- **Interpret:** Inspect local patterns alongside original features.
+- **Pitfall:** Distances between distant clusters may not be meaningful.

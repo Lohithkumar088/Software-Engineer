@@ -6,6 +6,14 @@
 
 Distinguish a fixed workflow from a tool using agent.
 
+## Real-life analogy
+
+A coordinator assigns tasks to specialists and checks their results.
+
+## Why it exists
+
+A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
+
 ## How it works
 
 ### 1. Goal
@@ -24,29 +32,25 @@ Run an authorized tool and inspect its result.
 
 Return an answer or stop at a step and cost limit.
 
-## Worked scenario
+## Small example
+
+Trace Goal → Plan → Observe → Stop using the scenario below. Identify the input and output of each stage.
+
+## Real project use
 
 A support assistant can read approved articles and propose a ticket update. Limit its tools, record decisions and require approval for changes.
 
-For this lesson, trace the scenario through Goal → Plan → Observe → Stop. Identify the input and output of each stage.
-
-## Watch out
-
-An agent loop needs explicit stopping conditions.
-
-## Try it
+### Try it
 
 Use the Agents and workflows workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: An agent loop needs explicit stopping conditions.
 
-## Quick revision
+## Common mistakes
 
-- **Goal:** Define a bounded task and available tools.
-- **Plan:** Choose a next action based on the current state.
-- **Observe:** Run an authorized tool and inspect its result.
-- **Stop:** Return an answer or stop at a step and cost limit.
-- **Pitfall:** An agent loop needs explicit stopping conditions.
+- An agent loop needs explicit stopping conditions.
+- Skipping the input assumptions makes the result hard to interpret.
+- Checking only a successful example can hide failure cases.
 
-## Interview questions
+## Interview corner
 
 <details><summary>What happens at the Plan stage in Agents and workflows?</summary>
 
@@ -65,3 +69,11 @@ Run an authorized tool and inspect its result.
 Return an answer or stop at a step and cost limit.
 
 </details>
+
+## Quick revision
+
+- **Goal:** Define a bounded task and available tools.
+- **Plan:** Choose a next action based on the current state.
+- **Observe:** Run an authorized tool and inspect its result.
+- **Stop:** Return an answer or stop at a step and cost limit.
+- **Pitfall:** An agent loop needs explicit stopping conditions.
