@@ -94,6 +94,11 @@
           </div>
           <span class="sidebar-count" id="sidebar-total">742 lessons</span>
         </div>
+        <div class="library-size-controls" aria-label="Course library width">
+          <span>Library width</span>
+          <button type="button" id="library-narrow" aria-label="Decrease library width" title="Decrease width">−</button>
+          <button type="button" id="library-wide" aria-label="Increase library width" title="Increase width">+</button>
+        </div>
         <div class="library-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
           <input id="library-filter" type="search" placeholder="Filter library…" aria-label="Filter course library">
@@ -111,6 +116,7 @@
           <div class="progress-fill" id="progress-fill"></div>
         </div>
       </div>
+      <div class="library-resize" id="library-resize" role="separator" tabindex="0" aria-label="Resize course library" aria-orientation="vertical" aria-valuemin="200" aria-valuemax="440" aria-valuenow="252" title="Drag to resize; double click to reset"><span aria-hidden="true"></span></div>
     </aside>
 
     <!-- Center Workspace -->
@@ -190,10 +196,13 @@
                 <svg id="pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                 <span id="pause-label">Pause</span>
               </button>
+              <button class="btn depth-toggle" id="depth-toggle" type="button" aria-pressed="true" title="Toggle 3D diagram depth">3D view</button>
+              <button class="btn depth-rotate" id="depth-rotate" type="button" title="Rotate the diagram view">Rotate</button>
             </div>
           </div>
 
           <div class="iso-stage" id="iso-stage"></div>
+          <p class="depth-hint" id="depth-hint">Drag the diagram background to change the angle, or use Rotate.</p>
 
           <div class="canvas-legend">
             <span class="legend-item"><span class="legend-dot req"></span> request</span>

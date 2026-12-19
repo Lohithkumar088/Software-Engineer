@@ -175,6 +175,8 @@
       this.loadedLessonId = null;
       this.stepIdx = 0;
       this.paused = false;
+      this.depth = true;
+      this.depthAnimations = [];
       this.rafId = null;
       this.startTime = performance.now();
       this.speed = 1;          // 0.5x .. 2x playback speed
@@ -186,6 +188,7 @@
       this.dots = [];
       this.cache = { nodes: {}, edges: {}, groupsBuilt: false, platformBuilt: false, people: [], lastUsers: -1 };
       this.buildSvg();
+      this.setDepth(true);
     }
 
     buildSvg() {
@@ -242,6 +245,34 @@
     setPaused(paused) {
       this.paused = !!paused;
       this.svg.classList.toggle("is-paused", this.paused);
+      if (this.paused) this.cancelDepthAnimations();
+    }
+
+    cancelDepthAnimations() {
+      this.depthAnimations.forEach((animation) => animation.cancel());
+      this.depthAnimations = [];
+    }
+
+    setDepth(enabled) {
+      this.depth = !!enabled;
+      this.container.classList.toggle("depth-enabled", this.depth);
+      if (!this.depth) this.cancelDepthAnimations();
+    }
+
+    animateDepth() {
+      this.cancelDepthAnimations();
+      if (!this.depth || this.paused || reducedMotion() || document.body.dataset.motion === "off") return;
+      const bodies = Array.from(this.gNodes.querySelectorAll(".iso-node-body"));
+      if (!bodies.length) bodies.push(this.gNodes);
+      bodies.forEach((body, index) => {
+        if (!body.animate) return;
+        const frames = body === this.gNodes
+          ? [{ opacity: .75 }, { opacity: 1 }]
+          : [{ opacity: .7, transform: "translateY(5px)" }, { opacity: 1, transform: "translateY(0)" }];
+        this.depthAnimations.push(body.animate(frames, {
+          duration: 320, delay: Math.min(index * 20, 120), easing: "cubic-bezier(.2,.7,.2,1)"
+        }));
+      });
     }
 
     setSpeed(x) {
@@ -284,6 +315,7 @@
       } else {
         this.renderProjectedFlow(step);
       }
+      this.animateDepth();
       this.tickDots(performance.now());
     }
 
@@ -597,9 +629,12 @@
 
         let ref = this.cache.nodes[n.id];
         if (!ref) {
-          const g = el("g", { transform: `translate(${cx - w / 2},${cy - h / 2})`, class: "iso-card-node" }, this.gNodes);
-          g.dataset.node = n.id;
-          g.addEventListener("click", () => { if (this.onNodeClick) this.onNodeClick(n.id); });
+          const outer = el("g", { transform: `translate(${cx - w / 2},${cy - h / 2})`, class: "iso-card-node" }, this.gNodes);
+          outer.dataset.node = n.id;
+          outer.addEventListener("click", () => { if (this.onNodeClick) this.onNodeClick(n.id); });
+          const g = el("g", { class: "iso-node-body" }, outer);
+          const depthTop = el("path", { d: `M0 0 L10 -8 H${w + 10} L${w} 0 Z`, class: "iso-depth-face" }, g);
+          const depthRight = el("path", { d: `M${w} 0 L${w + 10} -8 V${h - 8} L${w} ${h + depth} Z`, class: "iso-depth-face" }, g);
           const pulse = el("rect", {
             x: -5, y: -5, width: w + 10, height: h + depth + 10, rx: 14,
             fill: "none", stroke: "#d94343", "stroke-width": "2.2",
@@ -637,7 +672,7 @@
           }
 
           const pillSlot = el("g", {}, g);
-          ref = { g, pulse, side, top, pillSlot, lastPill: "" };
+          ref = { g: outer, pulse, side, top, depthTop, depthRight, pillSlot, lastPill: "" };
           this.cache.nodes[n.id] = ref;
         }
 
@@ -652,6 +687,13 @@
         ref.top.setAttribute("fill", tone.top);
         ref.top.setAttribute("stroke", sc);
         ref.top.setAttribute("stroke-width", sw);
+        ref.depthTop.setAttribute("fill", tone.top);
+        ref.depthRight.setAttribute("fill", tone.sideR);
+        [ref.depthTop, ref.depthRight].forEach((face) => {
+          face.setAttribute("stroke", sc);
+          face.setAttribute("stroke-width", "1");
+          face.setAttribute("stroke-linejoin", "round");
+        });
 
         const pillSig = `${typeof st.load === "number" ? st.load : ""}|${st.badge || ""}|${state}`;
         if (pillSig !== ref.lastPill) {

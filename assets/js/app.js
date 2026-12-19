@@ -119,6 +119,101 @@
 
   const iso = new window.IsoEngine($("#iso-stage"));
 
+  // Resize the desktop library with the divider, buttons, or keyboard.
+  const shell = $("#view-learn");
+  const resizeHandle = $("#library-resize");
+  const narrowButton = $("#library-narrow");
+  const wideButton = $("#library-wide");
+  const minLibraryWidth = 200, maxLibraryWidth = 440, defaultLibraryWidth = 252;
+  let libraryWidth = Number(readJson("se-library-width", defaultLibraryWidth)) || defaultLibraryWidth;
+  let resizePointer = null;
+  function setLibraryWidth(width, save = false) {
+    libraryWidth = Math.round(Math.max(minLibraryWidth, Math.min(maxLibraryWidth, width)));
+    shell.style.setProperty("--library-width", `${libraryWidth}px`);
+    resizeHandle.setAttribute("aria-valuenow", String(libraryWidth));
+    resizeHandle.setAttribute("aria-valuetext", `${libraryWidth} pixels`);
+    narrowButton.disabled = libraryWidth <= minLibraryWidth;
+    wideButton.disabled = libraryWidth >= maxLibraryWidth;
+    if (save) writeJson("se-library-width", libraryWidth);
+  }
+  setLibraryWidth(libraryWidth);
+  narrowButton.addEventListener("click", () => setLibraryWidth(libraryWidth - 24, true));
+  wideButton.addEventListener("click", () => setLibraryWidth(libraryWidth + 24, true));
+  resizeHandle.addEventListener("keydown", (event) => {
+    const widths = { ArrowLeft: libraryWidth - 16, ArrowRight: libraryWidth + 16, Home: minLibraryWidth, End: maxLibraryWidth };
+    if (!(event.key in widths)) return;
+    event.preventDefault();
+    setLibraryWidth(widths[event.key], true);
+  });
+  resizeHandle.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    resizePointer = event.pointerId;
+    resizeHandle.setPointerCapture(event.pointerId);
+    resizeHandle.focus();
+    document.body.classList.add("library-resizing");
+  });
+  resizeHandle.addEventListener("pointermove", (event) => {
+    if (event.pointerId !== resizePointer) return;
+    setLibraryWidth(event.clientX - $("#sidebar").getBoundingClientRect().left);
+  });
+  function finishLibraryResize(event) {
+    if (event.pointerId !== resizePointer) return;
+    resizePointer = null;
+    document.body.classList.remove("library-resizing");
+    writeJson("se-library-width", libraryWidth);
+  }
+  resizeHandle.addEventListener("pointerup", finishLibraryResize);
+  resizeHandle.addEventListener("pointercancel", finishLibraryResize);
+  resizeHandle.addEventListener("lostpointercapture", finishLibraryResize);
+  resizeHandle.addEventListener("dblclick", () => setLibraryWidth(defaultLibraryWidth, true));
+
+  // The diagram can be tilted from its background or with the Rotate button.
+  const depthButton = $("#depth-toggle"), rotateButton = $("#depth-rotate");
+  const depthStage = $("#iso-stage"), depthHint = $("#depth-hint");
+  let depthEnabled = readJson("se-diagram-depth", true) !== false;
+  let viewAngle = 0, tiltPointer = null;
+  function setViewAngle(angle) {
+    viewAngle = Math.max(-24, Math.min(24, angle));
+    depthStage.style.setProperty("--view-y", `${viewAngle}deg`);
+    depthStage.style.setProperty("--view-x", `${-Math.abs(viewAngle) * .4}deg`);
+  }
+  function syncDepth() {
+    iso.setDepth(depthEnabled);
+    depthButton.setAttribute("aria-pressed", String(depthEnabled));
+    rotateButton.hidden = !depthEnabled;
+    depthHint.hidden = !depthEnabled;
+    depthStage.classList.remove("is-tilting");
+    tiltPointer = null;
+    if (!depthEnabled) setViewAngle(0);
+  }
+  depthButton.addEventListener("click", () => {
+    depthEnabled = !depthEnabled;
+    writeJson("se-diagram-depth", depthEnabled);
+    syncDepth();
+  });
+  rotateButton.addEventListener("click", () => setViewAngle(viewAngle >= 24 ? 0 : viewAngle + 12));
+  depthStage.addEventListener("pointerdown", (event) => {
+    if (!depthEnabled || event.button !== 0 || event.pointerType !== "mouse" ||
+        event.target.closest(".iso-card-node, .iso-block, .iso-dot")) return;
+    tiltPointer = { id: event.pointerId, x: event.clientX, angle: viewAngle };
+    depthStage.setPointerCapture(event.pointerId);
+    depthStage.classList.add("is-tilting");
+  });
+  depthStage.addEventListener("pointermove", (event) => {
+    if (tiltPointer && event.pointerId === tiltPointer.id) setViewAngle(tiltPointer.angle + (event.clientX - tiltPointer.x) * .18);
+  });
+  function finishTilt(event) {
+    if (!tiltPointer || event.pointerId !== tiltPointer.id) return;
+    tiltPointer = null;
+    depthStage.classList.remove("is-tilting");
+  }
+  depthStage.addEventListener("pointerup", finishTilt);
+  depthStage.addEventListener("pointercancel", finishTilt);
+  depthStage.addEventListener("lostpointercapture", finishTilt);
+  if (motionButton) motionButton.addEventListener("click", () => { if (document.body.dataset.motion === "off") iso.cancelDepthAnimations(); });
+  syncDepth();
+
   // Toast helper
   let toastTimer = null;
   function toast(msg) {

@@ -477,3 +477,73 @@ body[data-motion="off"] .mod-toggle { transition: none; }
   .studio-hero::after, .studio-trace, .studio-circuits circle { animation: none; }
   .studio-art, .category-group, .library-result, .step-circle { transition: none; }
 }
+
+/* Adjustable course library */
+.library-size-controls, .library-resize { display: none; }
+@media (min-width: 921px) {
+  #view-learn {
+    grid-template-columns: var(--library-width, 252px) minmax(0, 1fr) 328px;
+    transition: grid-template-columns .18s ease;
+  }
+  .library-size-controls {
+    display: flex; align-items: center; gap: 5px; padding: 0 5px 8px;
+    color: var(--text-muted); font-size: 11px;
+  }
+  .library-size-controls span { margin-right: auto; }
+  .library-size-controls button {
+    width: 25px; height: 25px; display: grid; place-items: center; padding: 0;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border);
+    border-radius: 7px; cursor: pointer; font-size: 17px; line-height: 1;
+  }
+  .library-size-controls button:disabled { opacity: .4; cursor: default; }
+  .library-resize {
+    position: absolute; display: flex; align-items: center; justify-content: center;
+    top: 0; bottom: 0; right: -14px; width: 16px; z-index: 3;
+    cursor: col-resize; touch-action: none; border-radius: 8px;
+  }
+  .library-resize span {
+    width: 4px; height: 42px; border-radius: 8px; background: var(--border);
+    transition: background .18s, height .18s;
+  }
+  .library-resize:hover span, .library-resize:focus-visible span, .library-resizing .library-resize span {
+    background: var(--accent); height: 64px;
+  }
+  .library-resize:focus-visible { outline-offset: 0; }
+  .library-resizing, .library-resizing * { cursor: col-resize !important; user-select: none !important; }
+  .library-resizing #view-learn { transition: none; }
+}
+@media (min-width: 921px) and (max-width: 1260px) {
+  #view-learn { grid-template-columns: var(--library-width, 252px) minmax(0, 1fr); }
+}
+@media (min-width: 1261px) and (max-width: 1450px) {
+  #view-learn { grid-template-columns: var(--library-width, 252px) minmax(0, 1fr) 300px; }
+}
+
+/* Diagram depth and adjustable viewing angle */
+.iso-stage { perspective: 1300px; }
+.iso-stage .iso-svg { transform-origin: center; transition: transform .35s ease; }
+.iso-stage.depth-enabled .iso-svg { transform: rotateX(var(--view-x, 0deg)) rotateY(var(--view-y, 0deg)); }
+.iso-depth-face { display: none; }
+.depth-enabled .iso-depth-face { display: inline; }
+.depth-enabled { cursor: grab; }
+.iso-stage.is-tilting { cursor: grabbing; }
+.iso-stage.is-tilting .iso-svg { transition: none; }
+.depth-enabled .iso-card-node, .depth-enabled .iso-block, .depth-enabled .iso-dot { cursor: pointer; }
+.depth-toggle[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.depth-rotate[hidden], .depth-hint[hidden] { display: none; }
+.depth-hint { margin: 2px 0 6px; text-align: center; color: var(--text-muted); font-size: 11px; }
+@media (prefers-reduced-motion: reduce) {
+  #view-learn, .library-resize span, .iso-stage .iso-svg { transition: none; }
+}
+body[data-motion="off"] .iso-stage .iso-svg { transition: none; }
+
+/* Lift cards on the practice, blueprint and reference pages */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:not([data-motion="off"]) .alt-view :is(.fx-topic, .qa-card, .grid-card) {
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  body:not([data-motion="off"]) .alt-view :is(.fx-topic, .qa-card, .grid-card):hover {
+    transform: perspective(850px) rotateX(2deg) rotateY(-2deg) translateY(-3px);
+    box-shadow: 0 9px 18px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+}
