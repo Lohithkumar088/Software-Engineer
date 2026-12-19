@@ -356,6 +356,44 @@ body[data-reading-size="extra"] { --reading-font: 20px; }
 }
 .contents-links a:hover, .contents-links a[aria-current] { color: var(--accent); background: var(--accent-soft); }
 .contents-links a.contents-sub { padding-left: 15px; }
+.notes-contents { container-type: inline-size; text-align: start; }
+.contents-links {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch; gap: 6px 12px;
+}
+.contents-links a {
+  min-width: 0; min-height: 36px; display: flex; align-items: center;
+  padding: 7px 10px; text-align: start; line-height: 1.4;
+}
+.contents-subsections {
+  grid-column: 1 / -1; min-width: 0; margin-top: 4px;
+  border-top: 1px solid var(--border); padding-top: 8px;
+}
+.contents-subsections > summary { cursor: pointer; color: var(--accent); font-size: 12px; font-weight: 700; padding: 5px 0; }
+.contents-subgroup {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 12px; margin-top: 8px;
+}
+.contents-group-label { grid-column: 1 / -1; color: var(--text-muted); font-size: 11px; font-weight: 700; }
+.stepper-track { align-items: stretch; }
+.step-node { flex: 1 0 108px; min-width: 108px; justify-content: flex-start; }
+.step-label {
+  max-width: 132px; overflow: visible; text-overflow: clip; white-space: normal;
+  overflow-wrap: anywhere; text-align: center; line-height: 1.35;
+}
+.sidebar-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: 3px 6px;
+}
+.sidebar-head .sidebar-title { grid-column: 1; grid-row: 1; }
+.sidebar-head .sidebar-count { grid-column: 1; grid-row: 2; }
+.sidebar-head .library-close { grid-column: 2; grid-row: 1 / 3; }
+@container (max-width: 560px) {
+  .contents-links, .contents-subgroup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 300px) {
+  .contents-links, .contents-subgroup { grid-template-columns: minmax(0, 1fr); }
+}
 .notes-body .md, .md { font-size: var(--reading-font); line-height: 1.75; overflow-wrap: break-word; }
 .md h1 { font-size: 1.65em; line-height: 1.25; letter-spacing: -.04em; color: var(--ink); }
 .md h2 { font-size: 1.35em; line-height: 1.35; margin: 1.6em 0 .65em; padding-bottom: .4em; color: var(--ink); }

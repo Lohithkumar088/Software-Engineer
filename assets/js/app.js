@@ -531,8 +531,19 @@
   // Tab Navigation (Learn / Practice / Blueprints / Cheatsheets)
   // =========================================================================
   function switchTab(tab, updateHash = true) {
+    if (tab === "learn" && !state.lessonId) {
+      let last = null;
+      try { last = localStorage.getItem(KEYS.lastLesson); } catch {}
+      const id = last && LESSON_MAP[last] ? last : DEFAULT_LESSON;
+      if (updateHash) history.pushState(null, "", `#lesson=${encodeURIComponent(id)}`);
+      openLesson(id, 0, true);
+      return;
+    }
     if (tab !== "learn" && state.readingMode) setReadingMode(false, false);
     state.tab = tab;
+    document.body.dataset.view = tab;
+    if (tab === "home") document.title = "Lohith Learning Studio · Software Engineer";
+    if (tab === "learn" && LESSON_MAP[state.lessonId]) document.title = `${LESSON_MAP[state.lessonId].title} · Lohith's Software Engineer`;
     if (tab !== "learn") setDrawer(false);
     syncLibraryMenu();
     $$(".nav-tab").forEach((b) => {
@@ -541,6 +552,7 @@
       else b.removeAttribute("aria-current");
     });
     $("#view-learn").classList.toggle("hidden", tab !== "learn");
+    $("#view-home").hidden = tab !== "home";
     $$(".alt-view").forEach((v) => v.classList.toggle("hidden", v.id !== `view-${tab}`));
     document.dispatchEvent(new CustomEvent("se:tab", { detail: { tab } }));
 
@@ -549,10 +561,14 @@
     if (tab === "cheatsheets") renderCheatsheets();
 
     if (updateHash) {
-      if (tab === "learn" && state.lessonId) {
-        history.replaceState(null, "", `#lesson=${encodeURIComponent(state.lessonId)}${state.stepIdx ? `&step=${state.stepIdx + 1}` : ""}`);
+      if (tab === "home") {
+        if (location.hash !== "#home" && location.hash) history.pushState(null, "", "#home");
+      } else if (tab === "learn" && state.lessonId) {
+        const hash = `#lesson=${encodeURIComponent(state.lessonId)}${state.stepIdx ? `&step=${state.stepIdx + 1}` : ""}`;
+        if (location.hash !== hash) history.pushState(null, "", hash);
       } else {
-        history.replaceState(null, "", `#tab=${tab}`);
+        const hash = `#tab=${tab}`;
+        if (location.hash !== hash) history.pushState(null, "", hash);
       }
     }
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -563,8 +579,9 @@
   });
 
   $("#brand-link").addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    switchTab("learn");
+    switchTab("home");
   });
 
   // =========================================================================
@@ -690,7 +707,7 @@
     // Load original markdown notes asynchronously
     loadMarkdownNotes(meta.notePath, meta.id);
 
-    history.replaceState(null, "", `#lesson=${encodeURIComponent(meta.id)}${clamped ? `&step=${clamped + 1}` : ""}`);
+    if (state.tab === "learn") history.replaceState(null, "", `#lesson=${encodeURIComponent(meta.id)}${clamped ? `&step=${clamped + 1}` : ""}`);
   }
 
   async function loadMarkdownNotes(notePath, lessonId) {
@@ -737,21 +754,53 @@
   function buildNotesContents(target) {
     const links = $("#contents-links");
     const headings = Array.from(target.querySelectorAll(":scope > h2, :scope > h3"));
+    links.replaceChildren();
     $("#notes-contents").hidden = !headings.length;
-    headings.forEach((heading, i) => {
-      heading.id = `reading-section-${i}`;
-      heading.tabIndex = -1;
+    let subsections = null;
+    let subsectionGroup = null;
+    let sectionTitle = "";
+    const makeLink = (heading, i) => {
       const link = document.createElement("a");
       link.href = `#${heading.id}`;
       link.textContent = heading.textContent;
-      link.className = heading.tagName === "H3" ? "contents-sub" : "";
+      link.dataset.sectionIndex = String(i);
       link.addEventListener("click", (e) => {
         e.preventDefault();
         heading.focus({ preventScroll: true });
         heading.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
       });
-      links.appendChild(link);
+      return link;
+    };
+    headings.forEach((heading, i) => {
+      heading.id = `reading-section-${i}`;
+      heading.tabIndex = -1;
+      if (heading.tagName === "H2") {
+        sectionTitle = heading.textContent;
+        subsectionGroup = null;
+        links.appendChild(makeLink(heading, i));
+      } else {
+        if (!subsections) {
+          subsections = document.createElement("details");
+          subsections.className = "contents-subsections";
+          const summary = document.createElement("summary");
+          summary.textContent = "Subsections";
+          subsections.appendChild(summary);
+        }
+        if (!subsectionGroup) {
+          subsectionGroup = document.createElement("div");
+          subsectionGroup.className = "contents-subgroup";
+          if (sectionTitle) {
+            const label = document.createElement("div");
+            label.className = "contents-group-label";
+            label.textContent = sectionTitle;
+            subsectionGroup.appendChild(label);
+          }
+          subsections.appendChild(subsectionGroup);
+        }
+        subsectionGroup.appendChild(makeLink(heading, i));
+      }
     });
+    if (subsections) links.appendChild(subsections);
     updateReadingProgress();
   }
 
@@ -796,8 +845,8 @@
     const headings = Array.from($("#md-content").querySelectorAll(":scope > h2, :scope > h3"));
     let current = -1;
     headings.forEach((h, i) => { if (h.getBoundingClientRect().top <= 100) current = i; });
-    $$("#contents-links a").forEach((a, i) => {
-      if (i === current) a.setAttribute("aria-current", "location");
+    $$("#contents-links a").forEach((a) => {
+      if (Number(a.dataset.sectionIndex) === current) a.setAttribute("aria-current", "location");
       else a.removeAttribute("aria-current");
     });
   }
@@ -936,7 +985,7 @@
     track.innerHTML = steps.map((s, i) => `
       <button class="step-node" data-step="${i}" title="${escapeHtml(s.title)}">
         <span class="step-circle">${i + 1}</span>
-        <span class="step-label">${escapeHtml(s.shortTitle || `Step ${i + 1}`)}</span>
+        <span class="step-label">${escapeHtml(s.title || s.shortTitle || `Step ${i + 1}`)}</span>
       </button>
     `).join("");
 
@@ -1710,7 +1759,7 @@
     const p = new URLSearchParams(raw);
     const n = parseInt(p.get("step"), 10);
     return {
-      tab: p.get("tab"),
+      tab: !raw || raw === "home" ? "home" : p.get("tab"),
       lesson: p.get("lesson"),
       hasStep: Number.isFinite(n),
       step: Number.isFinite(n) ? Math.max(0, n - 1) : 0
@@ -1719,10 +1768,10 @@
 
   function boot() {
     const route = parseHash();
-    if (route.tab && ALT_TABS.includes(route.tab)) {
-      let last = null;
-      try { last = localStorage.getItem(KEYS.lastLesson); } catch {}
-      openLesson(last || DEFAULT_LESSON, 0, false).then(() => switchTab(route.tab, false));
+    if (route.tab === "home") {
+      switchTab("home", false);
+    } else if (route.tab && ALT_TABS.includes(route.tab)) {
+      switchTab(route.tab, false);
     } else if (route.lesson && LESSON_MAP[route.lesson]) {
       openLesson(route.lesson, route.step, true);
     } else {
@@ -1735,7 +1784,11 @@
 
   window.addEventListener("hashchange", () => {
     const route = parseHash();
-    if (route.tab && ALT_TABS.includes(route.tab)) {
+    if (route.tab === "home") {
+      switchTab("home", false);
+    } else if (route.tab === "learn") {
+      switchTab("learn", false);
+    } else if (route.tab && ALT_TABS.includes(route.tab)) {
       switchTab(route.tab, false);
     } else if (route.lesson && LESSON_MAP[route.lesson]) {
       if (route.lesson !== state.lessonId) {

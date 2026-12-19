@@ -399,7 +399,11 @@ function buildLessonFromLegacy(key, topic, sub, moduleMeta, notePath) {
       const whatChanged = [];
       if (st.at) {
         const nm = nodeMap[st.at]?.label || st.at;
-        whatChanged.push(`${nm}: ${st.label || "processes event"}`);
+        if (topic.category === "ai-library" && st.note) {
+          whatChanged.push(st.kind === "warn" ? `Risk to watch: ${st.note}` : st.note);
+        } else {
+          whatChanged.push(`${nm}: ${st.label || "processes event"}`);
+        }
       } else if (st.from && targets.length) {
         const fn = nodeMap[st.from]?.label || st.from;
         const tn = targets.map((t) => nodeMap[t]?.label || t).join(", ");
