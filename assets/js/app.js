@@ -121,6 +121,20 @@
 
   // Resize the desktop library with the divider, buttons, or keyboard.
   const shell = $("#view-learn");
+  // On narrow screens, keep the step explanation beside the player in reading order.
+  const workspace = shell.querySelector(".center-col");
+  const inspector = shell.querySelector(".right-col");
+  const notesCard = workspace.querySelector(".notes-card");
+  const compactWorkspace = window.matchMedia("(max-width: 1260px)");
+  function arrangeWorkspace() {
+    if (compactWorkspace.matches) {
+      if (inspector.parentElement !== workspace) workspace.insertBefore(inspector, notesCard);
+    } else if (inspector.parentElement !== shell) {
+      shell.appendChild(inspector);
+    }
+  }
+  arrangeWorkspace();
+  compactWorkspace.addEventListener("change", arrangeWorkspace);
   const resizeHandle = $("#library-resize");
   const narrowButton = $("#library-narrow");
   const wideButton = $("#library-wide");
@@ -551,6 +565,13 @@
       if (b.dataset.tab === tab) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     });
+    const activeTab = $(".nav-tab.active");
+    const tabBar = activeTab?.parentElement;
+    if (tabBar && tabBar.scrollWidth > tabBar.clientWidth) {
+      const tabRect = activeTab.getBoundingClientRect();
+      const barRect = tabBar.getBoundingClientRect();
+      tabBar.scrollLeft += tabRect.left - barRect.left - (barRect.width - tabRect.width) / 2;
+    }
     $("#view-learn").classList.toggle("hidden", tab !== "learn");
     $("#view-home").hidden = tab !== "home";
     $$(".alt-view").forEach((v) => v.classList.toggle("hidden", v.id !== `view-${tab}`));
@@ -648,7 +669,8 @@
     document.title = `${meta.title} · Lohith's Software Engineer`;
     $("#breadcrumb").textContent = `${meta.moduleNum}. ${meta.moduleTitle}  /  Lesson ${meta.lessonNum} of ${meta.lessonTotal}`;
     $("#lesson-title").textContent = meta.title;
-    $("#lesson-hook").textContent = meta.hook;
+    const hook = (meta.hook || "").replace(/^./, (letter) => letter.toUpperCase());
+    $("#lesson-hook").textContent = hook;
     if (lessonEntrance) lessonEntrance.cancel();
     const title = $("#lesson-title");
     if (document.body.dataset.motion === "on" && !state.readingMode && title.animate) {
@@ -658,7 +680,7 @@
       );
     }
     $("#reading-title").textContent = meta.title;
-    $("#reading-hook").textContent = meta.hook;
+    $("#reading-hook").textContent = hook;
     const lessonIndex = DATA.lessons.findIndex((l) => l.id === meta.id);
     $("#reading-prev").disabled = lessonIndex <= 0;
     $("#reading-next").disabled = lessonIndex >= DATA.lessons.length - 1;

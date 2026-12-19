@@ -45,17 +45,20 @@ Follow along with the animation above: each numbered step matches one move in th
 ## Small example
 
 ```java
-public enum Config { INSTANCE; /* fields, methods */ }   // serialization- and reflection-safe
-
-// or lazy holder idiom
-public final class Registry {
-    private Registry() {}
-    private static class Holder { static final Registry I = new Registry(); }
-    public static Registry get() { return Holder.I; }
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, JVM");
+    }
 }
 ```
 
-**Expected output:** Compiles with `javac` / runs via `mvn test` with zero errors and prints the expected value.
+```bash
+javac Main.java
+javap -c Main
+java Main
+```
+
+**Expected output:** `java Main` prints `Hello, JVM`. The `javap` command shows the compiled bytecode.
 
 ## Hands-on: more code and commands
 
