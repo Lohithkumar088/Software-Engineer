@@ -875,7 +875,7 @@
         <select class="filter-select" id="fx-deck" aria-label="Flashcard deck">
           <option value="studied">Topics I've started</option>
           <option value="">All topics</option>
-          ${DATA.modules.map((m) => `<option value="${m.id}">${m.num}. ${esc(m.title)}</option>`).join("")}
+          ${A.topicOptions()}
         </select>
         <span class="pill pill-peach">${info.due} due</span>
         <span class="pill pill-sky">${Math.min(info.room, info.fresh)} new today</span>
@@ -981,7 +981,7 @@
         <select class="filter-select" id="fx-iv-topic" aria-label="Interview topic">
           <option value="">All topics</option>
           <option value="weak">My weak areas</option>
-          ${DATA.modules.map((m) => `<option value="${m.id}">${m.num}. ${esc(m.title)}</option>`).join("")}
+          ${A.topicOptions()}
         </select>
         <select class="filter-select" id="fx-iv-min" aria-label="Time per question">
           <option value="1">1 minute</option><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option>

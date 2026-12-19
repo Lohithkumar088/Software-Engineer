@@ -150,9 +150,31 @@
   // =========================================================================
   // Sidebar Course Tree & Progress
   // =========================================================================
-  // Categories whose modules sit inside one parent folder in the sidebar.
-  // A module with a "group" gets one more folder level inside its parent.
-  const PARENT_FOLDERS = { dsa: { id: "dsa-root", title: "DSA", strip: /^DSA:\s*/ }, projects: { id: "projects-root", title: "Projects" } };
+  // Every topic belongs to a category; project groups can nest one level deeper.
+  const PARENT_FOLDERS = Object.fromEntries(DATA.modules.map((m) => [m.category, {
+    id: `cat:${m.category}`, title: m.categoryTitle, strip: m.category === "dsa" ? /^DSA:\s*/ : null
+  }]));
+  const CATEGORY_ICONS = {
+    programming: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-12-4 16"/>',
+    fundamentals: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/>',
+    dsa: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9"/>',
+    design: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6h7v8M6 10v7h8"/>',
+    process: '<path d="M20 8a8 8 0 0 0-14-2L3 9m0-5v5h5m-4 7a8 8 0 0 0 14 2l3-3m0 5v-5h-5"/>',
+    cloud: '<path d="M7 19h11a4 4 0 0 0 .5-8 7 7 0 0 0-13.5-1A4.5 4.5 0 0 0 7 19Z"/>',
+    backend: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h2m-2 9h2"/>',
+    observability: '<path d="M3 13h4l3-8 4 14 3-8h4"/>',
+    projects: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    interview: '<path d="M21 11a8 8 0 0 1-8 8H8l-5 3 1.5-6A8 8 0 1 1 21 11Z"/><path d="M8 11h8"/>'
+  };
+  const categoryIcon = (id) => `<svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CATEGORY_ICONS[id] || CATEGORY_ICONS.design}</svg>`;
+  function topicOptions() {
+    const groups = new Map();
+    DATA.modules.forEach((m) => {
+      if (!groups.has(m.categoryTitle)) groups.set(m.categoryTitle, []);
+      groups.get(m.categoryTitle).push(m);
+    });
+    return Array.from(groups, ([title, modules]) => `<optgroup label="${escapeHtml(title)}">${modules.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.title)}</option>`).join("")}</optgroup>`).join("");
+  }
   const groupFolderId = (group) => "group:" + group;
   function renderSidebar() {
     $("#sidebar-total").textContent = `${DATA.lessons.length} lessons`;
@@ -169,11 +191,13 @@
       const parent = document.createElement("div");
       parent.className = "mod-group mod-parent" + (pOpen ? " open" : "");
       parent.dataset.modId = folderId;
+      const category = folderId.startsWith("cat:") ? folderId.slice(4) : null;
+      if (category) { parent.classList.add("category-group"); parent.dataset.category = category; }
       const pbtn = document.createElement("button");
       pbtn.className = "mod-toggle";
       pbtn.title = title;
       pbtn.setAttribute("aria-expanded", String(pOpen));
-      pbtn.innerHTML = `${caretSvg}${folderSvg(color)}<span class="mod-name">${escapeHtml(title)}</span><span class="mod-ratio">${doneAll}/${lessonIds.length}</span>`;
+      pbtn.innerHTML = `${category ? categoryIcon(category) : `${caretSvg}${folderSvg(color)}`}<span class="mod-name">${escapeHtml(title)}</span><span class="mod-ratio">${category ? lessonIds.length : `${doneAll}/${lessonIds.length}`}</span>${category ? caretSvg : ""}`;
       pbtn.addEventListener("click", () => {
         if (state.openModules.has(folderId)) state.openModules.delete(folderId);
         else state.openModules.add(folderId);
@@ -189,7 +213,9 @@
       return containers[folderId];
     };
 
-    DATA.modules.forEach((mod) => {
+    const categoryOrder = ["programming", "fundamentals", "dsa", "design", "process", "cloud", "backend", "observability", "projects", "interview"];
+    const rank = (category) => { const i = categoryOrder.indexOf(category); return i < 0 ? categoryOrder.length : i; };
+    [...DATA.modules].sort((a, b) => rank(a.category) - rank(b.category)).forEach((mod) => {
       const pf = PARENT_FOLDERS[mod.category];
       let target = frag;
       let shownNum;
@@ -198,7 +224,7 @@
         let box = containers[pf.id];
         if (!box) {
           const mods = DATA.modules.filter((m) => m.category === mod.category);
-          box = makeFolder(pf.id, `${++topNum}. ${pf.title}`, mod.color, mods.flatMap((m) => m.lessonIds), frag);
+          box = makeFolder(pf.id, pf.title, mod.color, mods.flatMap((m) => m.lessonIds), frag);
         }
         if (pf.strip) shownTitle = shownTitle.replace(pf.strip, "");
         if (mod.group) {
@@ -278,6 +304,49 @@
     $("#progress-fill").style.width = `${pct}%`;
   }
 
+  const libraryFilter = $("#library-filter");
+  function filterLibrary() {
+    const query = libraryFilter.value.trim().toLowerCase();
+    const tree = $("#course-tree"), results = $("#library-results");
+    tree.hidden = !!query;
+    results.hidden = !query;
+    results.replaceChildren();
+    if (!query) return;
+    const matches = DATA.lessons.filter((l) =>
+      `${l.title} ${l.moduleTitle} ${l.categoryTitle || ""}`.toLowerCase().includes(query));
+    const caption = document.createElement("p");
+    caption.className = "library-result-caption";
+    caption.textContent = matches.length ? `${matches.length} matching lessons${matches.length > 80 ? " · showing 80" : ""}` : "No matching lessons";
+    results.appendChild(caption);
+    const groups = new Map();
+    matches.slice(0, 80).forEach((lesson) => {
+      const category = lesson.categoryTitle || PARENT_FOLDERS[lesson.category]?.title || "Lessons";
+      if (!groups.has(category)) {
+        const heading = document.createElement("div");
+        heading.className = "library-result-heading";
+        heading.textContent = category;
+        results.appendChild(heading);
+        groups.set(category, heading);
+      }
+    });
+    groups.forEach((heading, category) => {
+      const list = document.createElement("div");
+      matches.slice(0, 80).filter((l) => (l.categoryTitle || PARENT_FOLDERS[l.category]?.title || "Lessons") === category).forEach((l) => {
+        const button = document.createElement("button");
+        button.className = "library-result";
+        const title = document.createElement("span");
+        title.textContent = l.title;
+        const sub = document.createElement("small");
+        sub.textContent = l.moduleTitle;
+        button.append(title, sub);
+        button.addEventListener("click", () => openLesson(l.id, 0, true));
+        list.appendChild(button);
+      });
+      heading.after(list);
+    });
+  }
+  libraryFilter.addEventListener("input", filterLibrary);
+
   // =========================================================================
   // Tab Navigation (Learn / Practice / Blueprints / Cheatsheets)
   // =========================================================================
@@ -332,6 +401,7 @@
   async function openLesson(lessonId, stepIdx = 0, scrollSidebar = false) {
     const meta = LESSON_MAP[lessonId] || LESSON_MAP[DEFAULT_LESSON] || DATA.lessons[0];
     if (!meta) return;
+    if (libraryFilter.value) { libraryFilter.value = ""; filterLibrary(); }
 
     state.lessonId = meta.id;
     state.openModules.add(meta.moduleId);
@@ -1111,8 +1181,7 @@
     if (!practiceInitDone) {
       practiceInitDone = true;
       const sel = $("#practice-topic");
-      sel.innerHTML = `<option value="">All topics (${DATA.modules.length})</option>` +
-        DATA.modules.map((m) => `<option value="${m.id}">${m.num}. ${escapeHtml(m.title)}</option>`).join("");
+      sel.innerHTML = `<option value="">All topics (${DATA.modules.length})</option>` + topicOptions();
       sel.addEventListener("change", renderPracticeList);
       $("#practice-search").addEventListener("input", renderPracticeList);
     }
@@ -1372,7 +1441,7 @@
   });
 
   window.SEApp = Object.assign(window.SEApp || {}, {
-    state, iso, DATA, LESSON_MAP, KEYS,
+    state, iso, DATA, LESSON_MAP, KEYS, topicOptions,
     goToStep, openLesson, switchTab, readJson, writeJson, escapeHtml, loadScript, toast, copyText,
     refreshStep() { if (state.lesson) applyStepDom(state.stepIdx, false); },
     setPaused(p) { state.paused = !!p; iso.setPaused(state.paused); syncPauseButton(); }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lohith · Software Engineer Interactive Course</title>
   <meta name="description" content="Interactive step-by-step animated course for Software Engineering: Java, Spring Boot, SQL, OS, CN, LLD, HLD, Microservices, AWS, Docker, Kubernetes, Terraform, Redis, Kafka, Prometheus and Grafana.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' rx='7' fill='%23cde6b8' stroke='%23222' stroke-width='2'/><rect x='8' y='9' width='16' height='6' rx='1.5' fill='%23fff' stroke='%23222' stroke-width='1.5'/><rect x='8' y='17' width='16' height='6' rx='1.5' fill='%23fff' stroke='%23222' stroke-width='1.5'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' rx='8' fill='%230878b8'/><rect x='8' y='9' width='16' height='6' rx='1.5' fill='%23d9f3ff'/><rect x='8' y='17' width='16' height='6' rx='1.5' fill='%23ffffff'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -90,16 +90,21 @@
         <div class="sidebar-head">
           <div class="sidebar-title">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z"/></svg>
-            <span>Course</span>
+            <span>Course library</span>
           </div>
           <span class="sidebar-count" id="sidebar-total">742 lessons</span>
         </div>
+        <div class="library-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input id="library-filter" type="search" placeholder="Filter library…" aria-label="Filter course library">
+        </div>
         <div class="course-tree" id="course-tree"></div>
+        <div class="course-tree" id="library-results" hidden aria-live="polite"></div>
       </div>
 
       <div class="progress-card">
         <div class="progress-row">
-          <span>PROGRESS</span>
+          <span>Learning progress</span>
           <span class="nums" id="progress-nums">0 / 742</span>
         </div>
         <div class="progress-track">
@@ -124,21 +129,21 @@
         </div>
         <svg class="studio-art" viewBox="0 0 210 180" aria-hidden="true" focusable="false">
           <defs>
-            <linearGradient id="studio-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
-            <linearGradient id="studio-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8170e8"/><stop offset="1" stop-color="#3941a6"/></linearGradient>
+            <linearGradient id="studio-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5e5ff"/><stop offset="1" stop-color="#e0f8ff"/></linearGradient>
+            <linearGradient id="studio-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38a8e3"/><stop offset="1" stop-color="#09669c"/></linearGradient>
           </defs>
-          <ellipse class="studio-orbit" cx="107" cy="95" rx="94" ry="49" transform="rotate(-17 107 95)" fill="none" stroke="#a5b4fc" stroke-opacity=".48" stroke-dasharray="4 7"/>
+          <ellipse class="studio-orbit" cx="107" cy="95" rx="94" ry="49" transform="rotate(-17 107 95)" fill="none" stroke="#5ab9ea" stroke-opacity=".48" stroke-dasharray="4 7"/>
           <g class="studio-stack" stroke-linejoin="round">
-            <path d="M40 117 104 86 172 117 107 151Z" fill="#5750b7" stroke="#a5b4fc"/>
-            <path d="M40 117 107 151 172 117 172 127 107 161 40 127Z" fill="url(#studio-side)" stroke="#a5b4fc"/>
-            <path d="M40 94 104 62 172 94 107 128Z" fill="#8075e2" stroke="#c4b5fd"/>
-            <path d="M40 94 107 128 172 94 172 104 107 138 40 104Z" fill="url(#studio-side)" stroke="#a5b4fc"/>
-            <path d="M40 70 104 38 172 70 107 104Z" fill="url(#studio-top)" stroke="#e0e7ff"/>
-            <path d="M40 70 107 104 172 70 172 80 107 114 40 80Z" fill="url(#studio-side)" stroke="#c4b5fd"/>
-            <path d="m83 70 12 6 -12 6m44-24 -12 6 12 6m-23 14 8-22" fill="none" stroke="#343177" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 117 104 86 172 117 107 151Z" fill="#2588bc" stroke="#5ab9ea"/>
+            <path d="M40 117 107 151 172 117 172 127 107 161 40 127Z" fill="url(#studio-side)" stroke="#5ab9ea"/>
+            <path d="M40 94 104 62 172 94 107 128Z" fill="#60c2f0" stroke="#a5e5ff"/>
+            <path d="M40 94 107 128 172 94 172 104 107 138 40 104Z" fill="url(#studio-side)" stroke="#5ab9ea"/>
+            <path d="M40 70 104 38 172 70 107 104Z" fill="url(#studio-top)" stroke="#e5f8ff"/>
+            <path d="M40 70 107 104 172 70 172 80 107 114 40 80Z" fill="url(#studio-side)" stroke="#a5e5ff"/>
+            <path d="m83 70 12 6 -12 6m44-24 -12 6 12 6m-23 14 8-22" fill="none" stroke="#09618e" stroke-width="3" stroke-linecap="round"/>
           </g>
-          <circle class="studio-spark" cx="178" cy="43" r="4" fill="#67e8f9"/>
-          <circle class="studio-spark second" cx="28" cy="104" r="3" fill="#c4b5fd"/>
+          <circle class="studio-spark" cx="178" cy="43" r="4" fill="#e0f8ff"/>
+          <circle class="studio-spark second" cx="28" cy="104" r="3" fill="#a5e5ff"/>
         </svg>
       </section>
       <!-- Start Here: Study Path -->
