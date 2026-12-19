@@ -16,6 +16,9 @@ global.window = {};
 global.FLOWS = window.FLOWS = {};
 eval(fs.readFileSync(path.join(root, "assets/js/topics.js"), "utf8"));
 eval(fs.readFileSync(path.join(root, "assets/js/subtopics.js"), "utf8"));
+const aiLibrary = require("./build-ai-library");
+aiLibrary.register(window);
+aiLibrary.materialize();
 
 const lessonsDir = path.join(root, "assets/js/lessons");
 fs.mkdirSync(lessonsDir, { recursive: true });
@@ -89,6 +92,7 @@ const MODULE_ORDER = [
   { id: "zepto-interview", color: "#2e7d32", accent: "sage",   level: "All Levels" },
   { id: "devops-projects", color: "#e8590c", accent: "peach",  level: "All Levels" },
 ];
+MODULE_ORDER.push(...aiLibrary.order());
 
 // Blueprint lessons (real-world architecture & end-to-end designs)
 const BLUEPRINT_KEYS = new Set([

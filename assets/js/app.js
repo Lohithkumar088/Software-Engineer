@@ -334,6 +334,7 @@
     id: `cat:${m.category}`, title: m.categoryTitle, strip: m.category === "dsa" ? /^DSA:\s*/ : null
   }]));
   const CATEGORY_ICONS = {
+    "ai-library": '<circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3m-8 8-3 3"/>',
     programming: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-12-4 16"/>',
     fundamentals: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/>',
     dsa: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9"/>',
@@ -392,7 +393,7 @@
       return containers[folderId];
     };
 
-    const categoryOrder = ["programming", "fundamentals", "dsa", "design", "process", "cloud", "backend", "observability", "projects", "interview"];
+    const categoryOrder = ["programming", "fundamentals", "ai-library", "dsa", "design", "process", "cloud", "backend", "observability", "projects", "interview"];
     const rank = (category) => { const i = categoryOrder.indexOf(category); return i < 0 ? categoryOrder.length : i; };
     [...DATA.modules].sort((a, b) => rank(a.category) - rank(b.category)).forEach((mod) => {
       const pf = PARENT_FOLDERS[mod.category];
@@ -1637,7 +1638,8 @@
     { label: "5. Cloud, Scale & Security", ids: ["docker", "aws", "azure", "redis", "kafka", "rabbitmq", "elasticsearch", "rate-limiting", "security", "kubernetes", "terraform", "ansible"] },
     { label: "6. Observe & Interview", ids: ["logging", "prometheus", "grafana", "interview-prep"] },
     { label: "7. DSA Patterns", ids: ["dsa-roadmap", "dsa-arrays-hashing", "dsa-two-pointers", "dsa-sliding-window", "dsa-prefix-kadane", "dsa-stack", "dsa-binary-search", "dsa-linked-list", "dsa-trees", "dsa-tries", "dsa-heap", "dsa-backtracking", "dsa-graphs", "dsa-advanced-graphs", "dsa-dp-1d", "dsa-dp-2d", "dsa-greedy", "dsa-intervals", "dsa-math-matrix", "dsa-bit-manipulation", "dsa-sorting"] },
-    { label: "8. Projects", ids: ["zepto-architecture", "zepto-flows", "zepto-platform", "zepto-devops", "zepto-interview", "devops-projects"] }
+    { label: "8. Projects", ids: ["zepto-architecture", "zepto-flows", "zepto-platform", "zepto-devops", "zepto-interview", "devops-projects"] },
+    { label: "9. AI Library", ids: ["data-foundations", "ai-foundations", "machine-learning", "deep-learning", "generative-ai", "llms", "rag", "agentic-ai", "ollama", "local-models", "ai-projects"] }
   ];
 
   function renderStartPath() {

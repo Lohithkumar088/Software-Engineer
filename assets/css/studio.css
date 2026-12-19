@@ -310,6 +310,7 @@ html[data-theme="dark"] .studio-meta button { background: #245574; color: #e4f6f
 .category-group[data-category="fundamentals"], .category-group[data-category="backend"] { --cat-bg: #d8f2fa; --cat-ink: #126880; }
 .category-group[data-category="dsa"], .category-group[data-category="observability"] { --cat-bg: #dce8ff; --cat-ink: #355ca0; }
 .category-group[data-category="cloud"], .category-group[data-category="projects"] { --cat-bg: #d2efff; --cat-ink: #086994; }
+.category-group[data-category="ai-library"] { --cat-bg: #d9ecff; --cat-ink: #285bb0; }
 html[data-theme="dark"] .category-group { --cat-bg: #25475f; --cat-ink: #a7dfff; }
 .category-group.open > .mod-toggle { background: var(--accent-soft); border-radius: 11px 11px 0 0; }
 .category-group > .mod-children { margin: 5px 6px 8px 13px; padding-left: 8px; }

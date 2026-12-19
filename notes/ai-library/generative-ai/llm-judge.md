@@ -1,0 +1,67 @@
+# Model based evaluation
+
+> Use a model judge with a clear rubric and human calibration.
+
+## In one line
+
+Use a model judge with a clear rubric and human calibration.
+
+## How it works
+
+### 1. Define
+
+Specify criteria and examples for each score.
+
+### 2. Judge
+
+Ask the evaluator to score candidate outputs against evidence.
+
+### 3. Calibrate
+
+Compare judgments with human labels on a sample.
+
+### 4. Inspect
+
+Track disagreement and evaluate changes on held out cases.
+
+## Worked scenario
+
+A support application drafts a short answer from a product question. Check factual claims, output format and escalation behavior before showing the draft.
+
+For this lesson, trace the scenario through Define → Judge → Calibrate → Inspect. Identify the input and output of each stage.
+
+## Watch out
+
+A judge can prefer verbosity or its own model's style.
+
+## Try it
+
+Use the Model based evaluation workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A judge can prefer verbosity or its own model's style.
+
+## Quick revision
+
+- **Define:** Specify criteria and examples for each score.
+- **Judge:** Ask the evaluator to score candidate outputs against evidence.
+- **Calibrate:** Compare judgments with human labels on a sample.
+- **Inspect:** Track disagreement and evaluate changes on held out cases.
+- **Pitfall:** A judge can prefer verbosity or its own model's style.
+
+## Interview questions
+
+<details><summary>What happens at the Judge stage in Model based evaluation?</summary>
+
+Ask the evaluator to score candidate outputs against evidence.
+
+</details>
+
+<details><summary>What happens at the Calibrate stage in Model based evaluation?</summary>
+
+Compare judgments with human labels on a sample.
+
+</details>
+
+<details><summary>What happens at the Inspect stage in Model based evaluation?</summary>
+
+Track disagreement and evaluate changes on held out cases.
+
+</details>

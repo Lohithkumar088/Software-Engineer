@@ -1,0 +1,67 @@
+# Statistics for ML
+
+> Use distributions and uncertainty to interpret data.
+
+## In one line
+
+Use distributions and uncertainty to interpret data.
+
+## How it works
+
+### 1. Summarize
+
+Compute the mean, median and spread of a sample.
+
+### 2. Estimate
+
+Use a sample to estimate a population parameter.
+
+### 3. Uncertainty
+
+Use a confidence interval to express sampling uncertainty.
+
+### 4. Interpret
+
+Check assumptions and distinguish correlation from causation.
+
+## Worked scenario
+
+A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.
+
+For this lesson, trace the scenario through Summarize → Estimate → Uncertainty → Interpret. Identify the input and output of each stage.
+
+## Watch out
+
+A confidence interval is not the range containing most observations.
+
+## Try it
+
+Use the Statistics for ML workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: A confidence interval is not the range containing most observations.
+
+## Quick revision
+
+- **Summarize:** Compute the mean, median and spread of a sample.
+- **Estimate:** Use a sample to estimate a population parameter.
+- **Uncertainty:** Use a confidence interval to express sampling uncertainty.
+- **Interpret:** Check assumptions and distinguish correlation from causation.
+- **Pitfall:** A confidence interval is not the range containing most observations.
+
+## Interview questions
+
+<details><summary>What happens at the Estimate stage in Statistics for ML?</summary>
+
+Use a sample to estimate a population parameter.
+
+</details>
+
+<details><summary>What happens at the Uncertainty stage in Statistics for ML?</summary>
+
+Use a confidence interval to express sampling uncertainty.
+
+</details>
+
+<details><summary>What happens at the Interpret stage in Statistics for ML?</summary>
+
+Check assumptions and distinguish correlation from causation.
+
+</details>
