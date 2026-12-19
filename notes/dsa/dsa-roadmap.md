@@ -6,6 +6,8 @@
 
 Most interview problems are variations of about 20 patterns. Learn them in order (each builds on the one before), and for every new problem ask: which pattern do the signals point to?
 
+Start with [Time Complexity and Big O](#lesson=dsa-roadmap/time-complexity) and [Space Complexity](#lesson=dsa-roadmap/space-complexity) to learn how to compare solutions.
+
 ## Real-life analogy
 
 Learning to cook from recipes versus learning techniques. Memorising 170 recipes is hard; learning 20 techniques (frying, boiling, baking) lets you cook dishes you've never seen.

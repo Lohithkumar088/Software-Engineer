@@ -6,6 +6,8 @@
 
 design systems that scale to millions of users.
 
+Study [Content Delivery Networks](#lesson=hld/cdn) for edge caching, origin requests and cache storage sizing.
+
 ## Real-life analogy
 
 HLD is like city planning: deciding how many highways, water tanks, and power stations a city of 1 crore people needs.

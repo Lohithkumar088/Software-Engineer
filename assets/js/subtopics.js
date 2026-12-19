@@ -949,6 +949,12 @@ window.SUBTOPICS = {
       "level": "Intermediate"
     },
     {
+      "id": "cdn",
+      "title": "Content Delivery Networks (CDN)",
+      "summary": "Edge caching, origin fetches, cache keys, invalidation and storage sizing",
+      "level": "Intermediate"
+    },
+    {
       "id": "db-scaling",
       "title": "Database Scaling",
       "summary": "Replicas, partitioning, sharding, choosing SQL vs NoSQL",
@@ -3866,6 +3872,18 @@ window.SUBTOPICS = {
     }
   ],
   "dsa-roadmap": [
+    {
+      "id": "time-complexity",
+      "title": "Time Complexity and Big O",
+      "summary": "Analyze loops, binary search, recursion and average versus worst case runtime",
+      "level": "Beginner"
+    },
+    {
+      "id": "space-complexity",
+      "title": "Space Complexity",
+      "summary": "Count auxiliary memory, recursion stack and output; compare time and space tradeoffs",
+      "level": "Beginner"
+    },
     {
       "id": "pattern-cheatsheet",
       "title": "Pattern Cheatsheet: If You See X, Think Y",
