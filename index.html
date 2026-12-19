@@ -166,6 +166,7 @@
           </div>
           <h1 class="lesson-title" id="lesson-title">Loading lesson…</h1>
           <p class="lesson-hook" id="lesson-hook"></p>
+          <button class="reading-link" type="button" data-reading-toggle>Read in focus mode <span aria-hidden="true">↗</span></button>
         </div>
 
         <div class="canvas-wrap">
@@ -204,13 +205,37 @@
 
       <!-- Full Reference Notes (preserves 100% of original markdown notes & code samples) -->
       <section class="notes-card">
+        <header class="reading-masthead" hidden>
+          <div class="reading-kicker">READING WORKSPACE</div>
+          <h1 id="reading-title" tabindex="-1"></h1>
+          <p id="reading-hook"></p>
+          <div class="reading-objectives" id="reading-objectives" hidden></div>
+        </header>
         <button class="notes-toggle" id="notes-toggle" aria-expanded="true">
-          <span>Full Reference Notes &amp; Code Samples</span>
+          <span>Reference notes &amp; code</span>
           <span class="eyebrow" id="notes-toggle-label">Hide ▲</span>
         </button>
         <div class="notes-body" id="notes-body">
+          <div class="reading-tools">
+            <button class="reading-link" type="button" data-reading-toggle>Read in focus mode <span aria-hidden="true">↗</span></button>
+            <label class="reading-size">Text size
+              <select id="reading-size" aria-label="Reading text size">
+                <option value="standard">Standard</option>
+                <option value="large">Large</option>
+                <option value="extra">Extra large</option>
+              </select>
+            </label>
+          </div>
+          <nav class="notes-contents" id="notes-contents" aria-label="In this lesson" hidden>
+            <div class="reading-kicker">IN THIS LESSON</div>
+            <div class="contents-links" id="contents-links"></div>
+          </nav>
           <div class="md" id="md-content">Loading notes…</div>
         </div>
+        <nav class="reading-nav" aria-label="Adjacent lessons" hidden>
+          <button class="btn" id="reading-prev" type="button">← Previous lesson</button>
+          <button class="btn btn-primary" id="reading-next" type="button">Next lesson →</button>
+        </nav>
       </section>
     </div>
 
@@ -227,6 +252,7 @@
         </div>
 
         <div class="inspector-body" id="inspector-body">
+          <div class="step-reading-label">What’s happening</div>
           <div class="step-explanation" id="step-explanation"></div>
 
           <div class="watch-out" id="watch-out" hidden>
@@ -332,6 +358,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-fill"></span></div>
 
   <script src="assets/vendor/marked.min.js"></script>
   <script src="assets/vendor/highlight.min.js"></script>

@@ -52,6 +52,8 @@
     searchMatches: [],
     practiceLoaded: false,
     notesExpanded: true,
+    readingMode: false,
+    readingWasPaused: false,
     transitioning: false,
     pendingStep: null,
     stepTimer: null,
@@ -351,6 +353,7 @@
   // Tab Navigation (Learn / Practice / Blueprints / Cheatsheets)
   // =========================================================================
   function switchTab(tab, updateHash = true) {
+    if (tab !== "learn" && state.readingMode) setReadingMode(false, false);
     state.tab = tab;
     $$(".nav-tab").forEach((b) => {
       b.classList.toggle("active", b.dataset.tab === tab);
@@ -412,7 +415,7 @@
 
     if (state.tab !== "learn") switchTab("learn", false);
     renderSidebar();
-    if (scrollSidebar) {
+    if (scrollSidebar && !state.readingMode) {
       setTimeout(() => {
         const activeEl = $("#course-tree .lesson-link.active");
         if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
@@ -424,6 +427,11 @@
     $("#breadcrumb").textContent = `${meta.moduleNum}. ${meta.moduleTitle}  /  Lesson ${meta.lessonNum} of ${meta.lessonTotal}`;
     $("#lesson-title").textContent = meta.title;
     $("#lesson-hook").textContent = meta.hook;
+    $("#reading-title").textContent = meta.title;
+    $("#reading-hook").textContent = meta.hook;
+    const lessonIndex = DATA.lessons.findIndex((l) => l.id === meta.id);
+    $("#reading-prev").disabled = lessonIndex <= 0;
+    $("#reading-next").disabled = lessonIndex >= DATA.lessons.length - 1;
     const levelTone = meta.level === "Advanced" ? "rose" : meta.level === "Intermediate" ? "peach" : "sage";
     $("#badge-row").innerHTML = `
       <span class="pill pill-peach">
@@ -456,8 +464,8 @@
     const lesson = window.LESSONS[meta.id];
     if (!lesson) return;
     state.lesson = lesson;
-    state.paused = false;
-    iso.setPaused(false);
+    state.paused = state.readingMode;
+    iso.setPaused(state.paused);
     syncPauseButton();
 
     const clamped = Math.max(0, Math.min(lesson.steps.length - 1, stepIdx));
@@ -472,6 +480,21 @@
     iso.load(lesson, clamped);
     renderStepper();
     renderObjectives(lesson);
+    const goals = $("#reading-objectives");
+    goals.replaceChildren();
+    goals.hidden = !(lesson.objectives || []).length;
+    if (!goals.hidden) {
+      const heading = document.createElement("strong");
+      heading.textContent = "What you’ll learn";
+      const list = document.createElement("ul");
+      (lesson.objectives || []).forEach((obj) => {
+        const item = document.createElement("li");
+        item.textContent = obj.text;
+        list.appendChild(item);
+      });
+      goals.append(heading, list);
+    }
+    if (state.readingMode) window.scrollTo({ top: 0, behavior: "instant" });
     // Reset metrics cache when switching lessons
     $("#metrics-row").dataset.sig = "";
     goToStep(clamped, false, true);
@@ -484,6 +507,8 @@
 
   async function loadMarkdownNotes(notePath, lessonId) {
     const target = $("#md-content");
+    $("#notes-contents").hidden = true;
+    $("#contents-links").replaceChildren();
     target.innerHTML = "<p>Loading full reference notes…</p>";
     try {
       const res = await fetch(notePath);
@@ -494,6 +519,13 @@
       state.noteLessonId = lessonId;
       document.dispatchEvent(new CustomEvent("se:notes", { detail: { lessonId, md } }));
       target.innerHTML = window.marked ? window.marked.parse(md, { gfm: true }) : `<pre>${escapeHtml(md)}</pre>`;
+      buildNotesContents(target);
+      target.querySelectorAll("table").forEach((table) => {
+        const scroller = document.createElement("div");
+        scroller.className = "table-scroll";
+        table.before(scroller);
+        scroller.appendChild(table);
+      });
       target.querySelectorAll("pre code").forEach((block) => {
         try { if (window.hljs) window.hljs.highlightElement(block); } catch {}
         const pre = block.parentElement;
@@ -513,6 +545,102 @@
       target.innerHTML = `<p>Could not load notes (<code>${escapeHtml(notePath)}</code>). If viewing from disk, run a local server such as <code>python -m http.server</code>.</p>`;
     }
   }
+
+  function buildNotesContents(target) {
+    const links = $("#contents-links");
+    const headings = Array.from(target.querySelectorAll(":scope > h2, :scope > h3"));
+    $("#notes-contents").hidden = !headings.length;
+    headings.forEach((heading, i) => {
+      heading.id = `reading-section-${i}`;
+      heading.tabIndex = -1;
+      const link = document.createElement("a");
+      link.href = `#${heading.id}`;
+      link.textContent = heading.textContent;
+      link.className = heading.tagName === "H3" ? "contents-sub" : "";
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      });
+      links.appendChild(link);
+    });
+    updateReadingProgress();
+  }
+
+  function setReadingMode(enabled, moveFocus = true) {
+    if (state.readingMode === enabled) return;
+    state.readingMode = enabled;
+    document.body.classList.toggle("reading-mode", enabled);
+    $(".reading-masthead").hidden = !enabled;
+    $(".reading-nav").hidden = !enabled;
+    $$("[data-reading-toggle]").forEach((btn) => {
+      btn.innerHTML = enabled ? 'Back to animation <span aria-hidden="true">↗</span>' : 'Read in focus mode <span aria-hidden="true">↗</span>';
+      btn.setAttribute("aria-pressed", String(enabled));
+    });
+    if (enabled) { state.readingWasPaused = state.paused; state.paused = true; }
+    else state.paused = state.readingWasPaused;
+    iso.setPaused(state.paused);
+    syncPauseButton();
+    if (enabled) {
+      state.notesExpanded = true;
+      $("#notes-body").classList.remove("collapsed");
+      $("#notes-toggle").setAttribute("aria-expanded", "true");
+      $("#notes-toggle-label").textContent = "Hide ▲";
+    }
+    if (moveFocus) {
+      if (enabled) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        $("#reading-title").focus({ preventScroll: true });
+      } else {
+        $(".stage-card [data-reading-toggle]").focus({ preventScroll: true });
+        $(".stage-card").scrollIntoView({ block: "start" });
+      }
+    }
+    updateReadingProgress();
+  }
+
+  function updateReadingProgress() {
+    if (!state.readingMode) return;
+    const card = $(".notes-card").getBoundingClientRect();
+    const distance = Math.max(1, card.height - window.innerHeight + 64);
+    const progress = Math.min(1, Math.max(0, (64 - card.top) / distance));
+    $("#reading-progress-fill").style.width = `${progress * 100}%`;
+    const headings = Array.from($("#md-content").querySelectorAll(":scope > h2, :scope > h3"));
+    let current = -1;
+    headings.forEach((h, i) => { if (h.getBoundingClientRect().top <= 100) current = i; });
+    $$("#contents-links a").forEach((a, i) => {
+      if (i === current) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  $$("[data-reading-toggle]").forEach((btn) => btn.addEventListener("click", () => setReadingMode(!state.readingMode)));
+  function adjacentReadingLesson(offset) {
+    const index = DATA.lessons.findIndex((l) => l.id === state.lessonId);
+    const next = DATA.lessons[index + offset];
+    if (next) {
+      openLesson(next.id).then(() => {
+        if (state.readingMode) $("#reading-title").focus({ preventScroll: true });
+      });
+    }
+  }
+  $("#reading-prev").addEventListener("click", () => adjacentReadingLesson(-1));
+  $("#reading-next").addEventListener("click", () => adjacentReadingLesson(1));
+  const readingSize = $("#reading-size");
+  const savedSize = readJson("se-reading-size", "standard");
+  readingSize.value = ["standard", "large", "extra"].includes(savedSize) ? savedSize : "standard";
+  document.body.dataset.readingSize = readingSize.value;
+  readingSize.addEventListener("change", () => {
+    document.body.dataset.readingSize = readingSize.value;
+    writeJson("se-reading-size", readingSize.value);
+    updateReadingProgress();
+  });
+  let readingFrame = 0;
+  window.addEventListener("scroll", () => {
+    if (!state.readingMode || readingFrame) return;
+    readingFrame = requestAnimationFrame(() => { readingFrame = 0; updateReadingProgress(); });
+  }, { passive: true });
+  window.addEventListener("resize", updateReadingProgress);
 
   function mountRevisionChecklist(container) {
     const wrap = document.createElement("div");
@@ -1121,6 +1249,7 @@
     }
 
     if (key === "Escape") {
+      if (state.readingMode) { setReadingMode(false); return; }
       setDrawer(false);
       return;
     }
@@ -1130,6 +1259,7 @@
     if (["INPUT", "TEXTAREA", "SELECT"].includes(tag) || (e.target && e.target.isContentEditable)) return;
 
     if (state.tab !== "learn") return;
+    if (state.readingMode) return;
     if (document.querySelector(".fx-modal:not(.hidden)")) return;
     if (e.altKey || isMod) return; // leave browser/OS shortcuts (e.g. Cmd+← back) alone
 
