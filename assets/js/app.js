@@ -277,16 +277,30 @@
   });
 
   // =========================================================================
-  // Mobile Sidebar Drawer
+  // Course library: desktop panel and mobile drawer
   // =========================================================================
+  const libraryMobile = window.matchMedia("(max-width: 920px)");
+  const libraryMenu = $("#btn-menu");
+  let libraryOpen = readJson("se-library-open", true) !== false;
+  function syncLibraryMenu() {
+    const open = state.tab === "learn" && (libraryMobile.matches ? $("#sidebar").classList.contains("open") : libraryOpen);
+    libraryMenu.setAttribute("aria-expanded", String(open));
+    libraryMenu.title = open ? "Close course library" : "Open course library";
+  }
+  function setLibraryOpen(open, save = true) {
+    libraryOpen = open;
+    shell.classList.toggle("library-closed", !open);
+    if (save) writeJson("se-library-open", open);
+    syncLibraryMenu();
+  }
   function setDrawer(open) {
     const sidebar = $("#sidebar");
     const wasOpen = sidebar.classList.contains("open");
     sidebar.classList.toggle("open", open);
     $("#drawer-backdrop").classList.toggle("open", open);
-    $("#btn-menu").setAttribute("aria-expanded", String(open));
+    syncLibraryMenu();
     // Keyboard users: move focus into the drawer when it opens, back to the menu button when it closes
-    if (getComputedStyle($("#btn-menu")).display === "none" || open === wasOpen) return;
+    if (!libraryMobile.matches || open === wasOpen) return;
     if (open) {
       const target = $("#course-tree .lesson-link.active") || $("#course-tree .mod-toggle");
       if (target) setTimeout(() => target.focus({ preventScroll: false }), 30);
@@ -294,8 +308,23 @@
       $("#btn-menu").focus();
     }
   }
-  $("#btn-menu").addEventListener("click", () => setDrawer(!$("#sidebar").classList.contains("open")));
+  libraryMenu.addEventListener("click", () => {
+    if (state.tab !== "learn") {
+      switchTab("learn");
+      if (libraryMobile.matches) setDrawer(true);
+      else setLibraryOpen(true);
+      return;
+    }
+    if (libraryMobile.matches) setDrawer(!$("#sidebar").classList.contains("open"));
+    else setLibraryOpen(!libraryOpen);
+  });
+  $("#library-close").addEventListener("click", () => {
+    if (libraryMobile.matches) setDrawer(false);
+    else { setLibraryOpen(false); libraryMenu.focus(); }
+  });
   $("#drawer-backdrop").addEventListener("click", () => setDrawer(false));
+  libraryMobile.addEventListener("change", () => { setDrawer(false); syncLibraryMenu(); });
+  setLibraryOpen(libraryOpen, false);
 
   // =========================================================================
   // Sidebar Course Tree & Progress
@@ -503,6 +532,8 @@
   function switchTab(tab, updateHash = true) {
     if (tab !== "learn" && state.readingMode) setReadingMode(false, false);
     state.tab = tab;
+    if (tab !== "learn") setDrawer(false);
+    syncLibraryMenu();
     $$(".nav-tab").forEach((b) => {
       b.classList.toggle("active", b.dataset.tab === tab);
       if (b.dataset.tab === tab) b.setAttribute("aria-current", "page");

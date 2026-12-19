@@ -547,3 +547,24 @@ body[data-motion="off"] .iso-stage .iso-svg { transition: none; }
     box-shadow: 0 9px 18px color-mix(in srgb, var(--accent) 16%, transparent);
   }
 }
+
+/* Open and close the course library */
+.sidebar-head { gap: 6px; }
+.sidebar-head .sidebar-title { margin-right: auto; }
+.library-close {
+  width: 25px; height: 25px; flex: 0 0 25px; display: grid; place-items: center;
+  padding: 0; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--surface-alt); color: var(--ink-soft); font-size: 19px; line-height: 1; cursor: pointer;
+}
+.library-close:hover { background: var(--accent-soft); color: var(--accent); }
+#btn-menu[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+@media (min-width: 921px) {
+  #view-learn.library-closed > .sidebar { display: none; }
+  #view-learn.library-closed { grid-template-columns: minmax(0, 1fr) 328px; }
+}
+@media (min-width: 921px) and (max-width: 1260px) {
+  #view-learn.library-closed { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1261px) and (max-width: 1450px) {
+  #view-learn.library-closed { grid-template-columns: minmax(0, 1fr) 300px; }
+}
