@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/features.css">
   <link rel="stylesheet" href="assets/css/studio.css">
   <link rel="stylesheet" href="assets/css/library-home.css">
+  <link rel="stylesheet" href="assets/css/diagrams.css">
   <script>
     (function () {
       try {
@@ -277,6 +278,20 @@
               </select>
             </label>
           </div>
+          <figure class="lesson-diagram" id="lesson-diagram" hidden>
+            <figcaption class="lesson-diagram-heading">
+              <div><span class="lesson-diagram-kicker">VISUAL REFERENCE</span><strong id="lesson-diagram-title">Workflow diagram</strong></div>
+              <a id="lesson-diagram-open" target="_blank" rel="noopener">Open full size <span aria-hidden="true">↗</span></a>
+            </figcaption>
+            <div class="lesson-diagram-scroll" tabindex="0" role="region" aria-label="Scrollable lesson diagram">
+              <img id="lesson-diagram-image" alt="" width="1000" loading="lazy">
+            </div>
+            <p class="lesson-diagram-legend" id="lesson-diagram-legend" hidden>Dashed arrows show a conditional path.</p>
+            <details class="lesson-diagram-text">
+              <summary>Read the diagram as text</summary>
+              <ul id="lesson-diagram-labels"></ul>
+            </details>
+          </figure>
           <nav class="notes-contents" id="notes-contents" aria-label="In this lesson" hidden>
             <div class="reading-kicker">IN THIS LESSON</div>
             <div class="contents-links" id="contents-links"></div>
@@ -415,6 +430,7 @@
   <script src="assets/vendor/highlight.min.js"></script>
   <script src="assets/js/protect.js"></script>
   <script src="assets/js/course-data.js"></script>
+  <script src="assets/js/diagram-index.js"></script>
   <script src="assets/js/iso-engine.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/library-home.js"></script>

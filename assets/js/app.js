@@ -598,9 +598,34 @@
     });
   }
 
+  function renderLessonDiagram(meta) {
+    const figure = $("#lesson-diagram");
+    const diagram = window.DIAGRAM_INDEX && window.DIAGRAM_INDEX[meta.id];
+    if (!figure) return;
+    figure.hidden = !diagram;
+    if (!diagram) return;
+    const src = "assets/diagrams/" + meta.id.split("/").map(encodeURIComponent).join("/") + ".svg";
+    $("#lesson-diagram-title").textContent = diagram.kind;
+    $("#lesson-diagram-open").href = src;
+    const image = $("#lesson-diagram-image");
+    image.alt = diagram.kind + " for " + meta.title + ". Text details follow.";
+    image.src = src;
+    $("#lesson-diagram-legend").hidden = !diagram.conditional;
+    const list = $("#lesson-diagram-labels");
+    list.replaceChildren();
+    const items = diagram.connections.length ? diagram.connections : diagram.labels;
+    items.forEach((label) => {
+      const li = document.createElement("li");
+      li.textContent = label;
+      list.appendChild(li);
+    });
+    figure.querySelector("details").open = false;
+  }
+
   async function openLesson(lessonId, stepIdx = 0, scrollSidebar = false) {
     const meta = LESSON_MAP[lessonId] || LESSON_MAP[DEFAULT_LESSON] || DATA.lessons[0];
     if (!meta) return;
+    renderLessonDiagram(meta);
     if (libraryFilter.value) { libraryFilter.value = ""; filterLibrary(); }
 
     state.lessonId = meta.id;

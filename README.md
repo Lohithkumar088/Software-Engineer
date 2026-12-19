@@ -155,5 +155,13 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Static lesson diagrams
+
+Each lesson includes a still SVG visual reference. The diagrams use component
+connections where available and learning maps for overview lessons. To refresh
+them after changing lesson content, run `node scripts/build-diagrams.js`.
+The generated images live in `assets/diagrams/`; the lesson index is
+`assets/js/diagram-index.js`. The existing animated lesson player remains separate.
+
 ## 🚀 Deployment
 Every push to `main` runs `.github/workflows/pages.yml`, which validates the content and publishes the site with GitHub Pages (Settings → Pages → Source: **GitHub Actions**).
