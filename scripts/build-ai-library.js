@@ -7,6 +7,7 @@ const root = path.join(__dirname, "..");
 const examples = require("./ai-library-examples");
 const deepDives = require("./ai-library-deep-dives");
 const labs = require("./ai-library-labs");
+const neural = require("./ai-neural-lessons");
 const cases = {
   "ai-foundations": "A help desk routes tickets to a team. Compare a fixed keyword rule with a learned classifier and check mistakes before allowing automatic routing.",
   "machine-learning": "A shop wants to estimate next week's demand. Use past sales for training, reserve the latest weeks for evaluation, and compare with a last-week baseline.",
@@ -81,21 +82,24 @@ function materialize() {
     };
     for (const l of [overview, ...g.lessons]) {
       const key = l.id === "overview" ? g.id : g.id + "/" + l.id;
-      const example = examples[key];
-      const deepDive = deepDives[key];
+      const example = neural.examples[key] || examples[key];
+      const deepDive = neural.deepDives[key] || deepDives[key];
+      const lessonCase = neural.cases[key] || cases[g.id];
+      const analogy = neural.analogies[key] || analogies[g.id];
       const notePath = "notes/ai-library/" + g.id + (l.id === "overview" ? "" : "/" + l.id) + ".md";
       const md = [
         "# " + l.title, "", "> " + l.hook, "",
         "## In one line", "", l.hook, "",
-        "## Real-life analogy", "", analogies[g.id], "",
-        "## Why it exists", "", cases[g.id], "",
+        "## Real-life analogy", "", analogy, "",
+        "## Why it exists", "", lessonCase, "",
         "## How it works", "",
         ...l.steps.flatMap((s, i) => ["### " + (i + 1) + ". " + s.label, "", s.note, ""]),
         ...(deepDive ? ["### Deeper explanation", "", deepDive[0], "", "**Practice check:** " + deepDive[1], ""] : []),
         "## Small example", "",
         ...(example ? [example[1], "", "```" + example[0], example[2], "```", ""] :
           ["Trace " + l.steps.map(s => s.label).join(" → ") + " using the scenario below. Identify the input and output of each stage.", ""]),
-        "## Real project use", "", cases[g.id], "",
+        ...(neural.extras[key] || []),
+        "## Real project use", "", lessonCase, "",
         ...(l.id === "overview" && labs[g.id] ? ["## Hands on lab: " + labs[g.id][0], "", labs[g.id][1], "", "**Check your result:** " + labs[g.id][2], ""] : []),
         "### Try it", "",
         "Use the " + l.title + " workflow above to sketch a small example. Write down the input and the expected output at each stage. Then explain how this pitfall would change the result: " + l.pitfall, "",
