@@ -37,7 +37,7 @@ const labs = {
   "cyber-governance": ["Build a control register", "For the secure service capstone, record one access review control, its owner, frequency, evidence and next review date. Map it to a relevant CSF outcome.", "The register identifies who performs the review and what evidence demonstrates completion."]
 };
 function register(win) {
-  win.CATEGORIES.push({ id: "cyber-library", title: "Cybersecurity Library", icon: "Security", blurb: "Defensive security and risk management." });
+  win.CATEGORIES.push({ id: "cyber-library", title: "Cybersecurity", icon: "Security", blurb: "Defensive security and risk management." });
   win.SUBTOPICS = win.SUBTOPICS || {};
   for (const g of groups) {
     win.TOPICS.push({ id: g.id, title: g.title, category: "cyber-library",
@@ -126,12 +126,12 @@ function updateCatalog(file = path.join(root, "assets/js/course-data.js")) {
     const rows = entries().filter(e => e.g.id === g.id);
     const lessonIds = rows.map(e => e.key);
     data.modules.push({ id: g.id, num: moduleNum, title: g.title, category: "cyber-library",
-      categoryTitle: "Cybersecurity Library", color, accent: "sage", lessonCount: rows.length, lessonIds });
+      categoryTitle: "Cybersecurity", color, accent: "sage", lessonCount: rows.length, lessonIds });
     for (const { l, key, index, notePath } of rows) data.lessons.push({
       id: key, topicId: g.id, moduleId: g.id, moduleNum, moduleTitle: g.title,
       lessonNum: index + 1, lessonTotal: rows.length, title: l.title, hook: l.hook, duration: "8 min",
       level: index > 2 ? "Intermediate" : "Beginner", stepCount: 5, category: "cyber-library",
-      categoryTitle: "Cybersecurity Library", accent: "sage", color, notePath,
+      categoryTitle: "Cybersecurity", accent: "sage", color, notePath,
       isBlueprint: false, isCheatsheet: false, handcrafted: true, tags: ["Cybersecurity", g.title],
       keywords: ["Security", "How it works", "Practice check", "Quick revision"] });
   }
