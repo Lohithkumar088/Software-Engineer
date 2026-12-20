@@ -14,6 +14,7 @@
 [data-library="fundamentals"] { --library-light: #087083; --library-dark: #72d5e7; }
 [data-library="design"] { --library-light: #7043ac; --library-dark: #c3a2ff; }
 [data-library="ai-library"] { --library-light: #a42d84; --library-dark: #f2a0de; }
+[data-library="cyber-library"] { --library-light: #08756e; --library-dark: #65dfc6; }
 [data-library="dsa"] { --library-light: #af374e; --library-dark: #ff9eae; }
 [data-library="cloud"] { --library-light: #a84c12; --library-dark: #ffb780; }
 [data-library="process"] { --library-light: #885b0b; --library-dark: #f1ca70; }

@@ -349,6 +349,7 @@
     id: `cat:${m.category}`, title: m.categoryTitle, strip: m.category === "dsa" ? /^DSA:\s*/ : null
   }]));
   const CATEGORY_ICONS = {
+    "cyber-library": '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11zM9 12l2 2 4-5"/>',
     "ai-library": '<circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3m-8 8-3 3"/>',
     programming: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-12-4 16"/>',
     fundamentals: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/>',
@@ -412,7 +413,7 @@
       return containers[folderId];
     };
 
-    const categoryOrder = ["programming", "fundamentals", "ai-library", "dsa", "design", "process", "cloud", "backend", "observability", "projects", "interview"];
+    const categoryOrder = ["programming", "fundamentals", "ai-library", "cyber-library", "dsa", "design", "process", "cloud", "backend", "observability", "projects", "interview"];
     const rank = (category) => { const i = categoryOrder.indexOf(category); return i < 0 ? categoryOrder.length : i; };
     [...DATA.modules].sort((a, b) => rank(a.category) - rank(b.category)).forEach((mod) => {
       const pf = PARENT_FOLDERS[mod.category];

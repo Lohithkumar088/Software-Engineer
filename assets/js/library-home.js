@@ -11,6 +11,7 @@
     { id: "foundations", title: "Programming foundations", text: "Languages, core CS and databases.", cats: ["programming", "fundamentals"], first: ["java", "python", "dbms"] },
     { id: "design", title: "System design", text: "Design APIs and scalable systems.", cats: ["design", "backend"], first: ["lld", "hld", "api-design"] },
     { id: "ai", title: "AI & ML", text: "From data basics to local models.", cats: ["ai-library"], first: ["data-foundations", "ai-foundations", "machine-learning", "deep-learning", "generative-ai", "llms", "rag", "agentic-ai", "ollama", "local-models", "ai-projects"] },
+    { id: "cyber", title: "Cybersecurity", text: "Protect systems, investigate alerts and manage risk.", cats: ["cyber-library"], first: ["cyber-fundamentals", "cyber-threat-modeling", "cyber-api-security", "cyber-soc", "cyber-incident-response", "cyber-forensics", "cyber-vulnerability", "cyber-governance"] },
     { id: "cloud", title: "Cloud & DevOps", text: "Build, deploy and operate software.", cats: ["cloud", "process", "observability"], first: ["git", "cicd", "docker", "kubernetes"] },
     { id: "dsa", title: "DSA practice", text: "Work through problem solving patterns.", cats: ["dsa"], first: ["dsa-roadmap", "dsa-arrays-hashing"] },
     { id: "career", title: "Projects & interviews", text: "Apply knowledge and prepare for interviews.", cats: ["projects", "interview"], first: [] }
@@ -27,6 +28,7 @@
   const starSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.44 1.07 6.27L12 17.35l-5.62 2.96 1.07-6.27L2.9 9.6l6.3-.9z"/></svg>';
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
   const icons = {
+    cyber: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11zM9 12l2 2 4-5"/>',
     foundations: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>',
     design: '<rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M12 8v4H5v4m7-4h7v4"/>',
     ai: '<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3 3m-3 7 3-3m4-4 3-3m-3 7 3 3"/>',
@@ -39,11 +41,11 @@
   const categoryIcons = {
     programming: "foundations", fundamentals: "database", design: "design", backend: "design",
     process: "cloud", cloud: "cloud", observability: "cloud", interview: "career",
-    projects: "career", dsa: "dsa", "ai-library": "ai"
+    projects: "career", dsa: "dsa", "ai-library": "ai", "cyber-library": "cyber"
   };
   const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.book}</svg>`;
   const trackLibraries = {
-    foundations: "programming", design: "design", ai: "ai-library",
+    foundations: "programming", design: "design", ai: "ai-library", cyber: "cyber-library",
     cloud: "cloud", dsa: "dsa", career: "projects"
   };
 

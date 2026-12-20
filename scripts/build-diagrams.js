@@ -6,7 +6,9 @@ const root = path.resolve(__dirname, "..");
 const out = path.join(root, "assets/diagrams");
 global.window = global;
 require(path.join(root, "assets/js/course-data.js"));
-const index = {};
+const cyberOnly = process.argv.includes("--cyber");
+if (cyberOnly) require(path.join(root, "assets/js/diagram-index.js"));
+const index = cyberOnly ? { ...global.DIAGRAM_INDEX } : {};
 const xml = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
 })[c]);
@@ -224,6 +226,7 @@ function render(lesson, graph) {
 }
 
 for (const meta of global.COURSE_DATA.lessons) {
+  if (cyberOnly && meta.category !== "cyber-library") continue;
   require(path.join(root, "assets/js/lessons", meta.id + ".js"));
   const lesson = global.LESSONS[meta.id];
   if (!lesson) throw Error("Missing lesson: " + meta.id);

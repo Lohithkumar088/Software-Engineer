@@ -11,6 +11,7 @@ for (const f of ["topics.js", "subtopics.js", "course-data.js", "practice-data.j
   eval(fs.readFileSync(path.join(root, "assets/js", f), "utf8"));
 }
 require("./build-ai-library").register(window);
+require("./build-cyber-library").register(window);
 
 let failed = 0, pages = 0;
 const fail = (msg) => { failed++; console.error("✗ " + msg); };

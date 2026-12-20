@@ -19,6 +19,9 @@ eval(fs.readFileSync(path.join(root, "assets/js/subtopics.js"), "utf8"));
 const aiLibrary = require("./build-ai-library");
 aiLibrary.register(window);
 aiLibrary.materialize();
+const cyberLibrary = require("./build-cyber-library");
+cyberLibrary.register(window);
+cyberLibrary.materialize();
 
 const lessonsDir = path.join(root, "assets/js/lessons");
 fs.mkdirSync(lessonsDir, { recursive: true });
@@ -93,6 +96,7 @@ const MODULE_ORDER = [
   { id: "devops-projects", color: "#e8590c", accent: "peach",  level: "All Levels" },
 ];
 MODULE_ORDER.push(...aiLibrary.order());
+MODULE_ORDER.push(...cyberLibrary.order());
 
 // Blueprint lessons (real-world architecture & end-to-end designs)
 const BLUEPRINT_KEYS = new Set([
