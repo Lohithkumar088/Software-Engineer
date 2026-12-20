@@ -1,10 +1,10 @@
 # Data Foundations
 
-> Build the Python, SQL and data skills used throughout the AI Library.
+> Build the Python, SQL and data skills used throughout the Artificial Intelligence.
 
 ## In one line
 
-Build the Python, SQL and data skills used throughout the AI Library.
+Build the Python, SQL and data skills used throughout the Artificial Intelligence.
 
 ## Real-life analogy
 

@@ -1,6 +1,6 @@
-# AI Library curriculum
+# Artificial Intelligence curriculum
 
-The AI Library is a category in the Course Library. Its folders progress from data and AI foundations to machine learning, deep learning, generation, language models, retrieval, agents and local inference.
+The Artificial Intelligence is a category in the Course Library. Its folders progress from data and AI foundations to machine learning, deep learning, generation, language models, retrieval, agents and local inference.
 
 ## Maintain the lessons
 

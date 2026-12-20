@@ -56,11 +56,11 @@ for (const line of source.split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.
 const colors = ["#2588bc", "#397db5", "#596bc1", "#467fc1", "#516bb2", "#2489a8", "#6374bf", "#317da4", "#487fa8", "#367f91", "#4972ae"];
 
 function register(win) {
-  win.CATEGORIES.push({ id: "ai-library", title: "AI Library", icon: "AI", blurb: "AI, ML, deep learning, language models and local AI." });
+  win.CATEGORIES.push({ id: "ai-library", title: "Artificial Intelligence", icon: "AI", blurb: "AI, ML, deep learning, language models and local AI." });
   win.SUBTOPICS = win.SUBTOPICS || {};
   groups.forEach((g, i) => {
     win.TOPICS.push({ id: g.id, title: g.title, category: "ai-library", note: "notes/ai-library/" + g.id + ".md",
-      tags: ["AI Library", g.title], summary: g.summary });
+      tags: ["Artificial Intelligence", g.title], summary: g.summary });
     win.SUBTOPICS[g.id] = g.lessons.map((l, j) => ({ id: l.id, title: l.title, summary: l.hook,
       level: j < 2 ? "Beginner" : j < 6 ? "Intermediate" : "Advanced" }));
   });

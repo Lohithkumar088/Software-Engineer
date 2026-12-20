@@ -1759,7 +1759,7 @@
     { label: "6. Observe & Interview", ids: ["logging", "prometheus", "grafana", "interview-prep"] },
     { label: "7. DSA Patterns", ids: ["dsa-roadmap", "dsa-arrays-hashing", "dsa-two-pointers", "dsa-sliding-window", "dsa-prefix-kadane", "dsa-stack", "dsa-binary-search", "dsa-linked-list", "dsa-trees", "dsa-tries", "dsa-heap", "dsa-backtracking", "dsa-graphs", "dsa-advanced-graphs", "dsa-dp-1d", "dsa-dp-2d", "dsa-greedy", "dsa-intervals", "dsa-math-matrix", "dsa-bit-manipulation", "dsa-sorting"] },
     { label: "8. Projects", ids: ["zepto-architecture", "zepto-flows", "zepto-platform", "zepto-devops", "zepto-interview", "devops-projects"] },
-    { label: "9. AI Library", ids: ["data-foundations", "ai-foundations", "machine-learning", "deep-learning", "generative-ai", "llms", "rag", "agentic-ai", "ollama", "local-models", "ai-projects"] }
+    { label: "9. Artificial Intelligence", ids: ["data-foundations", "ai-foundations", "machine-learning", "deep-learning", "generative-ai", "llms", "rag", "agentic-ai", "ollama", "local-models", "ai-projects"] }
   ];
 
   function renderStartPath() {
