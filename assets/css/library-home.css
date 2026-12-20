@@ -132,7 +132,7 @@ body:not([data-view="learn"]) #btn-menu { display: none; }
 .home-course-dot {
   flex: 0 0 10px; height: 10px; border-radius: 50%; background: var(--course-color);
 }
-.home-course-link::after { content: ""; position: absolute; inset: 0; border-radius: 17px; }
+.home-course { cursor: pointer; }
 .home-course-link:focus-visible { outline: none; }
 .home-course:focus-within, .home-course:hover {
   border-color: var(--accent); box-shadow: var(--shadow);

@@ -176,9 +176,28 @@
     query = e.target.value;
     renderCourses();
   });
+  function openCourse(id) {
+    const hash = `#lesson=${encodeURIComponent(id)}`;
+    if (location.hash !== hash) history.pushState(null, "", hash);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    app.openLesson(id, 0, true);
+  }
+  $("#home-continue").addEventListener("click", (e) => {
+    const link = e.target.closest(".continue-link");
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openCourse(new URLSearchParams(link.hash.slice(1)).get("lesson"));
+  });
   $("#home-course-grid").addEventListener("click", (e) => {
     const b = e.target.closest("[data-star]");
-    if (!b) return;
+    if (!b) {
+      const card = e.target.closest(".home-course");
+      if (!card || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = card.querySelector(".home-course-link");
+      e.preventDefault();
+      openCourse(new URLSearchParams(link.hash.slice(1)).get("lesson"));
+      return;
+    }
     const id = b.dataset.star;
     if (starred.has(id)) starred.delete(id); else starred.add(id);
     writeJson(starKey, [...starred]);
