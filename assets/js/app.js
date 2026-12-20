@@ -70,6 +70,7 @@
   const heroArt = $(".studio-art");
   let motionEnabled = readJson("se-decorative-motion", true) !== false;
   let lessonEntrance = null;
+  let lessonRequest = 0;
   let artFrame = null;
   function resetHeroArt() {
     if (artFrame !== null) cancelAnimationFrame(artFrame);
@@ -554,7 +555,7 @@
       try { last = localStorage.getItem(KEYS.lastLesson); } catch {}
       const id = last && LESSON_MAP[last] ? last : DEFAULT_LESSON;
       if (updateHash) history.pushState(null, "", `#lesson=${encodeURIComponent(id)}`);
-      openLesson(id, 0, true);
+      openLesson(id, 0, true, updateHash);
       return;
     }
     if (tab !== "learn" && state.readingMode) setReadingMode(false, false);
@@ -647,9 +648,21 @@
     figure.querySelector("details").open = false;
   }
 
-  async function openLesson(lessonId, stepIdx = 0, scrollSidebar = false) {
-    const meta = LESSON_MAP[lessonId] || LESSON_MAP[DEFAULT_LESSON] || DATA.lessons[0];
+  async function openLesson(lessonId, stepIdx = 0, scrollSidebar = false, updateHistory = true) {
+    const meta = LESSON_MAP[lessonId];
     if (!meta) return;
+    const request = ++lessonRequest;
+    if (updateHistory) {
+      const hash = `#lesson=${encodeURIComponent(meta.id)}${stepIdx ? `&step=${stepIdx + 1}` : ""}`;
+      if (location.hash !== hash) history.pushState(null, "", hash);
+    }
+    // Stop the previous player's pending work before starting another lesson.
+    clearTimeout(state.stepTimer);
+    cancelAnimationFrame(state.stepRaf);
+    state.transitioning = false;
+    state.pendingStep = null;
+    state.lesson = null;
+    state.stepIdx = stepIdx;
     renderLessonDiagram(meta);
     if (libraryFilter.value) { libraryFilter.value = ""; filterLibrary(); }
 
@@ -710,14 +723,15 @@
       try {
         await loadScript(`assets/js/lessons/${meta.id}.js`);
       } catch (err) {
-        if (state.lessonId !== meta.id) return;
+        if (request !== lessonRequest) return;
         $("#step-explanation").innerHTML = `<p>Could not load lesson data (<code>${escapeHtml(meta.id)}</code>).</p>`;
         return;
       }
       // Another lesson was opened while this one was loading: let that one win
-      if (state.lessonId !== meta.id) return;
+      if (request !== lessonRequest) return;
     }
 
+    if (request !== lessonRequest) return;
     const lesson = window.LESSONS[meta.id];
     if (!lesson) return;
     state.lesson = lesson;
@@ -759,7 +773,11 @@
     // Load original markdown notes asynchronously
     loadMarkdownNotes(meta.notePath, meta.id);
 
-    if (state.tab === "learn") history.replaceState(null, "", `#lesson=${encodeURIComponent(meta.id)}${clamped ? `&step=${clamped + 1}` : ""}`);
+    const canonicalHash = `#lesson=${encodeURIComponent(meta.id)}${clamped ? `&step=${clamped + 1}` : ""}`;
+    if (state.tab === "learn" && state.lessonId === meta.id && location.hash !== canonicalHash &&
+        new URLSearchParams(location.hash.slice(1)).get("lesson") === meta.id) {
+      history.replaceState(null, "", canonicalHash);
+    }
   }
 
   async function loadMarkdownNotes(notePath, lessonId) {
@@ -1825,12 +1843,12 @@
     } else if (route.tab && ALT_TABS.includes(route.tab)) {
       switchTab(route.tab, false);
     } else if (route.lesson && LESSON_MAP[route.lesson]) {
-      openLesson(route.lesson, route.step, true);
+      openLesson(route.lesson, route.step, true, false);
     } else {
       let last = null;
       try { last = localStorage.getItem(KEYS.lastLesson); } catch {}
       const startId = last && LESSON_MAP[last] ? last : DEFAULT_LESSON;
-      openLesson(startId, 0, true);
+      openLesson(startId, 0, true, false);
     }
   }
 
@@ -1843,13 +1861,13 @@
     } else if (route.tab && ALT_TABS.includes(route.tab)) {
       switchTab(route.tab, false);
     } else if (route.lesson && LESSON_MAP[route.lesson]) {
-      if (route.lesson !== state.lessonId) {
+      if (route.lesson !== state.lessonId || !state.lesson) {
         // Links inside notes / flashcards: show the new lesson from its top
-        openLesson(route.lesson, route.step, true).then(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        openLesson(route.lesson, route.step, true, false).then(() => window.scrollTo({ top: 0, behavior: "instant" }));
       } else {
         // Same lesson: come back to Learn from another tab and honour an explicit &step=N
         if (state.tab !== "learn") switchTab("learn", false);
-        if (route.hasStep && route.step !== state.stepIdx) goToStep(route.step);
+        if (route.step !== state.stepIdx) goToStep(route.step, false);
       }
     }
   });

@@ -1242,7 +1242,7 @@
       </section>`;
     const heatScroll = $(".fx-heat-scroll", host);
     if (heatScroll) heatScroll.scrollLeft = heatScroll.scrollWidth; // show the most recent weeks first
-    $$("[data-open]", host).forEach((b) => b.addEventListener("click", () => { A.switchTab("learn"); A.openLesson(b.dataset.open, 0, true); }));
+    $$("[data-open]", host).forEach((b) => b.addEventListener("click", () => A.openLesson(b.dataset.open, 0, true)));
     $$("[data-drill]", host).forEach((b) => b.addEventListener("click", () => {
       deck.filter = b.dataset.drill;
       reviewMode = "cards";

@@ -177,8 +177,6 @@
     renderCourses();
   });
   function openCourse(id) {
-    const hash = `#lesson=${encodeURIComponent(id)}`;
-    if (location.hash !== hash) history.pushState(null, "", hash);
     window.scrollTo({ top: 0, behavior: "instant" });
     app.openLesson(id, 0, true);
   }
