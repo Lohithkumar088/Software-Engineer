@@ -42,7 +42,10 @@
     projects: "career", dsa: "dsa", "ai-library": "ai"
   };
   const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.book}</svg>`;
-  const tone = (category) => ["fundamentals", "cloud", "observability", "dsa", "backend"].includes(category) ? "teal" : "indigo";
+  const trackLibraries = {
+    foundations: "programming", design: "design", ai: "ai-library",
+    cloud: "cloud", dsa: "dsa", career: "projects"
+  };
 
   function renderContinue() {
     let last = null;
@@ -54,6 +57,7 @@
     const total = mod ? mod.lessonIds.length : 0;
     const pct = total ? Math.round(done / total * 100) : 0;
     const resume = !!lessons[last];
+    $("#home-continue").dataset.library = lesson.category;
     $("#home-continue").innerHTML = `
       <div class="continue-top"><span class="continue-icon">${icon("book")}</span><span>${resume ? "PICK UP WHERE YOU LEFT OFF" : "RECOMMENDED START"}</span></div>
       <div class="continue-title">${esc(lesson.title)}</div>
@@ -77,7 +81,7 @@
   }
   function renderTracks() {
     $("#home-track-grid").innerHTML = tracks.map((t, i) => `
-      <button type="button" class="home-track${track === t.id ? " selected" : ""}" data-track="${t.id}" data-tone="${i % 2 ? "teal" : "indigo"}" aria-pressed="${track === t.id}">
+      <button type="button" class="home-track${track === t.id ? " selected" : ""}" data-track="${t.id}" data-library="${trackLibraries[t.id]}" aria-pressed="${track === t.id}">
         <span class="home-track-number">${icon(t.id)}</span>
         <span class="home-track-copy"><small class="track-index">PATH ${String(i + 1).padStart(2, "0")} · ${orderedTrack(t).length} COURSES</small><strong>${esc(t.title)}</strong><small>${esc(t.text)}</small></span>
         <span class="home-track-arrow">${arrow}</span>
@@ -88,7 +92,7 @@
     const options = [["all", "All"], ["starred", "Starred"], ...categories.filter(([id]) => primary.includes(id))];
     const other = categories.filter(([id]) => !primary.includes(id));
     $("#home-filters").innerHTML = options.map(([id, title]) =>
-      `<button type="button" data-filter="${esc(id)}" aria-pressed="${filter === id}">${esc(title)}</button>`
+      `<button type="button" data-filter="${esc(id)}" ${id !== "all" && id !== "starred" ? `data-library="${esc(id)}"` : ""} aria-pressed="${filter === id}">${esc(title)}</button>`
     ).join("") + `<select class="home-more-filters" aria-label="More course categories">
       <option value="">More categories</option>${other.map(([id, title]) => `<option value="${esc(id)}" ${filter === id ? "selected" : ""}>${esc(title)}</option>`).join("")}
     </select>`;
@@ -121,7 +125,7 @@
       const total = m.lessonIds.length;
       const pct = total ? Math.round(done / total * 100) : 0;
       const isStarred = starred.has(m.id);
-      return `<article class="home-course" data-tone="${tone(m.category)}">
+      return `<article class="home-course" data-library="${esc(m.category)}">
         <div class="home-card-meta"><span class="home-category">${esc(m.categoryTitle)}</span></div>
         <h3><span class="home-course-icon">${icon(categoryIcons[m.category])}</span><a class="home-course-link" href="#lesson=${encodeURIComponent(m.id)}">${esc(m.title)}</a></h3>
         <p>${esc(summary(m))}</p>

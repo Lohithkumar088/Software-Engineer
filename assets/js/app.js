@@ -386,7 +386,11 @@
       parent.className = "mod-group mod-parent" + (pOpen ? " open" : "");
       parent.dataset.modId = folderId;
       const category = folderId.startsWith("cat:") ? folderId.slice(4) : null;
-      if (category) { parent.classList.add("category-group"); parent.dataset.category = category; }
+      if (category) {
+        parent.classList.add("category-group");
+        parent.dataset.category = category;
+        parent.dataset.library = category;
+      }
       const pbtn = document.createElement("button");
       pbtn.className = "mod-toggle";
       pbtn.title = title;
@@ -657,6 +661,7 @@
     try { localStorage.setItem(KEYS.lastLesson, meta.id); } catch {}
 
     if (state.tab !== "learn") switchTab("learn", false);
+    document.body.dataset.library = meta.category;
     renderSidebar();
     if (scrollSidebar && !state.readingMode) {
       setTimeout(() => {
@@ -970,7 +975,7 @@
             if (!items.length) return "";
             const modDone = mod.lessonIds.filter((id) => state.revised.has(id)).length;
             return `
-              <details class="rev-group" ${searchQ || modDone > 0 ? "open" : ""}>
+              <details class="rev-group" data-library="${escapeHtml(mod.category)}" ${searchQ || modDone > 0 ? "open" : ""}>
                 <summary>
                   <span>${mod.num}. ${escapeHtml(mod.title)}</span>
                   <span class="pill pill-${mod.accent || "sage"}">${modDone} / ${mod.lessonCount}</span>
@@ -1462,7 +1467,7 @@
     }
 
     container.innerHTML = state.searchMatches.map((l, i) => `
-      <button class="search-item${i === 0 ? " selected" : ""}" data-idx="${i}">
+      <button class="search-item${i === 0 ? " selected" : ""}" data-idx="${i}" data-library="${escapeHtml(l.category)}">
         <div>
           <div class="search-item-title">${state.done.has(l.id) ? "✓ " : ""}${escapeHtml(l.title)}</div>
           <div class="search-item-sub">${l.moduleNum}. ${escapeHtml(l.moduleTitle)} · ${escapeHtml(l.duration)} · ${l.stepCount} steps</div>
@@ -1627,7 +1632,7 @@
       const isOpen = practiceOpen.has(item.id);
       const ansHtml = window.marked ? window.marked.parseInline(item.a) : escapeHtml(item.a);
       return `
-        <article class="qa-card${isOpen ? " open" : ""}" data-qid="${escapeHtml(item.id)}">
+        <article class="qa-card${isOpen ? " open" : ""}" data-qid="${escapeHtml(item.id)}" data-library="${escapeHtml(LESSON_MAP[item.lessonId]?.category || "")}">
           <div class="qa-head" role="button" tabindex="0" aria-expanded="${isOpen}">
             <div>
               <span class="pill pill-${item.accent || "sage"}">${escapeHtml(item.moduleTitle)}</span>
@@ -1680,7 +1685,7 @@
     const items = DATA.lessons.filter((l) => l.isBlueprint);
     $("#blueprints-count").textContent = `${items.length} blueprints`;
     $("#blueprints-grid").innerHTML = items.map((l) => `
-      <button class="catalog-card" data-lesson="${escapeHtml(l.id)}">
+      <button class="catalog-card" data-lesson="${escapeHtml(l.id)}" data-library="${escapeHtml(l.category)}">
         <div class="badge-row">
           <span class="pill pill-${l.accent || "sage"}">${l.moduleNum}. ${escapeHtml(l.moduleTitle)}</span>
           ${l.handcrafted ? `<span class="pill pill-peach">Featured</span>` : ""}
@@ -1705,7 +1710,7 @@
     const items = DATA.lessons.filter((l) => l.isCheatsheet);
     $("#cheatsheets-count").textContent = `${items.length} cheatsheets`;
     $("#cheatsheets-grid").innerHTML = items.map((l) => `
-      <button class="catalog-card" data-lesson="${escapeHtml(l.id)}">
+      <button class="catalog-card" data-lesson="${escapeHtml(l.id)}" data-library="${escapeHtml(l.category)}">
         <div class="badge-row">
           <span class="pill pill-${l.accent || "peach"}">${l.moduleNum}. ${escapeHtml(l.moduleTitle)}</span>
           <span class="pill pill-lavender">Reference</span>

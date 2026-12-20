@@ -1,0 +1,116 @@
+/* Each library keeps its identity across the catalog and lesson workspace. */
+[data-library] {
+  --library-light: #5140b5;
+  --library-dark: #b6aaff;
+  --library-ink: var(--library-light);
+  --library-solid: var(--library-light);
+  --library-wash: color-mix(in srgb, var(--library-ink) 10%, var(--surface));
+  --library-chip: color-mix(in srgb, var(--library-ink) 20%, var(--surface));
+  --library-line: color-mix(in srgb, var(--library-ink) 32%, var(--border));
+  --tile-ink: var(--library-ink);
+  --tile-bg: var(--library-wash);
+}
+[data-library="programming"] { --library-light: #2857a5; --library-dark: #8cb9ff; }
+[data-library="fundamentals"] { --library-light: #087083; --library-dark: #72d5e7; }
+[data-library="design"] { --library-light: #7043ac; --library-dark: #c3a2ff; }
+[data-library="ai-library"] { --library-light: #a42d84; --library-dark: #f2a0de; }
+[data-library="dsa"] { --library-light: #af374e; --library-dark: #ff9eae; }
+[data-library="cloud"] { --library-light: #a84c12; --library-dark: #ffb780; }
+[data-library="process"] { --library-light: #885b0b; --library-dark: #f1ca70; }
+[data-library="backend"] { --library-light: #087565; --library-dark: #6fddc4; }
+[data-library="observability"] { --library-light: #566c19; --library-dark: #c2d77d; }
+[data-library="projects"] { --library-light: #287448; --library-dark: #87dba5; }
+[data-library="interview"] { --library-light: #4f4ca4; --library-dark: #b4b1ff; }
+html[data-theme="dark"] [data-library] {
+  --library-ink: var(--library-dark);
+  --library-wash: color-mix(in srgb, var(--library-ink) 13%, var(--surface));
+  --library-chip: color-mix(in srgb, var(--library-ink) 23%, var(--surface));
+  --library-line: color-mix(in srgb, var(--library-ink) 35%, var(--border));
+}
+
+/* Catalog cards, filters and the continuation card share the library color. */
+.home-track[data-library], .home-course[data-library], .home-continue[data-library] {
+  background: linear-gradient(120deg, var(--library-wash), var(--surface) 85%);
+  border-color: var(--library-line);
+}
+.home-track[data-library]:hover, .home-track[data-library].selected,
+.home-course[data-library]:hover, .home-course[data-library]:focus-within {
+  border-color: var(--library-ink);
+}
+.home-track[data-library] .home-track-number,
+.home-course[data-library] .home-course-icon,
+.home-continue[data-library] .continue-icon {
+  color: var(--library-ink); background: var(--library-chip);
+  box-shadow: inset 0 0 0 1px var(--library-line);
+}
+.home-track[data-library] .track-index, .home-track[data-library] .home-track-arrow,
+.home-course[data-library] .home-category, .home-course[data-library] .home-progress-label strong,
+.home-course[data-library] .home-star.is-starred, .home-continue[data-library] .continue-top {
+  color: var(--library-ink);
+}
+.home-course[data-library] .home-category, .home-course[data-library] .home-star.is-starred {
+  background: var(--library-chip);
+}
+.home-course[data-library] .home-progress span, .home-continue[data-library] .continue-progress span {
+  background: var(--library-solid);
+}
+.home-continue[data-library] .continue-link {
+  background: var(--library-solid); color: #fff;
+}
+.home-filters button[data-library] { color: var(--library-ink); }
+.home-filters button[data-library][aria-pressed="true"] {
+  background: var(--library-wash); border-color: var(--library-ink);
+}
+
+/* The active lesson uses the same color in its tools, controls and reading panels. */
+body[data-view="learn"][data-library] {
+  --accent: var(--library-ink);
+  --accent-soft: var(--library-wash);
+  --secondary: var(--library-ink);
+}
+body[data-view="learn"][data-library] .btn-primary {
+  background: var(--library-solid); border-color: var(--library-solid); color: #fff;
+}
+body[data-view="learn"][data-library] .btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--library-solid) 85%, #111827);
+}
+body[data-view="learn"][data-library] :is(.stage-card, .stepper-card, .notes-card, .inspector-card) {
+  border-color: var(--library-line);
+}
+body[data-view="learn"][data-library] :is(.stage-header, .inspector-header) {
+  background: linear-gradient(115deg, var(--surface), var(--library-wash));
+}
+body[data-view="learn"][data-library] .lesson-diagram {
+  border-color: var(--library-line);
+}
+
+/* Library folders retain their own colors even when another lesson is open. */
+.category-group[data-library] {
+  --accent: var(--library-ink);
+  --accent-soft: var(--library-wash);
+  border-color: var(--library-line);
+}
+.category-group[data-library] > .mod-toggle .category-icon {
+  color: var(--library-ink); background: var(--library-wash);
+}
+.category-group[data-library].open > .mod-toggle {
+  background: var(--library-wash);
+}
+.category-group[data-library] .lesson-link.active {
+  color: var(--library-ink); background: var(--library-wash); border-left-color: var(--library-ink);
+}
+.category-group[data-library] .lesson-link.active .lesson-link-icon { color: var(--library-ink); }
+
+/* Reference, practice and search cards use the same category key. */
+:is(.catalog-card, .qa-card, .search-item, .rev-group)[data-library] {
+  --accent: var(--library-ink);
+  --accent-soft: var(--library-wash);
+}
+:is(.catalog-card, .qa-card)[data-library] { border-color: var(--library-line); }
+:is(.catalog-card, .qa-card, .search-item, .rev-group)[data-library] .pill:first-child {
+  color: var(--library-ink); background: var(--library-wash);
+}
+.search-item[data-library] .pill, .qa-card[data-library] .btn-primary {
+  color: #fff; background: var(--library-solid); border-color: var(--library-solid);
+}
+:is(.catalog-card, .qa-card)[data-library] .catalog-card-foot { color: var(--library-ink); }
