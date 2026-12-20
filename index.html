@@ -404,7 +404,21 @@
   <script src="assets/vendor/marked.min.js"></script>
   <script src="assets/vendor/highlight.min.js"></script>
   <script src="assets/js/protect.js"></script>
-  <script src="assets/js/course-data.js?v=20261220-cybersecurity"></script>
+  <script src="assets/js/course-data.js?v=20261220-category-names"></script>
+  <script>
+    // Keep display names consistent even if an older catalog is cached.
+    (() => {
+      const names = {
+        "ai-library": "Artificial Intelligence",
+        "cyber-library": "Cybersecurity"
+      };
+      const catalog = window.COURSE_DATA;
+      if (!catalog) return;
+      for (const item of [...catalog.modules, ...catalog.lessons]) {
+        if (names[item.category]) item.categoryTitle = names[item.category];
+      }
+    })();
+  </script>
   <script src="assets/js/diagram-index.js"></script>
   <script src="assets/js/iso-engine.js"></script>
   <script src="assets/js/app.js"></script>
