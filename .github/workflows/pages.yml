@@ -24,6 +24,8 @@ jobs:
           node-version: 22
       - name: Check every topic has notes and a valid animated workflow
         run: node scripts/validate.js
+      - name: Audit catalog links, diagrams and study data
+        run: node scripts/audit-project.js
 
   build:
     needs: validate

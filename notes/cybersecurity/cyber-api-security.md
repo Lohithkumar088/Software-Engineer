@@ -6,6 +6,14 @@
 
 Extend existing authentication lessons with resource protection and abuse controls.
 
+## Real-life analogy
+
+A service desk checks both a visitor's identity and whether they may see the requested record.
+
+## Why it exists
+
+Extend existing authentication lessons with resource protection and abuse controls.
+
 ## How it works
 
 ### 1. Object Level Authorization
@@ -24,7 +32,23 @@ Bound the work an API performs per request and caller.
 
 Treat responses from external services as untrusted input.
 
-## Practice check
+## Small example
+
+Check access to every requested resource using server-side policy. Treat responses from external services as untrusted input.
+
+## Real project use
+
+Write a small access matrix for two fictional users and two orders. Include read, update and admin operations. Specify allowed and denied results.
+
+**Expected result:** Each user can access only their own order; admin operations require a separate permission.
+
+## Common mistakes
+
+- Review each lesson's assumptions before applying controls to a real system.
+- Treating an unverified assumption as a confirmed finding.
+- Recording a decision without an owner or a way to verify it.
+
+## Interview corner
 
 <details><summary>What should you record as you work through this course?</summary>
 
@@ -32,9 +56,17 @@ Record the evidence, decisions and remaining risks for each example.
 
 </details>
 
-## Common mistakes
+<details><summary>What does Object Level Authorization contribute to API Security Engineering?</summary>
 
-- Review each lesson's assumptions before applying controls to a real system.
+Check access to every requested resource using server-side policy.
+
+</details>
+
+<details><summary>What does Property Level Authorization contribute to API Security Engineering?</summary>
+
+Limit which fields callers can read and write.
+
+</details>
 
 ## Quick revision
 
@@ -42,12 +74,11 @@ Record the evidence, decisions and remaining risks for each example.
 - **Property Level Authorization:** Limit which fields callers can read and write.
 - **API Resource Limits:** Bound the work an API performs per request and caller.
 - **Safe API Integrations:** Treat responses from external services as untrusted input.
+- **Watch out:** Review each lesson's assumptions before applying controls to a real system.
 
 ## Hands on lab: Review an order API
 
-Write a small access matrix for two fictional users and two orders. Include read, update and admin operations. Specify allowed and denied results.
-
-**Expected result:** Each user can access only their own order; admin operations require a separate permission.
+Use the project exercise above as a tabletop practice activity.
 
 ## Lessons in this course
 

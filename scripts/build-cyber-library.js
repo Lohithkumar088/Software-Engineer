@@ -36,6 +36,22 @@ const labs = {
   "cyber-vulnerability": ["Prioritize three findings", "Compare a low impact issue on an isolated test service with a moderate issue on a public production service. Record reachability, impact, owner and remediation date.", "The priority decision includes exposure and business impact, plus a validation plan."],
   "cyber-governance": ["Build a control register", "For the secure service capstone, record one access review control, its owner, frequency, evidence and next review date. Map it to a relevant CSF outcome.", "The register identifies who performs the review and what evidence demonstrates completion."]
 };
+const analogies = {
+  "cyber-fundamentals": "A building inventory helps you decide which rooms need locks and which doors must remain open for emergencies.",
+  "cyber-threat-modeling": "A checkout floor plan shows where visitors, staff and payment desks exchange information.",
+  "cyber-api-security": "A service desk checks both a visitor's identity and whether they may see the requested record.",
+  "cyber-soc": "A control room compares several alarms and their context before dispatching a response.",
+  "cyber-incident-response": "A response team uses a shared checklist to contain a problem, recover and record lessons.",
+  "cyber-forensics": "A sealed evidence envelope and a custody log help show whether a sample changed hands or contents.",
+  "cyber-vulnerability": "A maintenance team prioritizes an exposed broken lock over a similar fault in an isolated storage room.",
+  "cyber-governance": "A building inspection register names each control, its owner and the evidence of the last review."
+};
+function questions(l) {
+  return [
+    { q: l.question, a: l.answer },
+    ...l.steps.slice(0, 2).map(s => ({ q: `What does ${s.label} contribute to ${l.title}?`, a: s.note }))
+  ];
+}
 function register(win) {
   win.CATEGORIES.push({ id: "cyber-library", title: "Cybersecurity", icon: "Security", blurb: "Defensive security and risk management." });
   win.SUBTOPICS = win.SUBTOPICS || {};
@@ -69,14 +85,22 @@ function materialize() {
   for (const { g, l, key, index, notePath } of entries()) {
     const md = [
       "# " + l.title, "", "> " + l.hook, "", "## In one line", "", l.hook, "",
+      "## Real-life analogy", "", analogies[g.id], "",
+      "## Why it exists", "", index ? `Use ${l.title} to make security decisions explicit and reviewable.` : g.summary, "",
       "## How it works", "",
       ...l.steps.flatMap((s, i) => ["### " + (i + 1) + ". " + s.label, "", s.note, ""]),
-      "## Practice check", "", "<details><summary>" + l.question + "</summary>", "",
-      l.answer, "", "</details>", "",
-      "## Common mistakes", "", "- " + l.pitfall, "",
-      "## Quick revision", "", ...l.steps.map(s => "- **" + s.label + ":** " + s.note), "",
-      ...(index === 0 ? ["## Hands on lab: " + labs[g.id][0], "", labs[g.id][1], "",
-        "**Expected result:** " + labs[g.id][2], ""] : []),
+      "## Small example", "", l.steps[0].note + " " + l.steps[l.steps.length - 1].note, "",
+      "## Real project use", "", index ? `Apply this lesson to the course exercise: ${labs[g.id][1]}` :
+        labs[g.id][1], "", "**Expected result:** " + labs[g.id][2], "",
+      "## Common mistakes", "", "- " + l.pitfall,
+      "- Treating an unverified assumption as a confirmed finding.",
+      "- Recording a decision without an owner or a way to verify it.", "",
+      "## Interview corner", "", ...questions(l).flatMap(({ q, a }) => [
+        "<details><summary>" + q + "</summary>", "", a, "", "</details>", ""]),
+      "## Quick revision", "", ...l.steps.map(s => "- **" + s.label + ":** " + s.note),
+      "- **Watch out:** " + l.pitfall, "",
+      ...(index === 0 ? ["## Hands on lab: " + labs[g.id][0], "",
+        "Use the project exercise above as a tabletop practice activity.", ""] : []),
       ...(index === 0 ? ["## Lessons in this course", "", ...g.lessons.map(s =>
         "- [" + s.title + "](#lesson=" + g.id + "%2F" + s.id + ") — " + s.hook), "",
         "## Related studio lessons", "", ...reading.map(([title, id]) => "- [" + title + "](#lesson=" + encodeURIComponent(id) + ")"), ""] : []),
@@ -139,10 +163,10 @@ function updateCatalog(file = path.join(root, "assets/js/course-data.js")) {
 }
 function updateStudyData() {
   for (const [file, variable, make] of [
-    ["practice-data.js", "PRACTICE_DATA", ({ g, l, key }) => [{
-      id: key + "#q1", lessonId: key, lessonTitle: l.title, topicId: g.id,
-      moduleTitle: g.title, accent: "sage", q: l.question, a: l.answer
-    }]],
+    ["practice-data.js", "PRACTICE_DATA", ({ g, l, key }) => questions(l).map(({ q, a }, i) => ({
+      id: key + "#q" + (i + 1), lessonId: key, lessonTitle: l.title, topicId: g.id,
+      moduleTitle: g.title, accent: "sage", q, a
+    }))],
     ["flashcards-data.js", "FLASHCARDS", ({ g, l, key }) => [
       { front: "What is " + l.title + ", in one line?", back: l.hook },
       ...l.steps.map(s => ({ front: l.title + ": " + s.label + "?", back: s.note }))

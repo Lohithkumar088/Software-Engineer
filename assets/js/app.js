@@ -21,7 +21,7 @@
   $("#studio-topics").textContent = DATA.modules.length.toLocaleString();
   $("#studio-lessons").textContent = DATA.lessons.length.toLocaleString();
   $("#search-modal-input").placeholder = `Search ${DATA.lessons.length.toLocaleString()} lessons, topics, and concepts...`;
-  const LESSON_MAP = Object.fromEntries(DATA.lessons.map((l) => [l.id, l]));
+  const LESSON_MAP = Object.assign(Object.create(null), Object.fromEntries(DATA.lessons.map((l) => [l.id, l])));
   window.LESSONS = window.LESSONS || {};
 
   // Persistent state helpers
@@ -1405,20 +1405,42 @@
     copyText($("#code-text").textContent, e.currentTarget);
   });
 
+  const copyFeedback = new WeakMap();
   async function copyText(text, btn) {
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(text);
-    } catch {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch {}
+    if (!copied) {
+      const focused = document.activeElement;
       const ta = document.createElement("textarea");
       ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
       document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
+      try {
+        ta.select();
+        copied = document.execCommand("copy");
+      } catch {} finally {
+        ta.remove();
+        focused?.focus({ preventScroll: true });
+      }
     }
-    const old = btn.textContent;
+    if (!copied) {
+      toast("Could not copy. Select the code and copy it manually.");
+      return;
+    }
+    const previous = copyFeedback.get(btn);
+    if (previous) clearTimeout(previous.timer);
+    const label = previous?.label ?? btn.textContent;
     btn.textContent = "Copied!";
-    setTimeout(() => (btn.textContent = old), 1400);
+    const timer = setTimeout(() => {
+      btn.textContent = label;
+      copyFeedback.delete(btn);
+    }, 1400);
+    copyFeedback.set(btn, { label, timer });
   }
 
   $("#notes-toggle").addEventListener("click", () => {
@@ -1837,10 +1859,25 @@
     };
   }
 
+  function rejectUnknownRoute(route) {
+    const knownTabs = ["home", "learn", ...ALT_TABS];
+    if ((route.lesson !== null && !LESSON_MAP[route.lesson]) ||
+        (route.tab !== null && !knownTabs.includes(route.tab))) {
+      history.replaceState(null, "", "#home");
+      switchTab("home", false);
+      toast("Page not found. Choose a course from the library.");
+      return true;
+    }
+    return false;
+  }
+
   function boot() {
     const route = parseHash();
+    if (rejectUnknownRoute(route)) return;
     if (route.tab === "home") {
       switchTab("home", false);
+    } else if (route.tab === "learn") {
+      switchTab("learn", false);
     } else if (route.tab && ALT_TABS.includes(route.tab)) {
       switchTab(route.tab, false);
     } else if (route.lesson && LESSON_MAP[route.lesson]) {
@@ -1855,6 +1892,7 @@
 
   window.addEventListener("hashchange", () => {
     const route = parseHash();
+    if (rejectUnknownRoute(route)) return;
     if (route.tab === "home") {
       switchTab("home", false);
     } else if (route.tab === "learn") {

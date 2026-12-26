@@ -6,6 +6,14 @@
 
 Preserve and interpret digital evidence with documented handling.
 
+## Real-life analogy
+
+A sealed evidence envelope and a custody log help show whether a sample changed hands or contents.
+
+## Why it exists
+
+Preserve and interpret digital evidence with documented handling.
+
 ## How it works
 
 ### 1. Evidence Handling
@@ -24,7 +32,23 @@ Correlate events without assuming timestamps are perfect.
 
 Write a reproducible account of an investigation.
 
-## Practice check
+## Small example
+
+Maintain a record of how evidence is collected and handled. Write a reproducible account of an investigation.
+
+## Real project use
+
+Create a text file with fictional log entries. Copy it, compute SHA-256 digests for both files and record the results. Change only the copy and compare again.
+
+**Expected result:** The original digest remains the same; the modified copy has a different digest.
+
+## Common mistakes
+
+- Review each lesson's assumptions before applying controls to a real system.
+- Treating an unverified assumption as a confirmed finding.
+- Recording a decision without an owner or a way to verify it.
+
+## Interview corner
 
 <details><summary>What should you record as you work through this course?</summary>
 
@@ -32,9 +56,17 @@ Record the evidence, decisions and remaining risks for each example.
 
 </details>
 
-## Common mistakes
+<details><summary>What does Evidence Handling contribute to Digital Forensics Basics?</summary>
 
-- Review each lesson's assumptions before applying controls to a real system.
+Maintain a record of how evidence is collected and handled.
+
+</details>
+
+<details><summary>What does Evidence Integrity Checks contribute to Digital Forensics Basics?</summary>
+
+Use hashes to detect changes to collected files.
+
+</details>
 
 ## Quick revision
 
@@ -42,12 +74,11 @@ Record the evidence, decisions and remaining risks for each example.
 - **Evidence Integrity Checks:** Use hashes to detect changes to collected files.
 - **Timeline Analysis:** Correlate events without assuming timestamps are perfect.
 - **Forensic Reporting:** Write a reproducible account of an investigation.
+- **Watch out:** Review each lesson's assumptions before applying controls to a real system.
 
 ## Hands on lab: Verify a local copy
 
-Create a text file with fictional log entries. Copy it, compute SHA-256 digests for both files and record the results. Change only the copy and compare again.
-
-**Expected result:** The original digest remains the same; the modified copy has a different digest.
+Use the project exercise above as a tabletop practice activity.
 
 ## Lessons in this course
 

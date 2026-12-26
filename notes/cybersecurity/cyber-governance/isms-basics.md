@@ -6,6 +6,14 @@
 
 Understand the purpose of an ISMS and its improvement cycle.
 
+## Real-life analogy
+
+A building inspection register names each control, its owner and the evidence of the last review.
+
+## Why it exists
+
+Use Information Security Management to make security decisions explicit and reviewable.
+
 ## How it works
 
 ### 1. Set scope
@@ -24,7 +32,23 @@ Assign responsibilities and retain evidence.
 
 Use audits and management review to address gaps.
 
-## Practice check
+## Small example
+
+Define the organization and systems included in the ISMS. Use audits and management review to address gaps.
+
+## Real project use
+
+Apply this lesson to the course exercise: For the secure service capstone, record one access review control, its owner, frequency, evidence and next review date. Map it to a relevant CSF outcome.
+
+**Expected result:** The register identifies who performs the review and what evidence demonstrates completion.
+
+## Common mistakes
+
+- Certification does not guarantee that incidents cannot occur.
+- Treating an unverified assumption as a confirmed finding.
+- Recording a decision without an owner or a way to verify it.
+
+## Interview corner
 
 <details><summary>Why define ISMS scope?</summary>
 
@@ -32,9 +56,17 @@ It clarifies boundaries, responsibilities and the systems covered.
 
 </details>
 
-## Common mistakes
+<details><summary>What does Set scope contribute to Information Security Management?</summary>
 
-- Certification does not guarantee that incidents cannot occur.
+Define the organization and systems included in the ISMS.
+
+</details>
+
+<details><summary>What does Assess risk contribute to Information Security Management?</summary>
+
+Identify information risks and treatment decisions.
+
+</details>
 
 ## Quick revision
 
@@ -42,6 +74,7 @@ It clarifies boundaries, responsibilities and the systems covered.
 - **Assess risk:** Identify information risks and treatment decisions.
 - **Operate controls:** Assign responsibilities and retain evidence.
 - **Review improvement:** Use audits and management review to address gaps.
+- **Watch out:** Certification does not guarantee that incidents cannot occur.
 
 ## Further reading
 

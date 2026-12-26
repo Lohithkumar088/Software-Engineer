@@ -6,6 +6,14 @@
 
 Choose a reversible containment action with the incident lead.
 
+## Real-life analogy
+
+A response team uses a shared checklist to contain a problem, recover and record lessons.
+
+## Why it exists
+
+Use Containment Decisions to make security decisions explicit and reviewable.
+
 ## How it works
 
 ### 1. Identify exposure
@@ -24,7 +32,23 @@ Coordinate with the owner and preserve evidence.
 
 Check that exposure fell and record service impact.
 
-## Practice check
+## Small example
+
+Confirm the affected account or service. Check that exposure fell and record service impact.
+
+## Real project use
+
+Apply this lesson to the course exercise: Assign an incident lead, service owner and communications contact. Discuss a reported exposed test credential and record decisions to revoke it and review access.
+
+**Expected result:** The plan names action owners, evidence to preserve and a recovery check.
+
+## Common mistakes
+
+- Uncoordinated shutdowns may disrupt critical services or destroy volatile evidence.
+- Treating an unverified assumption as a confirmed finding.
+- Recording a decision without an owner or a way to verify it.
+
+## Interview corner
 
 <details><summary>Why document containment?</summary>
 
@@ -32,9 +56,17 @@ It supports review, safe reversal and later investigation.
 
 </details>
 
-## Common mistakes
+<details><summary>What does Identify exposure contribute to Containment Decisions?</summary>
 
-- Uncoordinated shutdowns may disrupt critical services or destroy volatile evidence.
+Confirm the affected account or service.
+
+</details>
+
+<details><summary>What does Evaluate options contribute to Containment Decisions?</summary>
+
+Compare isolating a host with restricting an account.
+
+</details>
 
 ## Quick revision
 
@@ -42,6 +74,7 @@ It supports review, safe reversal and later investigation.
 - **Evaluate options:** Compare isolating a host with restricting an account.
 - **Authorize action:** Coordinate with the owner and preserve evidence.
 - **Verify effect:** Check that exposure fell and record service impact.
+- **Watch out:** Uncoordinated shutdowns may disrupt critical services or destroy volatile evidence.
 
 ## Further reading
 

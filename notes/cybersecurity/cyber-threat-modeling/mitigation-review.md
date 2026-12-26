@@ -6,6 +6,14 @@
 
 Turn threat findings into verifiable engineering work.
 
+## Real-life analogy
+
+A checkout floor plan shows where visitors, staff and payment desks exchange information.
+
+## Why it exists
+
+Use Mitigation Review to make security decisions explicit and reviewable.
+
 ## How it works
 
 ### 1. Prioritize findings
@@ -24,7 +32,23 @@ Write a test or review that demonstrates the control.
 
 Record remaining risk and a review date.
 
-## Practice check
+## Small example
+
+Use impact, exposure and uncertainty to rank risks. Record remaining risk and a review date.
+
+## Real project use
+
+Apply this lesson to the course exercise: Draw a browser, checkout API and payment provider. Mark trust boundaries and label the data crossing each. Pick one threat and propose a control.
+
+**Expected result:** The map distinguishes the browser from trusted services and records a test for the chosen control.
+
+## Common mistakes
+
+- Closing a ticket without evidence can leave the risk open.
+- Treating an unverified assumption as a confirmed finding.
+- Recording a decision without an owner or a way to verify it.
+
+## Interview corner
 
 <details><summary>What makes a mitigation verifiable?</summary>
 
@@ -32,9 +56,17 @@ A specific observable result, such as denied access for an unauthorized role.
 
 </details>
 
-## Common mistakes
+<details><summary>What does Prioritize findings contribute to Mitigation Review?</summary>
 
-- Closing a ticket without evidence can leave the risk open.
+Use impact, exposure and uncertainty to rank risks.
+
+</details>
+
+<details><summary>What does Select controls contribute to Mitigation Review?</summary>
+
+Choose a control that addresses the threat mechanism.
+
+</details>
 
 ## Quick revision
 
@@ -42,6 +74,7 @@ A specific observable result, such as denied access for an unauthorized role.
 - **Select controls:** Choose a control that addresses the threat mechanism.
 - **Define evidence:** Write a test or review that demonstrates the control.
 - **Track residual risk:** Record remaining risk and a review date.
+- **Watch out:** Closing a ticket without evidence can leave the risk open.
 
 ## Further reading
 

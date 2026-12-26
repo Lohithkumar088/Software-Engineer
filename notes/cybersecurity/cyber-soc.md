@@ -6,6 +6,14 @@
 
 Learn to turn telemetry into actionable, reviewable alerts.
 
+## Real-life analogy
+
+A control room compares several alarms and their context before dispatching a response.
+
+## Why it exists
+
+Learn to turn telemetry into actionable, reviewable alerts.
+
 ## How it works
 
 ### 1. Security Telemetry
@@ -24,7 +32,23 @@ Improve detection rules using labeled examples.
 
 Transfer investigation context without losing evidence.
 
-## Practice check
+## Small example
+
+Collect useful logs while protecting sensitive data. Transfer investigation context without losing evidence.
+
+## Real project use
+
+Use three fictional sign-in events: two failed attempts followed by a success from a new device. List the context you would request before escalating.
+
+**Expected result:** The assessment records the time window and asks for device and account context before drawing conclusions.
+
+## Common mistakes
+
+- Review each lesson's assumptions before applying controls to a real system.
+- Treating an unverified assumption as a confirmed finding.
+- Recording a decision without an owner or a way to verify it.
+
+## Interview corner
 
 <details><summary>What should you record as you work through this course?</summary>
 
@@ -32,9 +56,17 @@ Record the evidence, decisions and remaining risks for each example.
 
 </details>
 
-## Common mistakes
+<details><summary>What does Security Telemetry contribute to SOC and Blue Team Operations?</summary>
 
-- Review each lesson's assumptions before applying controls to a real system.
+Collect useful logs while protecting sensitive data.
+
+</details>
+
+<details><summary>What does SIEM Alert Triage contribute to SOC and Blue Team Operations?</summary>
+
+Assess an alert using context and corroborating evidence.
+
+</details>
 
 ## Quick revision
 
@@ -42,12 +74,11 @@ Record the evidence, decisions and remaining risks for each example.
 - **SIEM Alert Triage:** Assess an alert using context and corroborating evidence.
 - **Detection Quality:** Improve detection rules using labeled examples.
 - **SOC Shift Handoff:** Transfer investigation context without losing evidence.
+- **Watch out:** Review each lesson's assumptions before applying controls to a real system.
 
 ## Hands on lab: Triage sample events
 
-Use three fictional sign-in events: two failed attempts followed by a success from a new device. List the context you would request before escalating.
-
-**Expected result:** The assessment records the time window and asks for device and account context before drawing conclusions.
+Use the project exercise above as a tabletop practice activity.
 
 ## Lessons in this course
 

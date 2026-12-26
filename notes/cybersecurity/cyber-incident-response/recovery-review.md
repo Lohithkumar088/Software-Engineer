@@ -6,6 +6,14 @@
 
 Restore service carefully and improve the response plan.
 
+## Real-life analogy
+
+A response team uses a shared checklist to contain a problem, recover and record lessons.
+
+## Why it exists
+
+Use Recovery and Review to make security decisions explicit and reviewable.
+
 ## How it works
 
 ### 1. Validate clean state
@@ -24,7 +32,23 @@ Watch security signals and service metrics after restoration.
 
 Record the timeline and assign improvements.
 
-## Practice check
+## Small example
+
+Confirm the cause was addressed and credentials rotated if needed. Record the timeline and assign improvements.
+
+## Real project use
+
+Apply this lesson to the course exercise: Assign an incident lead, service owner and communications contact. Discuss a reported exposed test credential and record decisions to revoke it and review access.
+
+**Expected result:** The plan names action owners, evidence to preserve and a recovery check.
+
+## Common mistakes
+
+- Restoring from an unverified backup can reintroduce the issue.
+- Treating an unverified assumption as a confirmed finding.
+- Recording a decision without an owner or a way to verify it.
+
+## Interview corner
 
 <details><summary>What should a review produce?</summary>
 
@@ -32,9 +56,17 @@ A factual timeline and owned actions with due dates.
 
 </details>
 
-## Common mistakes
+<details><summary>What does Validate clean state contribute to Recovery and Review?</summary>
 
-- Restoring from an unverified backup can reintroduce the issue.
+Confirm the cause was addressed and credentials rotated if needed.
+
+</details>
+
+<details><summary>What does Restore service contribute to Recovery and Review?</summary>
+
+Use a verified recovery path with an owner.
+
+</details>
 
 ## Quick revision
 
@@ -42,6 +74,7 @@ A factual timeline and owned actions with due dates.
 - **Restore service:** Use a verified recovery path with an owner.
 - **Monitor health:** Watch security signals and service metrics after restoration.
 - **Review lessons:** Record the timeline and assign improvements.
+- **Watch out:** Restoring from an unverified backup can reintroduce the issue.
 
 ## Further reading
 

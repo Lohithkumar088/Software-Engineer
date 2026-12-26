@@ -10,7 +10,7 @@
   const tracks = [
     { id: "foundations", title: "Programming foundations", text: "Languages, core CS and databases.", cats: ["programming", "fundamentals"], first: ["java", "python", "dbms"] },
     { id: "design", title: "System design", text: "Design APIs and scalable systems.", cats: ["design", "backend"], first: ["lld", "hld", "api-design"] },
-    { id: "ai", title: "AI & ML", text: "From data basics to local models.", cats: ["ai-library"], first: ["data-foundations", "ai-foundations", "machine-learning", "deep-learning", "generative-ai", "llms", "rag", "agentic-ai", "ollama", "local-models", "ai-projects"] },
+    { id: "ai", title: "Artificial Intelligence", text: "From data basics to local models.", cats: ["ai-library"], first: ["data-foundations", "ai-foundations", "machine-learning", "deep-learning", "generative-ai", "llms", "rag", "agentic-ai", "ollama", "local-models", "ai-projects"] },
     { id: "cyber", title: "Cybersecurity", text: "Protect systems, investigate alerts and manage risk.", cats: ["cyber-library"], first: ["cyber-fundamentals", "cyber-threat-modeling", "cyber-api-security", "cyber-soc", "cyber-incident-response", "cyber-forensics", "cyber-vulnerability", "cyber-governance"] },
     { id: "cloud", title: "Cloud & DevOps", text: "Build, deploy and operate software.", cats: ["cloud", "process", "observability"], first: ["git", "cicd", "docker", "kubernetes"] },
     { id: "dsa", title: "DSA practice", text: "Work through problem solving patterns.", cats: ["dsa"], first: ["dsa-roadmap", "dsa-arrays-hashing"] },
