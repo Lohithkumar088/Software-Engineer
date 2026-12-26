@@ -38,7 +38,8 @@
   }
 
   const state = {
-    tab: "learn",
+    // The HTML starts on Home; the first route must initialize the visible view.
+    tab: null,
     lessonId: null,
     lesson: null,
     stepIdx: 0,
