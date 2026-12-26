@@ -1,10 +1,25 @@
-/* Centered home catalog. Colors follow the studio's light and dark sky themes. */
-body:not([data-view="learn"]) #btn-menu { display: none; }
+/* Home catalog and course navigation use the studio's light and dark themes. */
+body:not([data-view="learn"]):not([data-view="home"]) #btn-menu { display: none; }
 .home-view[hidden] { display: none; }
 .home-container {
-  width: min(100%, 1480px);
+  width: min(100%, 1760px);
   margin: 0 auto;
   padding: clamp(16px, 2.7vw, 40px) clamp(16px, 3vw, 44px) 64px;
+  display: grid;
+  grid-template-columns: var(--library-width, 252px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2vw, 30px);
+}
+#home-sidebar-slot { display: contents; }
+.home-content { min-width: 0; container-type: inline-size; }
+#home-container .sidebar { top: calc(var(--topbar-h) + 18px); }
+@media (min-width: 921px) {
+  #home-container.library-closed { grid-template-columns: minmax(0, 1fr); }
+  #home-container.library-closed #home-sidebar-slot { display: none; }
+}
+@media (max-width: 920px) {
+  #home-container { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #home-container .sidebar { top: 0; }
 }
 .home-hero {
   position: relative;
@@ -175,6 +190,12 @@ body[data-motion="on"] .home-track:hover, body[data-motion="on"] .home-course:ho
   .home-track-arrow { display: none; }
   .home-container { padding-inline: 12px; }
   .home-hero { border-radius: 17px; }
+}
+@container (max-width: 900px) {
+  .home-content .home-course-grid, .home-content .home-track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 500px) {
+  .home-content .home-course-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-track, .home-course { transition: none !important; transform: none !important; }

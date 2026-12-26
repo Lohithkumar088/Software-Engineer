@@ -123,6 +123,16 @@
 
   // Resize the desktop library with the divider, buttons, or keyboard.
   const shell = $("#view-learn");
+  const homeContainer = $("#home-container");
+  const homeSidebarSlot = $("#home-sidebar-slot");
+  const sidebar = $("#sidebar");
+  function placeSidebar(tab) {
+    if (tab === "home") {
+      if (sidebar.parentElement !== homeSidebarSlot) homeSidebarSlot.appendChild(sidebar);
+    } else if (sidebar.parentElement !== shell) {
+      shell.insertBefore(sidebar, shell.firstChild);
+    }
+  }
   // On narrow screens, keep the step explanation beside the player in reading order.
   const workspace = shell.querySelector(".center-col");
   const inspector = shell.querySelector(".right-col");
@@ -146,6 +156,7 @@
   function setLibraryWidth(width, save = false) {
     libraryWidth = Math.round(Math.max(minLibraryWidth, Math.min(maxLibraryWidth, width)));
     shell.style.setProperty("--library-width", `${libraryWidth}px`);
+    homeContainer.style.setProperty("--library-width", `${libraryWidth}px`);
     resizeHandle.setAttribute("aria-valuenow", String(libraryWidth));
     resizeHandle.setAttribute("aria-valuetext", `${libraryWidth} pixels`);
     narrowButton.disabled = libraryWidth <= minLibraryWidth;
@@ -299,13 +310,14 @@
   const libraryMenu = $("#btn-menu");
   let libraryOpen = readJson("se-library-open", true) !== false;
   function syncLibraryMenu() {
-    const open = state.tab === "learn" && (libraryMobile.matches ? $("#sidebar").classList.contains("open") : libraryOpen);
+    const open = ["home", "learn"].includes(state.tab) && (libraryMobile.matches ? sidebar.classList.contains("open") : libraryOpen);
     libraryMenu.setAttribute("aria-expanded", String(open));
     libraryMenu.title = open ? "Close course library" : "Open course library";
   }
   function setLibraryOpen(open, save = true) {
     libraryOpen = open;
     shell.classList.toggle("library-closed", !open);
+    homeContainer.classList.toggle("library-closed", !open);
     if (save) writeJson("se-library-open", open);
     syncLibraryMenu();
   }
@@ -325,7 +337,7 @@
     }
   }
   libraryMenu.addEventListener("click", () => {
-    if (state.tab !== "learn") {
+    if (!["home", "learn"].includes(state.tab)) {
       switchTab("learn");
       if (libraryMobile.matches) setDrawer(true);
       else setLibraryOpen(true);
@@ -562,11 +574,13 @@
     }
     if (tab !== "learn" && state.readingMode) setReadingMode(false, false);
     state.tab = tab;
+    placeSidebar(tab);
     document.body.dataset.view = tab;
     if (tab === "home") document.title = "Lohith Learning Studio · Software Engineer";
     if (tab === "learn" && LESSON_MAP[state.lessonId]) document.title = `${LESSON_MAP[state.lessonId].title} · Lohith's Software Engineer`;
     if (tab !== "learn") setDrawer(false);
     syncLibraryMenu();
+    if (tab === "home") renderSidebar();
     $$(".nav-tab").forEach((b) => {
       b.classList.toggle("active", b.dataset.tab === tab);
       if (b.dataset.tab === tab) b.setAttribute("aria-current", "page");
